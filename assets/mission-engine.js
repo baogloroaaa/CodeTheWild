@@ -12,6 +12,10 @@
   function setPageMascot(pose, text) {
     if (!pageMascotFigure || typeof window.renderMascot !== 'function') return;
     pageMascotFigure.innerHTML = window.renderMascot(pose, 185);
+    if (!text) {
+      const wrap = document.getElementById('page-mascot');
+      if (wrap) wrap.classList.remove('is-talking');
+    }
     if (pageMascotBubble) {
       if (text) {
         pageMascotBubble.textContent = text;
@@ -21,6 +25,187 @@
         pageMascotBubble.classList.remove('is-visible');
       }
     }
+  }
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pageMascot = document.getElementById('page-mascot');
+  let talkTimer = null;
+
+  /* The hedgehog grows, says something in a big speech bubble, then shrinks back. */
+  function mascotSay(pose, text) {
+    setPageMascot(pose, text);
+    if (!pageMascot) return;
+    pageMascot.classList.add('is-talking');
+    clearTimeout(talkTimer);
+    talkTimer = setTimeout(() => {
+      pageMascot.classList.remove('is-talking');
+      setPageMascot('idle');
+    }, 3200);
+  }
+
+  function pick(list) {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  /* ---------- Sounds: a cheerful chime made in the browser (no audio files) ---------- */
+
+  let audioCtx = null;
+  let soundOn = true;
+  try { soundOn = localStorage.getItem('ctw-sound') !== 'off'; } catch (e) { /* private mode */ }
+
+  function getAudio() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    audioCtx = audioCtx || new Ctx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  // Browsers only allow sound after a click or key press, so wake the audio up on the first one.
+  ['pointerdown', 'keydown'].forEach((type) => {
+    document.addEventListener(type, () => { try { getAudio(); } catch (e) { /* ignore */ } }, { once: true });
+  });
+
+  function noiseSource(ctx, seconds) {
+    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * seconds), ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    return src;
+  }
+
+  /* A gust of wind: hissing noise that swells, sweeps, and fades. */
+  function whoosh() {
+    if (!soundOn) return;
+    try {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const t0 = ctx.currentTime;
+      const src = noiseSource(ctx, 2.2);
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.Q.value = 1.4;
+      filter.frequency.setValueAtTime(300, t0);
+      filter.frequency.exponentialRampToValueAtTime(1300, t0 + 0.8);
+      filter.frequency.exponentialRampToValueAtTime(350, t0 + 2.1);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.5, t0 + 0.7);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.1);
+      src.connect(filter).connect(gain).connect(ctx.destination);
+      src.start(t0);
+      src.stop(t0 + 2.2);
+    } catch (e) { /* sound is a bonus */ }
+  }
+  const PANEL_SOUNDS = { wind: whoosh };
+
+  function chime() {
+    if (!soundOn) return;
+    try {
+      audioCtx = getAudio();
+      if (!audioCtx) return;
+      const t0 = audioCtx.currentTime;
+      // The confetti "pop": a very short burst of noise
+      const pop = noiseSource(audioCtx, 0.12);
+      const popGain = audioCtx.createGain();
+      popGain.gain.setValueAtTime(0.5, t0);
+      popGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.11);
+      pop.connect(popGain).connect(audioCtx.destination);
+      pop.start(t0);
+      // A quick rising "ta-da": C5, E5, G5, then a longer C6
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const start = t0 + i * 0.09;
+        const length = i === 3 ? 0.5 : 0.16;
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.32, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + length + 0.05);
+      });
+    } catch (e) { /* sound is a bonus; never break the page over it */ }
+  }
+
+  // A small on/off switch so a whole classroom isn't chiming at once
+  (function addSoundToggle() {
+    if (!document.querySelector('.step-card')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sound-toggle';
+    const paint = () => {
+      btn.textContent = soundOn ? '\u{1F50A}' : '\u{1F507}';
+      btn.setAttribute('aria-label', soundOn ? 'Sound is on. Turn sound off' : 'Sound is off. Turn sound on');
+      btn.title = soundOn ? 'Sound on' : 'Sound off';
+    };
+    btn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      try { localStorage.setItem('ctw-sound', soundOn ? 'on' : 'off'); } catch (e) { /* ignore */ }
+      paint();
+      if (soundOn) chime();
+    });
+    paint();
+    document.body.appendChild(btn);
+  })();
+
+  /* A short burst of confetti from an element (skipped with reduced motion). */
+  function confetti(fromEl) {
+    chime();
+    if (reduceMotion || !document.body.animate) return;
+    const box = (fromEl || document.body).getBoundingClientRect();
+    const x0 = box.left + box.width / 2;
+    const y0 = box.top + Math.min(box.height / 2, 40);
+    const colors = ['#e2703a', '#f2b544', '#3f8f5b', '#4f6f8f', '#c56bb5', '#7fc4e8'];
+    const layer = document.createElement('div');
+    layer.className = 'confetti-layer';
+    document.body.appendChild(layer);
+    for (let i = 0; i < 70; i += 1) {
+      const bit = document.createElement('span');
+      bit.className = 'confetti-bit';
+      bit.style.background = colors[i % colors.length];
+      bit.style.left = `${x0}px`;
+      bit.style.top = `${y0}px`;
+      if (i % 3 === 0) bit.style.borderRadius = '50%';
+      layer.appendChild(bit);
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
+      const dist = 120 + Math.random() * 200;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist;
+      bit.animate([
+        { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+        { transform: `translate(${dx}px, ${dy}px) rotate(${Math.random() * 540}deg)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(${dx * 1.2}px, ${dy + 260}px) rotate(${Math.random() * 900}deg)`, opacity: 0 },
+      ], { duration: 1300 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' });
+    }
+    setTimeout(() => layer.remove(), 2200);
+  }
+
+  /* ---------- Vocabulary audio: a "Hear it" button on every new-word card ---------- */
+
+  if ('speechSynthesis' in window) {
+    document.querySelectorAll('.vocab-card').forEach((card) => {
+      const word = card.querySelector('.vocab-word');
+      if (!word || card.hasAttribute('data-no-audio')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'vocab-audio';
+      btn.setAttribute('aria-label', `Hear the word ${word.textContent}`);
+      btn.innerHTML = '<span aria-hidden="true">&#128266;</span> Hear it';
+      btn.addEventListener('click', () => {
+        window.speechSynthesis.cancel();
+        // data-say on the word gives the text to speak when it differs from what is written
+        const u = new SpeechSynthesisUtterance(word.dataset.say || word.textContent);
+        u.lang = 'en-US';
+        u.rate = 0.8;
+        u.onstart = () => btn.classList.add('is-playing');
+        u.onend = u.onerror = () => btn.classList.remove('is-playing');
+        window.speechSynthesis.speak(u);
+      });
+      word.insertAdjacentElement('afterend', btn);
+    });
   }
 
   /* ---------- Step navigation / progress ---------- */
@@ -169,10 +354,17 @@
       feedback.textContent = wasCorrect
         ? `Correct! ${explain}`.trim()
         : `Not quite — the correct answer is highlighted. ${explain}`.trim();
-      setPageMascot(wasCorrect ? 'celebrate' : 'sad', wasCorrect ? 'Nice work!' : 'Aw, so close!');
+      if (wasCorrect) {
+        confetti(selected);
+        mascotSay('celebrate', pick(['Good job!', 'You got it!', 'Nice work!', 'Awesome!']));
+      } else {
+        mascotSay('sad', 'Nice try! The right answer is in green.');
+      }
     } else {
       feedback.classList.remove('is-correct', 'is-wrong');
       feedback.textContent = grid.dataset.message || 'Nice choice!';
+      confetti(selected);
+      mascotSay('celebrate', pick(['Great prediction! Keep it in mind.', 'Keep your prediction! We\'ll check it later.']));
     }
   }
 
@@ -317,8 +509,10 @@
         if (!perfect) {
           failedAttempts += 1;
           if (failedAttempts >= 5 && revealBtn) revealBtn.classList.remove('is-hidden');
-        } else if (revealBtn) {
-          revealBtn.classList.add('is-hidden');
+        } else {
+          if (revealBtn) revealBtn.classList.add('is-hidden');
+          confetti(checkBtn);
+          mascotSay('celebrate', 'Perfect order! Good job!');
         }
       });
     }
@@ -410,15 +604,32 @@
       const strMatch = trimmed.match(/^["']([^"']*)["']$/);
       if (strMatch) return strMatch[1];
       if (/^-?\d+(\.\d+)?$/.test(trimmed)) return Number(trimmed);
-      const binMatch = trimmed.match(/^(\w+|-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(\w+|-?\d+(?:\.\d+)?)$/);
-      if (binMatch) {
+      /* Arithmetic over two or more operands, e.g. "a + b - c" or "x * 2 + 1".
+         * and / bind tighter than + and -, as in Python. */
+      const OPERAND = '(?:\\w+|-?\\d+(?:\\.\\d+)?)';
+      if (new RegExp(`^${OPERAND}(?:\\s*[+\\-*/]\\s*${OPERAND})+$`).test(trimmed)) {
         const resolveOperand = (token) => (/^-?\d+(\.\d+)?$/.test(token) ? Number(token) : Number(vars[token] ?? 0));
-        const left = resolveOperand(binMatch[1]);
-        const right = resolveOperand(binMatch[3]);
-        if (binMatch[2] === '+') return left + right;
-        if (binMatch[2] === '-') return left - right;
-        if (binMatch[2] === '*') return left * right;
-        return left / right;
+        // Split into operands and operators; a "-" where an operand is expected is a negative sign.
+        const tokens = [];
+        let negateNext = false;
+        (trimmed.match(/\d+(?:\.\d+)?|\w+|[+\-*/]/g) || []).forEach((tok) => {
+          const prev = tokens[tokens.length - 1];
+          const expectOperand = prev === undefined || /^[+\-*/]$/.test(prev);
+          if (expectOperand && tok === '-') { negateNext = true; return; }
+          tokens.push(negateNext ? `-${tok}` : tok);
+          negateNext = false;
+        });
+        const resolveSigned = (tok) => (tok.startsWith('-') ? -resolveOperand(tok.slice(1)) : resolveOperand(tok));
+        const terms = [resolveSigned(tokens[0])];
+        const ops = [];
+        for (let k = 1; k < tokens.length; k += 2) {
+          const op = tokens[k];
+          const value = resolveSigned(tokens[k + 1]);
+          if (op === '*') terms[terms.length - 1] *= value;
+          else if (op === '/') terms[terms.length - 1] /= value;
+          else { ops.push(op); terms.push(value); }
+        }
+        return terms.slice(1).reduce((sum, value, k) => (ops[k] === '+' ? sum + value : sum - value), terms[0]);
       }
       if (Object.prototype.hasOwnProperty.call(vars, trimmed)) return vars[trimmed];
       return trimmed;
@@ -594,6 +805,9 @@
     return { output: output.join('\n'), vars };
   }
 
+  // Missions may run student code themselves (to check a challenge or draw a picture from it).
+  window.CTW_runPython = runSimplePythonCode;
+
   /* Each .code-console on the page is wired up independently, so a single
      mission can have several runnable consoles (not just one shared editor).
      A console is matched by #mission-code (legacy single-console missions)
@@ -714,6 +928,8 @@
       if (challenge.validate(challengeMissionCode.value)) {
         passed[challengeIndex] = true;
         renderChallenge();
+        confetti(checkChallengeButton);
+        mascotSay('celebrate', pick(['You cracked the code!', 'Nice coding!', 'Challenge solved!']));
         return;
       }
 
@@ -749,6 +965,60 @@
       }
     });
   }
+
+  /* ---------- Storyboards ----------
+     A .storyboard holds .story-panel children (a picture + a caption). The
+     engine shows one panel at a time with its own Back / Next controls, so a
+     process is read one picture at a time. Without this script every panel
+     simply shows, stacked. Panels restart their CSS animations when shown. */
+
+  function initStoryboard(board) {
+    const panels = Array.from(board.querySelectorAll(':scope > .story-panel'));
+    if (panels.length < 2) return;
+    board.classList.add('is-enhanced');
+
+    const nav = document.createElement('div');
+    nav.className = 'story-nav';
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'story-btn';
+    back.innerHTML = '&larr; Back';
+    const dots = document.createElement('div');
+    dots.className = 'story-dots';
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'story-btn story-btn-next';
+
+    const dotEls = panels.map((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'story-dot';
+      dot.setAttribute('aria-label', `Picture ${i + 1} of ${panels.length}`);
+      dot.addEventListener('click', () => show(i, true));
+      dots.appendChild(dot);
+      return dot;
+    });
+    nav.append(back, dots, next);
+    board.appendChild(nav);
+
+    let index = 0;
+    function show(i, fromClick) {
+      index = i;
+      panels.forEach((p, k) => p.classList.toggle('is-current', k === i));
+      const sound = PANEL_SOUNDS[panels[i].dataset.sound];
+      if (fromClick && sound) sound();
+      dotEls.forEach((d, k) => d.classList.toggle('is-on', k <= i));
+      back.disabled = i === 0;
+      const last = i === panels.length - 1;
+      next.innerHTML = last ? 'See it again &#8635;' : `Next picture (${i + 2} of ${panels.length}) &rarr;`;
+      next.classList.toggle('is-done', last);
+    }
+    back.addEventListener('click', () => { if (index > 0) show(index - 1, true); });
+    next.addEventListener('click', () => show(index < panels.length - 1 ? index + 1 : 0, true));
+    show(0);
+  }
+
+  document.querySelectorAll('.storyboard').forEach(initStoryboard);
 
   /* ---------- Init ---------- */
 

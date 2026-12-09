@@ -331,3 +331,230 @@ svg.anim-fade-out path[fill="none"] {
 .spectrum-chip { transition: transform 0.4s, box-shadow 0.4s, opacity 0.4s; }
 [data-anim="spectrum"] .spectrum-chip:not(.anim-chip-active) { opacity: 0.55; }
 .spectrum-chip.anim-chip-active { transform: translateY(-4px) scale(1.04); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18); }
+
+/* Mission 3: shivering. CSS-only motion on the inline SVG diagrams
+   (classes anim-shiver / anim-flow / anim-jiggle / anim-rise / anim-contract / anim-cycle).
+   Without this file the diagrams simply stay still. */
+@media (prefers-reduced-motion: no-preference) {
+  .anim-shiver {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: m3-shiver 0.16s linear infinite alternate;
+  }
+  @keyframes m3-shiver {
+    from { transform: translateX(-1.6px) rotate(-1.2deg); }
+    to   { transform: translateX(1.6px) rotate(1.2deg); }
+  }
+
+  /* Dashes travel along a path: wind, fuel going in, energy leaving a hand */
+  .anim-flow {
+    stroke-dasharray: 10 9;
+    animation: m3-flow 1.4s linear infinite;
+  }
+  .anim-flow.is-fast { animation-duration: 0.45s; }
+  @keyframes m3-flow { to { stroke-dashoffset: -38; } }
+
+  /* Particles: small slow wobble when cooler, bigger faster wobble when warmer */
+  .anim-jiggle circle {
+    transform-box: fill-box;
+    animation: m3-jiggle var(--m3-speed) ease-in-out infinite alternate;
+  }
+  .anim-jiggle.is-cool { --m3-speed: 1.1s; --m3-amp: 2px; }
+  .anim-jiggle.is-warm { --m3-speed: 0.28s; --m3-amp: 7px; }
+  .anim-jiggle circle:nth-child(2n) { animation-direction: alternate-reverse; animation-delay: -0.13s; }
+  .anim-jiggle circle:nth-child(3n) { animation-name: m3-jiggle-b; animation-delay: -0.21s; }
+  @keyframes m3-jiggle {
+    from { transform: translate(calc(var(--m3-amp) * -1), var(--m3-amp)); }
+    to   { transform: translate(var(--m3-amp), calc(var(--m3-amp) * -1)); }
+  }
+  @keyframes m3-jiggle-b {
+    from { transform: translate(var(--m3-amp), var(--m3-amp)); }
+    to   { transform: translate(calc(var(--m3-amp) * -1), calc(var(--m3-amp) * -0.5)); }
+  }
+
+  /* Heat waves drift upward and fade */
+  .anim-rise path { animation: m3-rise 1.8s ease-out infinite; }
+  .anim-rise path:nth-child(2) { animation-delay: -0.6s; }
+  .anim-rise path:nth-child(3) { animation-delay: -1.2s; }
+  @keyframes m3-rise {
+    0%   { transform: translateY(8px); opacity: 0; }
+    30%  { opacity: 1; }
+    100% { transform: translateY(-14px); opacity: 0; }
+  }
+
+  /* A muscle tenses (shorter, thicker) and relaxes, over and over */
+  .anim-contract {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m3-contract 0.3s ease-in-out infinite alternate;
+  }
+  @keyframes m3-contract {
+    from { transform: scale(1, 1); }
+    to   { transform: scale(0.86, 1.18); }
+  }
+
+  /* A marker travels around the ATP cycle (transform-origin set inline) */
+  .anim-cycle { animation: m3-cycle 5s linear infinite; }
+  @keyframes m3-cycle { to { transform: rotate(360deg); } }
+
+  /* Characters bob gently, so the cartoons feel alive */
+  .anim-bob { animation: m3-bob 1.6s ease-in-out infinite alternate; }
+  @keyframes m3-bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+
+  /* Soft glow: a light bulb's rays, the hypothalamus spot */
+  .anim-glow { animation: m3-glow 1.4s ease-in-out infinite alternate; }
+  @keyframes m3-glow { from { opacity: 0.35; } to { opacity: 1; } }
+
+  /* Wind and snow (Step 1 story) */
+  .anim-gust { animation: m3-gust 2.4s linear infinite; }
+  @keyframes m3-gust {
+    0% { transform: translateX(0); opacity: 0; }
+    12% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateX(760px); opacity: 0; }
+  }
+  .anim-blow { animation: m3-blow 1.9s linear infinite; }
+  @keyframes m3-blow {
+    0% { transform: translate(0, 0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translate(680px, 70px); opacity: 0; }
+  }
+  .anim-snowfall { animation: m3-snowfall 5s linear infinite; }
+  @keyframes m3-snowfall {
+    0% { transform: translate(0, -40px); opacity: 0; }
+    10% { opacity: 1; }
+    50% { transform: translate(14px, 90px); }
+    90% { opacity: 1; }
+    100% { transform: translate(0, 230px); opacity: 0; }
+  }
+  .anim-lean {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: m3-lean 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes m3-lean {
+    from { transform: rotate(2deg); }
+    to   { transform: rotate(7deg); }
+  }
+
+  /* Hand meets spoon (Step 5): a fast particle bumps a slow one, and warmth spreads */
+  .anim-jiggle.is-near { --m3-speed: 0.4s; --m3-amp: 5px; }
+  .anim-jiggle.is-mid { --m3-speed: 0.7s; --m3-amp: 3.5px; }
+  .anim-bump { animation: m3-bump 0.8s ease-in-out infinite; }
+  @keyframes m3-bump {
+    0%, 100% { transform: translateX(-14px); }
+    45%, 55% { transform: translateX(14px); }
+  }
+  .anim-recoil { animation: m3-recoil 0.8s ease-out infinite; }
+  @keyframes m3-recoil {
+    0%, 45% { transform: translateX(0); }
+    62% { transform: translateX(13px); }
+    100% { transform: translateX(0); }
+  }
+  .anim-spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m3-spark 0.8s linear infinite;
+  }
+  @keyframes m3-spark {
+    0%, 40% { opacity: 0; transform: scale(0.3); }
+    50% { opacity: 1; transform: scale(1); }
+    72%, 100% { opacity: 0; transform: scale(1.3); }
+  }
+  /* Grey (cool) to orange (warm) on a 7-second loop: the nearest particles warm first,
+     then the middle ones, then the far ones; then everything resets together */
+  .anim-warmup { animation: m3-warmup-1 7s ease-in-out infinite; }
+  .anim-warmup.is-second { animation-name: m3-warmup-2; }
+  .anim-warmup.is-third { animation-name: m3-warmup-3; }
+  @keyframes m3-warmup-1 {
+    0%, 6% { fill: #8b98a3; }
+    22%, 90% { fill: #e2703a; }
+    97%, 100% { fill: #8b98a3; }
+  }
+  @keyframes m3-warmup-2 {
+    0%, 26% { fill: #8b98a3; }
+    42%, 90% { fill: #e2703a; }
+    97%, 100% { fill: #8b98a3; }
+  }
+  @keyframes m3-warmup-3 {
+    0%, 46% { fill: #8b98a3; }
+    62%, 90% { fill: #e2703a; }
+    97%, 100% { fill: #8b98a3; }
+  }
+
+  /* Fire to ice (Step 5): flickering flame, heat blobs crossing, ice dripping */
+  .anim-flicker {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: m3-flicker 0.28s ease-in-out infinite alternate;
+  }
+  .anim-flicker.is-inner { animation-duration: 0.19s; }
+  @keyframes m3-flicker {
+    from { transform: scale(1, 1) skewX(-2deg); }
+    to   { transform: scale(0.93, 1.08) skewX(3deg); }
+  }
+  .anim-heatflow { animation: m3-heatflow 1.9s linear infinite; }
+  @keyframes m3-heatflow {
+    0% { transform: translateX(0); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateX(150px); opacity: 0; }
+  }
+  .anim-melt {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: m3-melt 4s ease-in-out infinite alternate;
+  }
+  @keyframes m3-melt {
+    from { transform: scale(1, 1); }
+    to   { transform: scale(0.86, 0.78); }
+  }
+  .anim-drip { animation: m3-drip 1.6s ease-in infinite; }
+  @keyframes m3-drip {
+    0% { transform: translateY(-8px); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(16px); opacity: 0; }
+  }
+
+  /* Things carried along to the right: blood flow, glucose arriving */
+  .anim-drift { animation: m3-drift 3.2s linear infinite; }
+  .anim-drift.is-short { animation-name: m3-drift-short; animation-duration: 2.4s; }
+  @keyframes m3-drift {
+    0% { transform: translateX(-30px); opacity: 0; }
+    12% { opacity: 1; }
+    88% { opacity: 1; }
+    100% { transform: translateX(60px); opacity: 0; }
+  }
+  @keyframes m3-drift-short {
+    0% { transform: translateX(0); opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateX(120px); opacity: 0; }
+  }
+
+  /* Glucose being broken down: pieces spread apart and fade */
+  .anim-pop-apart use { animation: m3-apart 2.6s ease-out infinite; }
+  .anim-pop-apart use:nth-child(2) { animation-delay: 0.25s; }
+  .anim-pop-apart use:nth-child(3) { animation-delay: 0.5s; }
+  .anim-pop-apart use:nth-child(4) { animation-delay: 0.75s; }
+  @keyframes m3-apart {
+    0% { transform: translate(0, 0); opacity: 1; }
+    70% { opacity: 1; }
+    100% { transform: translate(16px, -40px); opacity: 0; }
+  }
+
+  /* Muscle fibers pulling, tug-of-war style */
+  .anim-tug { animation: m3-tug 0.6s ease-in-out infinite alternate; }
+  @keyframes m3-tug { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+
+  /* A signal zipping along a nerve */
+  .anim-zap { animation: m3-zap 1.3s linear infinite; }
+  @keyframes m3-zap {
+    0% { transform: translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateX(56px); opacity: 0; }
+  }
+}
