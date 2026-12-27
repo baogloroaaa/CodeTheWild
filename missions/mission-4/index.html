@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mission 4 | Why Do Plants Grow Toward Light?</title>
     <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
-    <link rel="stylesheet" href="../../style.css" />
-    <link rel="stylesheet" href="../../assets/animations.css" /> <!-- animations: delete this line + the script below to turn off -->
+    <link rel="stylesheet" href="../../style.css?v=20261227d" />
+    <link rel="stylesheet" href="../../assets/animations.css?v=20261227d" /> <!-- animations: delete this line + the script below to turn off -->
+    <link rel="stylesheet" href="mission.css?v=20261227d" />
   </head>
   <body>
     <div class="site-header">
@@ -63,6 +64,98 @@
       <ellipse cx="70" cy="500" rx="10" ry="20" fill="var(--primary)" opacity="0.5" transform="rotate(10 70 500)"/>
       <ellipse cx="55" cy="990" rx="11" ry="24" fill="var(--primary)" opacity="0.6" transform="rotate(-15 55 990)"/>
       <ellipse cx="55" cy="990" rx="11" ry="24" fill="var(--gold)" opacity="0.75" transform="rotate(35 55 990)"/>
+    </svg>
+
+    <!-- Cartoon art used by the pictures on this page (each drawn once, reused with <use href="#art-...">) -->
+    <svg width="0" height="0" style="position: absolute;" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- One leaf. Its base is at (0,0) and it points right, so it can be placed with translate + rotate -->
+        <symbol id="art-leaf" viewBox="-2 -12 32 24">
+          <path d="M0,0 C6,-10 20,-11 29,0 C20,11 6,10 0,0 Z" fill="#6fae7f" stroke="#2f6b4f" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M3,0 H22" stroke="#2f6b4f" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- A clay flower pot -->
+        <symbol id="art-pot" viewBox="0 0 80 52">
+          <path d="M11,14 H69 L62,50 H18 Z" fill="#d9774a" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="4" y="4" width="72" height="14" rx="4" fill="#e2703a" stroke="#22301F" stroke-width="2.5"/>
+        </symbol>
+
+        <!-- A potted plant growing straight up -->
+        <symbol id="art-plant" viewBox="0 0 100 170">
+          <path d="M50,126 C50,100 50,70 50,34" fill="none" stroke="#2f6b4f" stroke-width="5" stroke-linecap="round"/>
+          <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(50 100) rotate(200)"/>
+          <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(50 78) rotate(-20)"/>
+          <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(50 37) rotate(235) scale(.75)"/>
+          <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(50 37) rotate(-55) scale(.75)"/>
+          <use href="#art-pot" x="10" y="118" width="80" height="52"/>
+        </symbol>
+
+        <!-- The same plant, bent toward the right -->
+        <symbol id="art-plant-bent" viewBox="0 0 100 170">
+          <path d="M50,126 C50,94 56,64 84,42" fill="none" stroke="#2f6b4f" stroke-width="5" stroke-linecap="round"/>
+          <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(51.4 102.5) rotate(205)"/>
+          <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(56.5 80) rotate(-25)"/>
+          <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(83 43) rotate(-73) scale(.75)"/>
+          <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(83 43) rotate(-3) scale(.75)"/>
+          <use href="#art-pot" x="10" y="118" width="80" height="52"/>
+        </symbol>
+
+        <!-- A window with blue sky -->
+        <symbol id="art-window" viewBox="0 0 120 150">
+          <rect x="5" y="5" width="110" height="140" rx="4" fill="#dcebf7" stroke="#9C7350" stroke-width="8"/>
+          <ellipse cx="86" cy="118" rx="14" ry="7" fill="#ffffff"/>
+          <ellipse cx="76" cy="121" rx="10" ry="6" fill="#ffffff"/>
+          <path d="M60,5 V145 M5,75 H115" stroke="#9C7350" stroke-width="5"/>
+          <rect x="1" y="1" width="118" height="148" rx="6" fill="none" stroke="#22301F" stroke-width="2.5"/>
+        </symbol>
+
+        <!-- The Sun -->
+        <symbol id="art-sun" viewBox="0 0 60 60">
+          <path d="M30,3 V11 M30,49 V57 M3,30 H11 M49,30 H57 M10.9,10.9 L16.6,16.6 M43.4,43.4 L49.1,49.1 M10.9,49.1 L16.6,43.4 M43.4,16.6 L49.1,10.9" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="30" cy="30" r="14" fill="#f3c454" stroke="#c1801e" stroke-width="2.5"/>
+        </symbol>
+
+        <!-- A kid, happy -->
+        <symbol id="art-kid" viewBox="0 0 100 170">
+          <rect x="34" y="112" width="13" height="44" rx="5" fill="#5e6b5a"/>
+          <rect x="53" y="112" width="13" height="44" rx="5" fill="#5e6b5a"/>
+          <ellipse cx="38" cy="158" rx="11" ry="6" fill="#22301F"/>
+          <ellipse cx="62" cy="158" rx="11" ry="6" fill="#22301F"/>
+          <path d="M31,76 C19,90 17,102 21,114" stroke="#E8D2B0" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M69,76 C81,90 83,102 79,114" stroke="#E8D2B0" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M28,70 Q50,62 72,70 L70,118 Q50,122 30,118 Z" fill="#9DB8D3" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="38" r="26" fill="#E8D2B0" stroke="#22301F" stroke-width="2.5"/>
+          <path d="M24,36 C24,14 40,8 52,10 C66,10 78,20 76,36 C70,26 60,22 50,24 C40,22 30,28 24,36 Z" fill="#7A5738"/>
+          <circle cx="41" cy="40" r="3" fill="#22301F"/>
+          <circle cx="59" cy="40" r="3" fill="#22301F"/>
+          <circle cx="35" cy="48" r="4" fill="#E2703A" opacity="0.3"/>
+          <circle cx="65" cy="48" r="4" fill="#E2703A" opacity="0.3"/>
+          <path d="M42,51 Q50,57 58,51" stroke="#22301F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- Magnifying glass -->
+        <symbol id="art-magnifier" viewBox="0 0 60 60">
+          <circle cx="24" cy="24" r="18" fill="#ffffff" fill-opacity="0.35" stroke="#22301F" stroke-width="3.5"/>
+          <line x1="37" y1="37" x2="54" y2="54" stroke="#7a5738" stroke-width="7" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- One sugar molecule, a little hexagon with a face -->
+        <symbol id="art-sugar" viewBox="0 0 40 40">
+          <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#e3a83b" stroke="#c1801e" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="15" cy="18" r="2.2" fill="#22301F"/>
+          <circle cx="25" cy="18" r="2.2" fill="#22301F"/>
+          <path d="M15,25 Q20,29 25,25" stroke="#22301F" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- A lightning bolt with a face: energy -->
+        <symbol id="art-energy" viewBox="0 0 60 80">
+          <path d="M34,4 L8,46 H28 L22,76 L52,30 H32 Z" fill="#e3a83b" stroke="#c1801e" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="25" cy="40" r="2.6" fill="#22301F"/>
+          <circle cx="35" cy="40" r="2.6" fill="#22301F"/>
+          <path d="M26,47 Q30,51 34,47" stroke="#22301F" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </symbol>
+      </defs>
     </svg>
 
     <div class="hero-wrap">
@@ -149,10 +242,90 @@
           <span class="step-number">Step 1</span>
           <h2>&#127793; A strange-looking plant</h2>
         </div>
-        <p class="step-copy">
-          Imagine you put a plant in a room with only one window. You leave it there for several days.
-          When you come back, what do you think the plant will look like?
-        </p>
+
+<div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A potted plant on a table next to a sunny window. Sunlight shines in from the right.">
+                <use href="#art-window" x="400" y="14" width="130" height="162"/>
+                <g class="anim-glow"><use href="#art-sun" x="410" y="30" width="48" height="48"/></g>
+                <rect x="390" y="176" width="150" height="10" rx="3" fill="#9C7350" stroke="#22301F" stroke-width="2"/>
+                <path class="anim-flow" d="M398,70 L268,72" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M398,110 L268,110" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M398,150 L268,148" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <text x="333" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#c1801e" font-family="'Baloo 2', sans-serif">sunlight</text>
+                <rect x="130" y="197" width="220" height="12" rx="4" fill="#9C7350" stroke="#22301F" stroke-width="2.5"/>
+                <rect x="146" y="209" width="10" height="21" fill="#7a5738"/>
+                <rect x="324" y="209" width="10" height="21" fill="#7a5738"/>
+                <g class="m4-sway"><use href="#art-plant" x="190" y="28" width="100" height="170"/></g>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>A plant sits on a table. Sunlight comes in from a window on one side.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Animated: the days go by, Day 1 to Day 5, and the plant slowly bends toward the window">
+                <use href="#art-window" x="400" y="14" width="130" height="162"/>
+                <g class="anim-glow"><use href="#art-sun" x="410" y="30" width="48" height="48"/></g>
+                <rect x="390" y="176" width="150" height="10" rx="3" fill="#9C7350" stroke="#22301F" stroke-width="2"/>
+                <path class="anim-flow" d="M398,70 L290,72" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M398,110 L280,110" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M398,150 L268,148" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <rect x="130" y="197" width="220" height="12" rx="4" fill="#9C7350" stroke="#22301F" stroke-width="2.5"/>
+                <rect x="146" y="209" width="10" height="21" fill="#7a5738"/>
+                <rect x="324" y="209" width="10" height="21" fill="#7a5738"/>
+                <g transform="translate(190 28)">
+                  <path d="M50,126 C50,100 50,70 50,34" fill="none" stroke="#2f6b4f" stroke-width="5" stroke-linecap="round"><animate attributeName="d" dur="6s" repeatCount="indefinite" keyTimes="0;0.7;1" values="M50,126 C50,100 50,70 50,34;M50,126 C50,94 56,64 84,42;M50,126 C50,94 56,64 84,42"/></path>
+                  <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(50 100) rotate(200)"/>
+                  <g><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" keyTimes="0;0.7;1" values="0 0;6.5 2;6.5 2"/><use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(50 78) rotate(-20)"/></g>
+                  <g><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" keyTimes="0;0.7;1" values="0 0;33 6;33 6"/>
+                    <g><animateTransform attributeName="transform" type="rotate" dur="6s" repeatCount="indefinite" keyTimes="0;0.7;1" values="0 50 37;52 50 37;52 50 37"/>
+                      <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(50 37) rotate(235) scale(.75)"/>
+                      <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(50 37) rotate(-55) scale(.75)"/>
+                    </g>
+                  </g>
+                  <use href="#art-pot" x="10" y="118" width="80" height="52"/>
+                </g>
+                <path d="M62,40 v12 M114,40 v12" stroke="#22301F" stroke-width="3" stroke-linecap="round"/>
+                <rect x="40" y="46" width="96" height="84" rx="10" fill="#ffffff" stroke="#22301F" stroke-width="2.5"/>
+                <path d="M40,70 V56 Q40,46 50,46 H126 Q136,46 136,56 V70 Z" fill="#e2703a" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+                <g font-size="24" font-weight="800" fill="#22301F" font-family="'Baloo 2', sans-serif" text-anchor="middle">
+                  <text x="88" y="110"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.14" values="1;0"/>Day 1</text>
+                  <text x="88" y="110" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.14;0.28" values="0;1;0"/>Day 2</text>
+                  <text x="88" y="110" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.28;0.42" values="0;1;0"/>Day 3</text>
+                  <text x="88" y="110" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.42;0.56" values="0;1;0"/>Day 4</text>
+                  <text x="88" y="110" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.56" values="0;1"/>Day 5</text>
+                </g>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>Days go by. Each day, the plant tips a little more toward the window.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A kid looks at the plant, now clearly bent toward the window, and wonders how">
+                <use href="#art-window" x="400" y="14" width="130" height="162"/>
+                <g class="anim-glow"><use href="#art-sun" x="410" y="30" width="48" height="48"/></g>
+                <rect x="390" y="176" width="150" height="10" rx="3" fill="#9C7350" stroke="#22301F" stroke-width="2"/>
+                <path class="anim-flow" d="M398,70 L290,72" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M398,110 L280,110" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <rect x="130" y="197" width="220" height="12" rx="4" fill="#9C7350" stroke="#22301F" stroke-width="2.5"/>
+                <rect x="146" y="209" width="10" height="21" fill="#7a5738"/>
+                <rect x="324" y="209" width="10" height="21" fill="#7a5738"/>
+                <use href="#art-plant-bent" x="190" y="28" width="100" height="170"/>
+                <g class="anim-bob"><use href="#art-kid" x="20" y="62" width="88" height="150"/></g>
+                <text x="104" y="56" font-size="40" font-weight="800" fill="#c1552a" font-family="'Baloo 2', sans-serif">?</text>
+                <text x="128" y="40" font-size="40" font-weight="800" fill="#e3a83b" font-family="'Baloo 2', sans-serif">?</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>Now the whole top of the plant leans toward the window. But a plant has no eyes and no muscles!</p>
+          </div>
+        </div>
+        <div class="text-box">
+          <p class="step-copy">
+            Imagine you put a plant in a room with only one window. You leave it there for several days.
+            When you come back, what do you think the plant will look like?
+          </p>
+        </div>
 
         <div class="question-block">
           <div class="choice-grid" data-mode="ack" data-message="Awesome! There's no need to reveal the correct answer yet &mdash; keep your prediction in mind as we investigate.">
@@ -177,13 +350,17 @@
           <div class="feedback-box">Pick a choice and submit.</div>
         </div>
 
-        <p class="step-copy">
-          The plant can't walk toward the window. It doesn't have eyes. So how does it "know" where the light is coming from?
-          That's today's mystery.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            The plant can't walk toward the window. It doesn't have eyes. So how does it "know" where the light is coming from?
+            That's today's mystery.
+          </p>
+        </div>
 
         <h3 class="step-subhead">Make a prediction</h3>
-        <p class="step-copy">Before we investigate, think about what a plant actually needs light for.</p>
+        <div class="text-box">
+          <p class="step-copy">Before we investigate, think about what a plant actually needs light for.</p>
+        </div>
 
         <div class="question-block">
           <p class="step-copy"><strong>What does light help a plant do?</strong></p>
@@ -233,11 +410,27 @@
             Become a plant scientist
           </h2>
         </div>
-        <p class="step-copy">
-          Find one plant &mdash; outside, in your house, at school, or in a classroom. Spend about 2 minutes simply observing it
-          before answering the questions below. Don't worry about getting the "right" answer &mdash; scientists begin by observing
-          what is actually happening. Your job is to collect evidence: look closely at the stem, leaves, and light around the plant.
-        </p>
+
+        <div class="concept-visual">
+          <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A kid with a magnifying glass looks closely at a plant by a window">
+            <use href="#art-window" x="410" y="10" width="120" height="150"/>
+            <g class="anim-glow"><use href="#art-sun" x="420" y="24" width="44" height="44"/></g>
+            <path class="anim-flow" d="M408,70 L300,74" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+            <path class="anim-flow" d="M408,110 L292,112" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+            <rect x="180" y="180" width="200" height="12" rx="4" fill="#9C7350" stroke="#22301F" stroke-width="2.5"/>
+            <use href="#art-plant-bent" x="230" y="12" width="100" height="170"/>
+            <g class="anim-bob"><use href="#art-kid" x="50" y="40" width="90" height="153"/></g>
+            <use href="#art-magnifier" x="128" y="54" width="70" height="70"/>
+          </svg>
+          <p class="concept-visual-caption">Scientists start by looking closely. Your turn!</p>
+        </div>
+        <div class="text-box">
+          <p class="step-copy">
+            Find one plant &mdash; outside, in your house, at school, or in a classroom. Spend about 2 minutes simply observing it
+            before answering the questions below. Don't worry about getting the "right" answer &mdash; scientists begin by observing
+            what is actually happening. Your job is to collect evidence: look closely at the stem, leaves, and light around the plant.
+          </p>
+        </div>
 
         <div class="mini-card">
           <h3>Observation 1 &middot; Look at the stem</h3>
@@ -331,15 +524,74 @@
           <span class="step-number">Step 3</span>
           <h2>&#128161; Light is energy</h2>
         </div>
-        <p class="step-copy">We usually think of light as something that lets us see.</p>
-        <p class="step-copy">
-          But light does much more than that &mdash; light is a form of <strong>electromagnetic radiation</strong>. The basic idea
-          is simple: light can travel through space and carry energy from one place to another.
-        </p>
-        <p class="step-copy">
-          The light from the Sun travels through space, reaches Earth, and provides energy that plants can capture. Sunlight
-          shining on a leaf isn't just making the leaf brighter &mdash; it is delivering energy.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">We usually think of light as something that lets us see.</p>
+          <p class="step-copy">
+            But light does much more than that &mdash; light is a form of <strong>electromagnetic radiation</strong>. The basic idea
+            is simple: light can travel through space and carry energy from one place to another.
+          </p>
+          <p class="step-copy">
+            The light from the Sun travels through space, reaches Earth, and provides energy that plants can capture. Sunlight
+            shining on a leaf isn't just making the leaf brighter &mdash; it is delivering energy.
+          </p>
+        </div>
+        <p class="step-copy">Follow the light, one picture at a time:</p>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 220" role="img" aria-label="Light travels from the Sun to a leaf, carrying energy">
+                <g class="anim-glow"><use href="#art-sun" x="20" y="55" width="110" height="110"/></g>
+                <path class="anim-flow" d="M138,84 L388,98" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M142,110 L388,112" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M138,136 L388,126" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <g class="anim-drift is-short"><use href="#art-energy" x="170" y="60" width="24" height="32"/></g>
+                <g class="anim-drift is-short" style="animation-delay: -1.2s;"><use href="#art-energy" x="190" y="128" width="24" height="32"/></g>
+                <path d="M390,112 C420,62 490,57 538,112 C490,167 420,162 390,112 Z" fill="#6fae7f" stroke="#2f6b4f" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M398,112 H522 M440,112 L462,86 M440,112 L462,138 M480,112 L500,90 M480,112 L500,134" stroke="#2f6b4f" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <text x="262" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#c1801e" font-family="'Baloo 2', sans-serif">light carries energy</text>
+                <text x="464" y="190" text-anchor="middle" font-size="15" font-weight="800" fill="#2f6b4f" font-family="'Baloo 2', sans-serif">leaf</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>Sunlight travels all the way from the Sun to a leaf. Light carries <strong>energy</strong>.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 220" role="img" aria-label="The leaf catches the light energy and makes sugar, which is food for the plant">
+                <g class="anim-glow"><use href="#art-sun" x="16" y="10" width="64" height="64"/></g>
+                <path class="anim-flow" d="M80,54 L190,92" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M70,74 L170,112" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path d="M150,120 C190,50 300,45 362,120 C300,195 190,190 150,120 Z" fill="#6fae7f" stroke="#2f6b4f" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M160,120 H346 M220,120 L248,84 M220,120 L248,156 M280,120 L306,90 M280,120 L306,150" stroke="#2f6b4f" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M374,120 H414" stroke="var(--muted-soft)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M414,108 L430,120 L414,132 Z" fill="var(--muted-soft)"/>
+                <g class="anim-bob">
+                  <use href="#art-sugar" x="444" y="76" width="40" height="40"/>
+                  <use href="#art-sugar" x="490" y="104" width="40" height="40"/>
+                  <use href="#art-sugar" x="448" y="128" width="40" height="40"/>
+                </g>
+                <text x="140" y="36" font-size="15" font-weight="800" fill="#c1801e" font-family="'Baloo 2', sans-serif">light energy in</text>
+                <text x="488" y="194" text-anchor="middle" font-size="15" font-weight="800" fill="#c1801e" font-family="'Baloo 2', sans-serif">sugar = food!</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>The leaf catches that energy and uses it to make sugar: food for the plant. This is called <strong>photosynthesis</strong>.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 220" role="img" aria-label="Animated: with lots of light, the plant grows taller">
+                <g class="anim-glow"><use href="#art-sun" x="430" y="8" width="76" height="76"/></g>
+                <path class="anim-flow" d="M436,70 L316,96" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M444,90 L320,136" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <g class="m4-sway"><use href="#art-plant" x="230" y="44" width="100" height="170"/></g>
+                <path d="M196,190 V86" stroke="#2f6b4f" stroke-width="5" stroke-linecap="round"/>
+                <path d="M184,98 L196,80 L208,98 Z" fill="#2f6b4f"/>
+                <text x="120" y="126" text-anchor="middle" font-size="15" font-weight="800" fill="#2f6b4f" font-family="'Baloo 2', sans-serif">more light</text>
+                <text x="120" y="146" text-anchor="middle" font-size="15" font-weight="800" fill="#2f6b4f" font-family="'Baloo 2', sans-serif">= more growth</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>The plant uses that food to grow. More light means more food, so growing toward the light helps a plant.</p>
+          </div>
+        </div>
 
         <div class="icon-row" data-anim-loop data-anim="zoom">
           <div class="icon-row-line"></div>
@@ -378,14 +630,16 @@
           </div>
         </div>
 
-        <p class="step-copy">
-          Plants use that energy during photosynthesis to build energy-rich molecules &mdash; molecules that are later used by the
-          plant, and ultimately by other organisms that eat the plant.
-        </p>
-        <p class="step-copy">
-          But here's something interesting: not all light is the same. The light we see as different colors is made up of
-          electromagnetic radiation with different wavelengths.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            Plants use that energy during photosynthesis to build energy-rich molecules &mdash; molecules that are later used by the
+            plant, and ultimately by other organisms that eat the plant.
+          </p>
+          <p class="step-copy">
+            But here's something interesting: not all light is the same. The light we see as different colors is made up of
+            electromagnetic radiation with different wavelengths.
+          </p>
+        </div>
 
         <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -398,8 +652,10 @@
           <span class="step-number">Step 4</span>
           <h2>&#127754; What is wavelength?</h2>
         </div>
-        <p class="step-copy">Imagine watching waves move across the surface of water.</p>
-        <p class="step-copy">The distance from one wave peak to the next is called the <strong>wavelength</strong>.</p>
+        <div class="text-box">
+          <p class="step-copy">Imagine watching waves move across the surface of water.</p>
+          <p class="step-copy">The distance from one wave peak to the next is called the <strong>wavelength</strong>.</p>
+        </div>
 
         <div class="concept-visual">
           <svg viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" data-anim="wave">
@@ -412,13 +668,14 @@
           <p class="concept-visual-caption">The distance from one peak to the next &mdash; here, every peak is spaced the same distance apart.</p>
         </div>
 
-        <p class="step-copy">
-          Light can behave like a wave too &mdash; except the wavelengths of visible light are incredibly small. Wavelength is
-          usually measured in nanometers (nm). To put that into perspective, 1 millimeter is about the thickness of a penny. One
-          nanometer is one millionth of a millimeter &mdash; 1&nbsp;mm&nbsp;=&nbsp;1,000,000&nbsp;nm.
-        </p>
-
-        <p class="step-copy"><strong>&#127752; Different wavelengths, different colors.</strong> Visible light contains a range of wavelengths that our eyes perceive as different colors:</p>
+        <div class="text-box">
+          <p class="step-copy">
+            Light can behave like a wave too &mdash; except the wavelengths of visible light are incredibly small. Wavelength is
+            usually measured in nanometers (nm). To put that into perspective, 1 millimeter is about the thickness of a penny. One
+            nanometer is one millionth of a millimeter &mdash; 1&nbsp;mm&nbsp;=&nbsp;1,000,000&nbsp;nm.
+          </p>
+          <p class="step-copy"><strong>&#127752; Different wavelengths, different colors.</strong> Visible light contains a range of wavelengths that our eyes perceive as different colors:</p>
+        </div>
 
         <div class="spectrum-row" data-anim="spectrum">
           <div class="spectrum-chip" style="background:#3b7dd8;"><span>&#128309; Blue</span><span>~450 nm</span></div>
@@ -429,7 +686,9 @@
         </div>
         <p class="step-copy" style="font-size: 13px;">Blue light has a shorter wavelength than red light. Red light has a longer wavelength than blue light.</p>
 
-        <p class="step-copy"><strong>&#127752; Quick check</strong> &mdash; look at the rainbow above.</p>
+        <div class="text-box">
+          <p class="step-copy"><strong>&#127752; Quick check</strong> &mdash; look at the rainbow above.</p>
+        </div>
 
         <div class="mini-card">
           <p>Which color has the longest wavelength?</p>
@@ -480,11 +739,13 @@
         </div>
 
         <h3 class="step-subhead">&#9889; Energy and light</h3>
-        <p class="step-copy">We know light carries energy. But does the amount of energy depend on the wavelength? <strong>Yes.</strong></p>
-        <p class="step-copy">
-          Light travels as individual particles called photons. A shorter-wavelength photon carries more energy than a
-          longer-wavelength one.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">We know light carries energy. But does the amount of energy depend on the wavelength? <strong>Yes.</strong></p>
+          <p class="step-copy">
+            Light travels as individual particles called photons. A shorter-wavelength photon carries more energy than a
+            longer-wavelength one.
+          </p>
+        </div>
 
         <div class="concept-visual">
           <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" data-anim="wave">
@@ -505,14 +766,16 @@
           <p class="concept-visual-caption">A useful relationship: <strong>Energy &prop; 1 / wavelength</strong> &mdash; the shorter the wavelength, the more energy each photon carries.</p>
         </div>
 
-        <p class="step-copy">
-          So within visible light: blue light (shorter wavelength) carries more energy per photon, while red light (longer
-          wavelength) carries less.
-        </p>
-        <p class="step-copy">
-          When a plant absorbs light, it isn't simply absorbing "color" &mdash; it is absorbing energy carried by photons of
-          particular wavelengths.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            So within visible light: blue light (shorter wavelength) carries more energy per photon, while red light (longer
+            wavelength) carries less.
+          </p>
+          <p class="step-copy">
+            When a plant absorbs light, it isn't simply absorbing "color" &mdash; it is absorbing energy carried by photons of
+            particular wavelengths.
+          </p>
+        </div>
 
         <div class="mini-card">
           <p>Which photon has more energy?</p>
@@ -582,10 +845,12 @@
           <div class="feedback-box">Pick a choice and submit.</div>
         </div>
 
-        <p class="step-copy">
-          <strong>&#127807; Chlorophyll</strong> absorbs light especially strongly in the blue and red parts of the spectrum. It
-          absorbs green light much less strongly.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            <strong>&#127807; Chlorophyll</strong> absorbs light especially strongly in the blue and red parts of the spectrum. It
+            absorbs green light much less strongly.
+          </p>
+        </div>
 
         <div class="concept-visual">
           <svg viewBox="0 0 700 170" xmlns="http://www.w3.org/2000/svg" data-anim="absorb">
@@ -612,10 +877,12 @@
           <p class="concept-visual-caption">Blue and red light are absorbed by chlorophyll. Green light is reflected back to our eyes &mdash; one reason leaves look green.</p>
         </div>
 
-        <p class="step-copy">
-          So when sunlight reaches a leaf, some wavelengths are absorbed, and some are reflected or transmitted. The wavelengths
-          that reach our eyes influence the color we see.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            So when sunlight reaches a leaf, some wavelengths are absorbed, and some are reflected or transmitted. The wavelengths
+            that reach our eyes influence the color we see.
+          </p>
+        </div>
 
         <div class="callout callout-primary">
           <div class="callout-icon" data-mascot="curious" data-mascot-size="42" style="width: 48px; height: 54px; overflow: visible;"></div>
@@ -630,7 +897,9 @@
         </div>
 
         <h3 class="step-subhead">Return to the mystery</h3>
-        <p class="step-copy">We now know:</p>
+        <div class="text-box">
+          <p class="step-copy">We now know:</p>
+        </div>
         <ul class="recap-list">
           <li><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c8 0 14-6 14-16-10 0-16 6-16 14z"></path><path d="M6 18c3-4 6-7 12-12"></path></svg></span> Plants need light energy for photosynthesis.</li>
           <li><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c8 0 14-6 14-16-10 0-16 6-16 14z"></path><path d="M6 18c3-4 6-7 12-12"></path></svg></span> Light comes in different wavelengths.</li>
@@ -639,7 +908,9 @@
           <li><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c8 0 14-6 14-16-10 0-16 6-16 14z"></path><path d="M6 18c3-4 6-7 12-12"></path></svg></span> Plants have specialized light-sensing molecules that let them respond to light.</li>
           <li><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c8 0 14-6 14-16-10 0-16 6-16 14z"></path><path d="M6 18c3-4 6-7 12-12"></path></svg></span> Plants can respond to the direction of light.</li>
         </ul>
-        <p class="step-copy">But we still haven't answered the original question: &#127793; how does a plant actually grow toward the light?</p>
+        <div class="text-box">
+          <p class="step-copy">But we still haven't answered the original question: &#127793; how does a plant actually grow toward the light?</p>
+        </div>
 
         <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -652,13 +923,86 @@
           <span class="step-number">Step 6</span>
           <h2>&#127793; Plants respond to the direction of light</h2>
         </div>
-        <p class="step-copy">
-          The growth of a plant in response to the direction of light is called <strong>phototropism</strong>. Photo = light,
-          tropism = directional growth response.
-        </p>
-        <p class="step-copy">
-          Many plant shoots show <strong>positive phototropism</strong>, meaning they grow toward a light source.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            The growth of a plant in response to the direction of light is called <strong>phototropism</strong>. Photo = light,
+            tropism = directional growth response.
+          </p>
+          <p class="step-copy">
+            Many plant shoots show <strong>positive phototropism</strong>, meaning they grow toward a light source.
+          </p>
+        </div>
+        <p class="step-copy">How can a plant tell where the light is? Watch it happen, one picture at a time:</p>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A close-up of a stem. Light comes from the right. The right side is bright and the left side is in shade.">
+                <g class="anim-glow"><use href="#art-sun" x="452" y="40" width="80" height="80"/></g>
+                <path class="anim-flow" d="M452,80 L332,90" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M452,110 L332,130" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M456,140 L332,170" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path d="M235,230 V74 C235,22 325,22 325,74 V230" fill="#a8d8a0" stroke="#2f6b4f" stroke-width="3"/>
+                <path d="M237,230 V74 C237,44 256,30 280,28 V230 Z" fill="#22301F" opacity="0.25"/>
+                <text x="150" y="120" text-anchor="middle" font-size="16" font-weight="800" fill="#4f6f8f" font-family="'Baloo 2', sans-serif">shaded side</text>
+                <path d="M196,128 L232,140" stroke="#4f6f8f" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="410" y="210" text-anchor="middle" font-size="16" font-weight="800" fill="#c1801e" font-family="'Baloo 2', sans-serif">bright side</text>
+                <path d="M372,198 L330,184" stroke="#c1801e" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>When light comes from one side, that side of the stem is bright. The other side is in <strong>shade</strong>.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The tip of the stem has tiny light sensors. The ones on the bright side light up in blue light.">
+                <path class="anim-flow" d="M540,70 L372,96" fill="none" stroke="#3b7dd8" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M540,110 L372,124" fill="none" stroke="#3b7dd8" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M540,150 L368,156" fill="none" stroke="#3b7dd8" stroke-width="4" stroke-linecap="round"/>
+                <text x="470" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="#3b7dd8" font-family="'Baloo 2', sans-serif">blue light</text>
+                <path d="M200,230 V122 C200,30 360,30 360,122 V230" fill="#a8d8a0" stroke="#2f6b4f" stroke-width="3"/>
+                <path d="M202,230 V122 C202,66 236,42 280,40 V230 Z" fill="#22301F" opacity="0.25"/>
+                <g fill="#9db8d3" stroke="#4f6f8f" stroke-width="2" opacity="0.6">
+                  <circle cx="240" cy="64" r="7"/><circle cx="218" cy="92" r="7"/><circle cx="210" cy="124" r="7"/>
+                </g>
+                <g class="anim-glow" fill="#3b7dd8" stroke="#22301F" stroke-width="2">
+                  <circle cx="320" cy="64" r="9"/><circle cx="342" cy="92" r="9"/><circle cx="350" cy="124" r="9"/>
+                </g>
+                <text x="110" y="70" text-anchor="middle" font-size="16" font-weight="800" fill="#22301F" font-family="'Baloo 2', sans-serif">light sensors</text>
+                <path d="M150,76 L208,90" stroke="#22301F" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="110" y="200" text-anchor="middle" font-size="14" font-weight="800" fill="#4f6f8f" font-family="'Baloo 2', sans-serif">shade: sensors quiet</text>
+                <text x="460" y="210" text-anchor="middle" font-size="14" font-weight="800" fill="#3b7dd8" font-family="'Baloo 2', sans-serif">bright: sensors light up</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>The tip of the stem has tiny <strong>light sensors</strong>. They notice blue light, and they can tell which side is brighter.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 236" role="img" aria-label="An experiment: a seedling with its tip covered by a little cap stays straight. A seedling with an uncovered tip bends toward the light.">
+                <g class="anim-glow"><use href="#art-sun" x="468" y="26" width="72" height="72"/></g>
+                <path class="anim-flow" d="M470,64 L392,88" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M470,84 L196,86" fill="none" stroke="#e3a83b" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                <path d="M80,190 H440" stroke="#7a5738" stroke-width="5" stroke-linecap="round"/>
+                <path d="M170,190 C170,160 170,120 170,82" fill="none" stroke="#2f6b4f" stroke-width="5" stroke-linecap="round"/>
+                <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(170 140) rotate(205) scale(.8)"/>
+                <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(170 126) rotate(-25) scale(.8)"/>
+                <path d="M156,96 L170,56 L184,96 Z" fill="#c9d1d8" stroke="#6f7c87" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M330,190 C330,154 336,118 374,92" fill="none" stroke="#2f6b4f" stroke-width="5" stroke-linecap="round"/>
+                <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(331 150) rotate(205) scale(.8)"/>
+                <use href="#art-leaf" x="-2" y="-12" width="32" height="24" transform="translate(336 128) rotate(-25) scale(.8)"/>
+                <circle class="anim-glow" cx="375" cy="91" r="9" fill="#e3a83b" opacity="0.8"/>
+                <g font-size="14" font-weight="800" font-family="'Baloo 2', sans-serif" text-anchor="middle">
+                  <text x="170" y="212" fill="#6f7c87">tip covered:</text>
+                  <text x="170" y="230" fill="#6f7c87">no bend</text>
+                  <text x="340" y="212" fill="#2f6b4f">tip uncovered:</text>
+                  <text x="340" y="230" fill="#2f6b4f">bends to the light</text>
+                </g>
+                <text x="104" y="60" text-anchor="middle" font-size="14" font-weight="800" fill="#6f7c87" font-family="'Baloo 2', sans-serif">little cap</text>
+                <path d="M126,64 L156,74" stroke="#6f7c87" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>Scientists tested this. When they covered just the tip with a tiny cap, the plant did <strong>not</strong> bend. The tip is where a plant senses the light!</p>
+          </div>
+        </div>
 
         <div class="concept-visual">
           <div class="compare-row" style="width: 100%;">
@@ -735,18 +1079,126 @@
           <span class="step-number">Step 7</span>
           <h2>&#129514; Meet auxin</h2>
         </div>
-        <p class="step-copy">
-          Plants use chemical signals called hormones to control growth. One important plant hormone is called <strong>auxin</strong>.
-        </p>
-        <p class="step-copy">
-          When light comes mainly from one side of a plant shoot, specialized light-sensing molecules help the plant detect the
-          direction of the light. The plant then changes how auxin is distributed within the shoot.
-        </p>
-        <p class="step-copy">
-          In a typical shoot showing positive phototropism, more auxin accumulates on the <strong>shaded side</strong>, and the
-          cells on that side elongate more &mdash; so: more growth on one side &rarr; unequal growth &rarr; stem bends &rarr; plant
-          grows toward the light.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            Plants use chemical signals called hormones to control growth. One important plant hormone is called <strong>auxin</strong>.
+          </p>
+          <p class="step-copy">
+            When light comes mainly from one side of a plant shoot, specialized light-sensing molecules help the plant detect the
+            direction of the light. The plant then changes how auxin is distributed within the shoot.
+          </p>
+          <p class="step-copy">
+            In a typical shoot showing positive phototropism, more auxin accumulates on the <strong>shaded side</strong>, and the
+            cells on that side elongate more &mdash; so: more growth on one side &rarr; unequal growth &rarr; stem bends &rarr; plant
+            grows toward the light.
+          </p>
+        </div>
+        <p class="step-copy">Let's zoom into the tip of the stem, one picture at a time:</p>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A magnifying glass over the tip of the plant's stem. The light is on the right.">
+                <g class="anim-glow"><use href="#art-sun" x="440" y="30" width="80" height="80"/></g>
+                <path class="anim-flow" d="M440,80 L276,74" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M444,104 L280,112" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <use href="#art-plant" x="190" y="40" width="100" height="170"/>
+                <use href="#art-magnifier" x="194" y="28" width="110" height="110"/>
+                <text x="140" y="60" text-anchor="middle" font-size="16" font-weight="800" fill="#22301F" font-family="'Baloo 2', sans-serif">stem tip</text>
+                <path d="M170,66 L200,74" stroke="#22301F" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>Here's our plant. The light comes from the right. Let's look inside the stem tip.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Inside the stem: two columns of cells. Purple auxin dots are spread on both sides.">
+                <g class="anim-glow"><use href="#art-sun" x="455" y="40" width="80" height="80"/></g>
+                <path class="anim-flow" d="M455,90 L346,104" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M455,120 L346,150" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M460,150 L346,192" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <rect x="218" y="62" width="124" height="156" rx="20" fill="#eef6ee" stroke="#2f6b4f" stroke-width="3"/>
+                <g fill="#dfe6ee" stroke="#4f6f8f" stroke-width="2.5"><rect x="224" y="178" width="52" height="32" rx="9"/><rect x="224" y="142" width="52" height="32" rx="9"/><rect x="224" y="106" width="52" height="32" rx="9"/><rect x="224" y="70" width="52" height="32" rx="9"/></g>
+                <g fill="#fdf1dc" stroke="#c1801e" stroke-width="2.5"><rect x="284" y="178" width="52" height="32" rx="9"/><rect x="284" y="142" width="52" height="32" rx="9"/><rect x="284" y="106" width="52" height="32" rx="9"/><rect x="284" y="70" width="52" height="32" rx="9"/></g>
+                <g class="anim-glow" fill="#9a7cc0" stroke="#5d4680" stroke-width="1.5">
+                  <circle cx="242" cy="86" r="6"/><circle cx="258" cy="158" r="6"/><circle cx="244" cy="194" r="6"/>
+                  <circle cx="300" cy="86" r="6"/><circle cx="318" cy="122" r="6"/><circle cx="302" cy="158" r="6"/><circle cx="320" cy="194" r="6"/>
+                </g>
+                <circle cx="50" cy="30" r="7" fill="#9a7cc0" stroke="#5d4680" stroke-width="1.5"/>
+                <text x="64" y="36" font-size="16" font-weight="800" fill="#5d4680" font-family="'Baloo 2', sans-serif">auxin</text>
+                <text x="150" y="140" text-anchor="middle" font-size="16" font-weight="800" fill="#4f6f8f" font-family="'Baloo 2', sans-serif">shaded side</text>
+                <text x="410" y="218" text-anchor="middle" font-size="16" font-weight="800" fill="#c1801e" font-family="'Baloo 2', sans-serif">light side</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>Inside, the stem is made of <strong>cells</strong> stacked like bricks. Auxin is spread on both sides.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Animated: the auxin dots slide from the light side over to the shaded side">
+                <g class="anim-glow"><use href="#art-sun" x="455" y="40" width="80" height="80"/></g>
+                <path class="anim-flow" d="M455,90 L346,104" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M455,120 L346,150" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M460,150 L346,192" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <rect x="218" y="62" width="124" height="156" rx="20" fill="#eef6ee" stroke="#2f6b4f" stroke-width="3"/>
+                <g fill="#dfe6ee" stroke="#4f6f8f" stroke-width="2.5"><rect x="224" y="178" width="52" height="32" rx="9"/><rect x="224" y="142" width="52" height="32" rx="9"/><rect x="224" y="106" width="52" height="32" rx="9"/><rect x="224" y="70" width="52" height="32" rx="9"/></g>
+                <g fill="#fdf1dc" stroke="#c1801e" stroke-width="2.5"><rect x="284" y="178" width="52" height="32" rx="9"/><rect x="284" y="142" width="52" height="32" rx="9"/><rect x="284" y="106" width="52" height="32" rx="9"/><rect x="284" y="70" width="52" height="32" rx="9"/></g>
+                <g fill="#9a7cc0" stroke="#5d4680" stroke-width="1.5">
+                  <circle cx="242" cy="86" r="6"/><circle cx="258" cy="158" r="6"/><circle cx="244" cy="194" r="6"/>
+                </g>
+                <g class="m4-slide" style="--m4-dx: -58px;" fill="#9a7cc0" stroke="#5d4680" stroke-width="1.5">
+                  <circle cx="300" cy="86" r="6"/><circle cx="318" cy="122" r="6"/><circle cx="302" cy="158" r="6"/><circle cx="320" cy="194" r="6"/>
+                </g>
+                <path d="M318,52 C300,30 264,30 248,50" fill="none" stroke="#5d4680" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M240,40 L246,58 L258,46 Z" fill="#5d4680"/>
+                <text x="120" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#5d4680" font-family="'Baloo 2', sans-serif">auxin moves</text>
+                <text x="120" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#5d4680" font-family="'Baloo 2', sans-serif">into the shade</text>
+                <text x="150" y="140" text-anchor="middle" font-size="16" font-weight="800" fill="#4f6f8f" font-family="'Baloo 2', sans-serif">shaded side</text>
+                <text x="410" y="218" text-anchor="middle" font-size="16" font-weight="800" fill="#c1801e" font-family="'Baloo 2', sans-serif">light side</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>The plant moves auxin <strong>away from the light</strong>, over to the shaded side.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Animated: the cells on the shaded side, full of auxin, grow longer. The light-side cells stay short.">
+                <g class="anim-glow"><use href="#art-sun" x="455" y="40" width="80" height="80"/></g>
+                <path class="anim-flow" d="M455,120 L346,150" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M460,150 L346,192" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <g class="m4-stretch" fill="#dfe6ee" stroke="#4f6f8f" stroke-width="2.5"><rect x="224" y="178" width="52" height="32" rx="9"/><rect x="224" y="142" width="52" height="32" rx="9"/><rect x="224" y="106" width="52" height="32" rx="9"/><rect x="224" y="70" width="52" height="32" rx="9"/></g>
+                <g fill="#fdf1dc" stroke="#c1801e" stroke-width="2.5"><rect x="284" y="178" width="52" height="32" rx="9"/><rect x="284" y="142" width="52" height="32" rx="9"/><rect x="284" y="106" width="52" height="32" rx="9"/><rect x="284" y="70" width="52" height="32" rx="9"/></g>
+                <g fill="#9a7cc0" stroke="#5d4680" stroke-width="1.5">
+                  <circle cx="240" cy="196" r="6"/><circle cx="260" cy="186" r="6"/><circle cx="242" cy="158" r="6"/><circle cx="260" cy="148" r="6"/><circle cx="240" cy="122" r="6"/><circle cx="258" cy="112" r="6"/><circle cx="246" cy="86" r="6"/>
+                </g>
+                <path d="M196,206 V40" stroke="#4f6f8f" stroke-width="4" stroke-linecap="round"/>
+                <path d="M186,52 L196,34 L206,52 Z" fill="#4f6f8f"/>
+                <text x="120" y="110" text-anchor="middle" font-size="16" font-weight="800" fill="#4f6f8f" font-family="'Baloo 2', sans-serif">grows</text>
+                <text x="120" y="130" text-anchor="middle" font-size="16" font-weight="800" fill="#4f6f8f" font-family="'Baloo 2', sans-serif">longer</text>
+                <text x="410" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="#c1801e" font-family="'Baloo 2', sans-serif">grows a little</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">4</span>Auxin makes the shaded-side cells <strong>grow longer</strong>. The cells on the light side grow only a little.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The shaded side is now longer than the light side, so the stem curves toward the light">
+                <g class="anim-glow"><use href="#art-sun" x="450" y="16" width="80" height="80"/></g>
+                <path class="anim-flow" d="M455,80 L368,112" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M455,116 L342,142" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M460,154 L330,170" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path d="M200,215 H400" stroke="#7a5738" stroke-width="5" stroke-linecap="round"/>
+                <path d="M260,215 A200,200 0 0,1 331.4,61.8 L347.5,81 A175,175 0 0,0 285,215 Z" fill="#dfe6ee" stroke="#4f6f8f" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M285,215 A175,175 0 0,1 347.5,81 L363.6,100.1 A150,150 0 0,0 310,215 Z" fill="#fdf1dc" stroke="#c1801e" stroke-width="2.5" stroke-linejoin="round"/>
+                <g transform="translate(347.5 81) rotate(50)"><!-- the tip, with two young leaves --><path d="M-25,0 Q-22,-13 0,-15 Q22,-13 25,0 Z" fill="#a8d8a0" stroke="#2f6b4f" stroke-width="2.5" stroke-linejoin="round"/><path d="M-4,-12 C-20,-14 -40,-28 -44,-48 C-24,-46 -8,-32 -4,-12 Z" fill="#7cbf6a" stroke="#2f6b4f" stroke-width="2.5" stroke-linejoin="round"/><path d="M-5,-14 Q-24,-26 -38,-42" fill="none" stroke="#2f6b4f" stroke-width="1.5" stroke-linecap="round"/><path d="M4,-12 C20,-14 40,-28 44,-48 C24,-46 8,-32 4,-12 Z" fill="#7cbf6a" stroke="#2f6b4f" stroke-width="2.5" stroke-linejoin="round"/><path d="M5,-14 Q24,-26 38,-42" fill="none" stroke="#2f6b4f" stroke-width="1.5" stroke-linecap="round"/><path d="M-4,-13 Q0,-30 4,-13 Z" fill="#7cbf6a" stroke="#2f6b4f" stroke-width="2" stroke-linejoin="round"/></g>
+                <path d="M312.3,189 L263,180.2 M319,163.7 L272,146.6 M330.1,140 L286.8,115 M345.1,118.6 L306.8,86.4" stroke="#22301F" stroke-width="2" opacity="0.45"/>
+                <g class="anim-glow" fill="#9a7cc0" stroke="#5d4680" stroke-width="1.5"><circle cx="279.4" cy="166.6" r="6"/><circle cx="290.5" cy="135.9" r="6"/><circle cx="306.8" cy="107.7" r="6"/><circle cx="327.8" cy="82.8" r="6"/></g>
+                <text x="160" y="110" text-anchor="middle" font-size="16" font-weight="800" fill="#4f6f8f" font-family="'Baloo 2', sans-serif">long side</text>
+                <text x="160" y="130" text-anchor="middle" font-size="14" font-weight="800" fill="#4f6f8f" font-family="'Baloo 2', sans-serif">(shaded)</text>
+                <text x="440" y="200" text-anchor="middle" font-size="16" font-weight="800" fill="#c1801e" font-family="'Baloo 2', sans-serif">short side (lit)</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">5</span>Now one side of the stem is longer than the other. The long side pushes the tip over, so the stem <strong>bends toward the light</strong>.</p>
+          </div>
+        </div>
 
         <div class="concept-visual" data-anim="auxin">
           <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
@@ -811,7 +1263,9 @@
         </div>
 
         <h3 class="step-subhead">Solve the mystery</h3>
-        <p class="step-copy">Let's put all of the evidence together. Why does a plant grow toward light?</p>
+        <div class="text-box">
+          <p class="step-copy">Let's put all of the evidence together. Why does a plant grow toward light?</p>
+        </div>
         <ol class="recap-steps">
           <li>Plants need light energy for photosynthesis.</li>
           <li>Light contains different wavelengths and carries energy.</li>
@@ -822,7 +1276,9 @@
           <li>Cells on that side elongate more.</li>
           <li>Unequal growth causes the stem to bend toward the light.</li>
         </ol>
-        <p class="step-copy">This directional growth response is called:</p>
+        <div class="text-box">
+          <p class="step-copy">This directional growth response is called:</p>
+        </div>
         <div class="reveal-banner">&#127793; PHOTOTROPISM</div>
 
         <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
@@ -836,7 +1292,9 @@
           <span class="step-number">Step 8</span>
           <h2>&#128300; What if we move the light?</h2>
         </div>
-        <p class="step-copy">Imagine this experiment.</p>
+        <div class="text-box">
+          <p class="step-copy">Imagine this experiment.</p>
+        </div>
 
         <div style="display: flex; gap: 12px;">
           <div style="flex: 1; background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px; text-align: center;">
@@ -861,11 +1319,65 @@
           <div class="feedback-box">Pick a choice and submit.</div>
         </div>
 
+<div class="model-box" id="lamp-model">
+          <p class="step-copy" style="text-align: center;"><strong>&#127899;&#65039; Try it:</strong> pick where the lamp is, then press <strong>Grow 1 day</strong>. Move the lamp whenever you like.</p>
+          <svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A potted plant with lamps on the left, on top, and on the right. The plant bends toward the lit lamp as days go by.">
+            <g id="model-rays-left" stroke="#e3a83b" stroke-width="4" stroke-linecap="round" fill="none">
+              <path class="anim-flow" d="M104,80 L232,92"/><path class="anim-flow" d="M100,94 L232,128"/><path class="anim-flow" d="M94,104 L236,166"/>
+            </g>
+            <g id="model-rays-top" stroke="#e3a83b" stroke-width="4" stroke-linecap="round" fill="none">
+              <path class="anim-flow" d="M266,50 L226,118"/><path class="anim-flow" d="M294,50 L334,118"/>
+            </g>
+            <g id="model-rays-right" stroke="#e3a83b" stroke-width="4" stroke-linecap="round" fill="none">
+              <path class="anim-flow" d="M456,80 L328,92"/><path class="anim-flow" d="M460,94 L328,128"/><path class="anim-flow" d="M466,104 L324,166"/>
+            </g>
+            <g class="m4-lamp" id="model-lamp-left" transform="translate(90 70) rotate(-60)">
+              <line x1="0" y1="-34" x2="0" y2="-64" stroke="#22301F" stroke-width="3"/>
+              <path class="m4-shade" d="M-16,-34 H16 L26,-6 H-26 Z" fill="#2f6b4f" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle class="m4-bulb" cx="0" cy="0" r="9" stroke="#c1801e" stroke-width="2"/>
+            </g>
+            <g class="m4-lamp" id="model-lamp-top" transform="translate(280 40)">
+              <line x1="0" y1="-12" x2="0" y2="-50" stroke="#22301F" stroke-width="3"/>
+              <path class="m4-shade" d="M-16,-34 H16 L26,-6 H-26 Z" fill="#2f6b4f" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle class="m4-bulb" cx="0" cy="0" r="9" stroke="#c1801e" stroke-width="2"/>
+            </g>
+            <g class="m4-lamp" id="model-lamp-right" transform="translate(470 70) rotate(60)">
+              <line x1="0" y1="-34" x2="0" y2="-64" stroke="#22301F" stroke-width="3"/>
+              <path class="m4-shade" d="M-16,-34 H16 L26,-6 H-26 Z" fill="#2f6b4f" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle class="m4-bulb" cx="0" cy="0" r="9" stroke="#c1801e" stroke-width="2"/>
+            </g>
+            <path id="model-stem" d="M280,188 C280,150 280,130 280,118" fill="none" stroke="#2f6b4f" stroke-width="6" stroke-linecap="round"/>
+            <use id="model-leaf-1" href="#art-leaf" x="-2" y="-12" width="32" height="24"/>
+            <use id="model-leaf-2" href="#art-leaf" x="-2" y="-12" width="32" height="24"/>
+            <use id="model-leaf-3" href="#art-leaf" x="-2" y="-12" width="32" height="24"/>
+            <use id="model-leaf-4" href="#art-leaf" x="-2" y="-12" width="32" height="24"/>
+            <g id="model-auxin" fill="#9a7cc0" stroke="#5d4680" stroke-width="1.5">
+              <circle r="4.5"/><circle r="4.5"/><circle r="4.5"/><circle r="4.5"/>
+            </g>
+            <use href="#art-pot" x="245" y="182" width="70" height="45.5"/>
+            <text id="model-day" x="30" y="214" font-size="20" font-weight="800" fill="#22301F" font-family="'Baloo 2', sans-serif">Day 0</text>
+            <circle cx="452" cy="208" r="6" fill="#9a7cc0" stroke="#5d4680" stroke-width="1.5"/>
+            <text x="464" y="214" font-size="15" font-weight="800" fill="#5d4680" font-family="'Baloo 2', sans-serif">auxin</text>
+          </svg>
+          <div class="model-controls">
+            <button class="model-toggle" type="button" id="lamp-left" aria-pressed="false">&#128161; Lamp left</button>
+            <button class="model-toggle" type="button" id="lamp-top" aria-pressed="false">&#128161; Lamp on top</button>
+            <button class="model-toggle" type="button" id="lamp-right" aria-pressed="true">&#128161; Lamp right</button>
+          </div>
+          <div class="model-controls">
+            <button class="model-toggle" type="button" id="lamp-reset">&#8634; Start over</button>
+            <button class="model-toggle" type="button" id="lamp-grow">&#127793; Grow 1 day</button>
+          </div>
+          <p class="model-readout" id="lamp-readout" aria-live="polite">Day 0. The lamp is on the right. Press Grow 1 day.</p>
+        </div>
+
         <h3 class="step-subhead">&#129513; Build the response</h3>
-        <p class="step-copy">
-          We've spent the last part of the mission figuring out how plants respond to light. Before we turn this into code, put
-          the steps in the correct order.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            We've spent the last part of the mission figuring out how plants respond to light. Before we turn this into code, put
+            the steps in the correct order.
+          </p>
+        </div>
 
         <div class="sequence-block">
           <div class="sequence-builder" data-answer='["Light comes mainly from one side","The plant detects the direction of the light","Auxin becomes redistributed","Cells on one side elongate more","The stem bends","The plant grows toward the light"]'>
@@ -894,10 +1406,12 @@
           <span class="step-number">Step 9</span>
           <h2>&#128187; Code it</h2>
         </div>
-        <p class="step-copy">
-          You've just learned that plants can bend toward light because the two sides of a stem can grow at different rates.
-          Now we're going to use a tiny piece of code to model what happens to the two sides of a plant over several days.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            You've just learned that plants can bend toward light because the two sides of a stem can grow at different rates.
+            Now we're going to use a tiny piece of code to model what happens to the two sides of a plant over several days.
+          </p>
+        </div>
         <div class="callout callout-tip">
           <div class="callout-icon" data-mascot="curious" data-mascot-size="42" style="width: 48px; height: 54px; overflow: visible;"></div>
           <div class="callout-body">
@@ -910,16 +1424,20 @@
         </div>
 
         <h3 class="step-subhead">&#128273; What is a variable?</h3>
-        <p class="step-copy">A <strong>variable</strong> is a name that stores information. For example:</p>
+        <div class="text-box">
+          <p class="step-copy">A <strong>variable</strong> is a name that stores information. For example:</p>
+        </div>
         <div class="code-console">
           <div class="code-toolbar">
             <div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div>
           </div>
           <pre class="code-static" data-code-static>height = 5</pre>
         </div>
-        <p class="step-copy">
-          This tells the computer: "Remember that height is 5." We can give different variables different values:
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            This tells the computer: "Remember that height is 5." We can give different variables different values:
+          </p>
+        </div>
         <div class="code-console">
           <div class="code-toolbar">
             <div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div>
@@ -927,16 +1445,20 @@
           <pre class="code-static" data-code-static>shaded_side = 5
 light_side = 8</pre>
         </div>
-        <p class="step-copy">
-          Now the computer remembers <code class="code-inline">shaded_side = 5</code> and
-          <code class="code-inline">light_side = 8</code>. In our plant model, we'll use variables to keep track of how much
-          each side of the stem has grown.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            Now the computer remembers <code class="code-inline">shaded_side = 5</code> and
+            <code class="code-inline">light_side = 8</code>. In our plant model, we'll use variables to keep track of how much
+            each side of the stem has grown.
+          </p>
+        </div>
 
         <h3 class="step-subhead">&#128260; What is a for loop?</h3>
-        <p class="step-copy">
-          Sometimes we want a computer to repeat the same action many times. Instead of writing the same line over and over&hellip;
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            Sometimes we want a computer to repeat the same action many times. Instead of writing the same line over and over&hellip;
+          </p>
+        </div>
         <div class="code-console">
           <div class="code-toolbar">
             <div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div>
@@ -947,10 +1469,12 @@ print("Day 3")
 print("Day 4")
 print("Day 5")</pre>
         </div>
-        <p class="step-copy">
-          &hellip;we can use a <strong>for loop</strong>. A for loop tells the computer: "Repeat these instructions a certain
-          number of times." For example:
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            &hellip;we can use a <strong>for loop</strong>. A for loop tells the computer: "Repeat these instructions a certain
+            number of times." For example:
+          </p>
+        </div>
         <div class="code-console">
           <div class="code-toolbar">
             <div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div>
@@ -958,10 +1482,12 @@ print("Day 5")</pre>
           <pre class="code-static" data-code-static data-anim="type">for day in range(5):
     print(day)</pre>
         </div>
-        <p class="step-copy">
-          This tells the computer to repeat the instructions 5 times. The loop goes through 0, 1, 2, 3, 4 &mdash; so the computer
-          is doing the same thing once for each day. In our plant model, we'll use a for loop to represent 5 days of growth.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            This tells the computer to repeat the instructions 5 times. The loop goes through 0, 1, 2, 3, 4 &mdash; so the computer
+            is doing the same thing once for each day. In our plant model, we'll use a for loop to represent 5 days of growth.
+          </p>
+        </div>
         <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </span></button>
@@ -973,11 +1499,13 @@ print("Day 5")</pre>
           <span class="step-number">Step 10</span>
           <h2>&#128064; Read the code</h2>
         </div>
-        <p class="step-copy">
-          Now let's put the ideas together. Imagine a plant receiving light from one side. Because of the way auxin affects
-          the shoot, both sides of the stem keep growing &mdash; but the shaded side elongates faster than the side facing the
-          light. Our code will represent that difference.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            Now let's put the ideas together. Imagine a plant receiving light from one side. Because of the way auxin affects
+            the shoot, both sides of the stem keep growing &mdash; but the shaded side elongates faster than the side facing the
+            light. Our code will represent that difference.
+          </p>
+        </div>
         <div class="code-console">
           <div class="code-toolbar">
             <div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div>
@@ -1025,7 +1553,9 @@ light_side = 1</code>
           <span class="step-number">Step 11</span>
           <h2>&#127919; Run the model</h2>
         </div>
-        <p class="step-copy">Before you run it, what numbers do you predict?</p>
+        <div class="text-box">
+          <p class="step-copy">Before you run it, what numbers do you predict?</p>
+        </div>
         <div style="display: flex; gap: 16px; flex-wrap: wrap;">
           <label style="flex: 1; min-width: 150px; display: flex; flex-direction: column; gap: 6px;">
             <span class="notebook-label">Shaded side, your guess</span>
@@ -1066,6 +1596,51 @@ print("Light side:", light_side)</textarea>
           <pre id="code-output" class="code-output">Output will appear here.</pre>
         </div>
 
+        <div class="model-box" id="run-scene">
+          <p class="step-copy" style="text-align: center;"><strong>&#128250; Your code, as a picture.</strong> It changes every time you press Run.</p>
+          <svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A picture of what your code worked out: where the lamp is, and which way the plant leans">
+            <g id="run-rays-left" stroke="#e3a83b" stroke-width="4" stroke-linecap="round" fill="none">
+              <path class="anim-flow" d="M104,80 L232,92"/><path class="anim-flow" d="M100,94 L232,128"/><path class="anim-flow" d="M94,104 L236,166"/>
+            </g>
+            <g id="run-rays-top" stroke="#e3a83b" stroke-width="4" stroke-linecap="round" fill="none">
+              <path class="anim-flow" d="M266,50 L226,118"/><path class="anim-flow" d="M294,50 L334,118"/>
+            </g>
+            <g id="run-rays-right" stroke="#e3a83b" stroke-width="4" stroke-linecap="round" fill="none">
+              <path class="anim-flow" d="M456,80 L328,92"/><path class="anim-flow" d="M460,94 L328,128"/><path class="anim-flow" d="M466,104 L324,166"/>
+            </g>
+            <g class="m4-lamp" id="run-lamp-left" transform="translate(90 70) rotate(-60)">
+              <line x1="0" y1="-34" x2="0" y2="-64" stroke="#22301F" stroke-width="3"/>
+              <path class="m4-shade" d="M-16,-34 H16 L26,-6 H-26 Z" fill="#2f6b4f" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle class="m4-bulb" cx="0" cy="0" r="9" stroke="#c1801e" stroke-width="2"/>
+            </g>
+            <g class="m4-lamp" id="run-lamp-top" transform="translate(280 40)">
+              <line x1="0" y1="-12" x2="0" y2="-50" stroke="#22301F" stroke-width="3"/>
+              <path class="m4-shade" d="M-16,-34 H16 L26,-6 H-26 Z" fill="#2f6b4f" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle class="m4-bulb" cx="0" cy="0" r="9" stroke="#c1801e" stroke-width="2"/>
+            </g>
+            <g class="m4-lamp" id="run-lamp-right" transform="translate(470 70) rotate(60)">
+              <line x1="0" y1="-34" x2="0" y2="-64" stroke="#22301F" stroke-width="3"/>
+              <path class="m4-shade" d="M-16,-34 H16 L26,-6 H-26 Z" fill="#2f6b4f" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle class="m4-bulb" cx="0" cy="0" r="9" stroke="#c1801e" stroke-width="2"/>
+            </g>
+            <g id="run-sun" style="display: none;" class="anim-glow"><use href="#art-sun" x="160" y="6" width="46" height="46"/></g>
+            <path id="run-stem" d="M280,188 C280,150 280,130 280,118" fill="none" stroke="#2f6b4f" stroke-width="6" stroke-linecap="round"/>
+            <use id="run-leaf-1" href="#art-leaf" x="-2" y="-12" width="32" height="24"/>
+            <use id="run-leaf-2" href="#art-leaf" x="-2" y="-12" width="32" height="24"/>
+            <use id="run-leaf-3" href="#art-leaf" x="-2" y="-12" width="32" height="24"/>
+            <use id="run-leaf-4" href="#art-leaf" x="-2" y="-12" width="32" height="24"/>
+            <g id="run-auxin" fill="#9a7cc0" stroke="#5d4680" stroke-width="1.5">
+              <circle r="4.5"/><circle r="4.5"/><circle r="4.5"/><circle r="4.5"/>
+            </g>
+            <use href="#art-pot" x="245" y="182" width="70" height="45.5"/>
+            <text x="30" y="196" font-size="14" font-weight="800" fill="#4f6f8f" font-family="'JetBrains Mono', monospace">shaded_side</text>
+            <text id="run-shaded-num" x="30" y="220" font-size="20" font-weight="800" fill="#4f6f8f" font-family="'JetBrains Mono', monospace">1</text>
+            <text x="530" y="196" text-anchor="end" font-size="14" font-weight="800" fill="#c1552a" font-family="'JetBrains Mono', monospace">light_side</text>
+            <text id="run-light-num" x="530" y="220" text-anchor="end" font-size="20" font-weight="800" fill="#c1552a" font-family="'JetBrains Mono', monospace">1</text>
+          </svg>
+          <p class="model-readout" id="run-readout" aria-live="polite">Press Run to start the model.</p>
+        </div>
+
         <div class="callout callout-tip">
           <div class="callout-icon" data-mascot="curious" data-mascot-size="42" style="width: 48px; height: 54px; overflow: visible;"></div>
           <div class="callout-body">
@@ -1081,7 +1656,7 @@ print("Light side:", light_side)</textarea>
         <div class="challenge-box">
           <div class="challenge-head">
             <h3 id="challenge-title">Now you try</h3>
-            <span id="challenge-counter">Try 0 of 5</span>
+            <span id="challenge-counter">Tries: 0</span>
           </div>
           <p id="challenge-prompt">In the code above, change how much the shaded side grows each day &mdash; edit <code class="code-inline" style="display: inline; padding: 1px 6px;">shaded_side = shaded_side + 2</code> so it grows by <strong>3</strong> units a day instead of 2. Then press Check answer.</p>
           <p id="challenge-hint" class="challenge-hint is-hidden">Find the line that starts with <code class="code-inline" style="display: inline; padding: 1px 6px;">shaded_side = shaded_side +</code> and change the number after the plus sign to 3.</p>
@@ -1094,11 +1669,13 @@ print("Light side:", light_side)</textarea>
         </div>
 
         <h3 class="step-subhead">&#127793; Which way does the plant tilt?</h3>
-        <p class="step-copy">
-          Now return to our original plant. Remember: light is coming from the right, so the left side of the stem is shaded
-          and the right side faces the light. Both sides grew &mdash; but the shaded (left) side grew more than the light-facing
-          (right) side.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            Now return to our original plant. Remember: light is coming from the right, so the left side of the stem is shaded
+            and the right side faces the light. Both sides grew &mdash; but the shaded (left) side grew more than the light-facing
+            (right) side.
+          </p>
+        </div>
         <div class="question-block">
           <p class="step-copy"><strong>If one side of the stem becomes longer than the other, does the plant bend toward the left or toward the right?</strong></p>
           <div class="choice-grid" data-mode="reveal" data-explain="The side with more growth pushes the top of the stem toward the light. The plant isn't moving its entire stem &mdash; one side is simply growing more than the other, and that difference causes the stem to bend.">
@@ -1119,7 +1696,58 @@ print("Light side:", light_side)</textarea>
           <span class="step-number">Step 12</span>
           <h2>&#129504; Can you explain the mystery?</h2>
         </div>
-        <p class="step-copy"><strong>Complete the sentence:</strong> Plants grow toward light because...</p>
+
+        <p class="step-copy">Here's the whole story in pictures:</p>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 200" role="img" aria-label="Light shines on a plant from the right. The stem tip senses it.">
+                <g class="anim-glow"><use href="#art-sun" x="440" y="20" width="80" height="80"/></g>
+                <path class="anim-flow" d="M440,62 L262,64" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path class="anim-flow" d="M444,92 L270,100" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <use href="#art-plant" x="190" y="24" width="100" height="170"/>
+                <circle class="anim-glow" cx="240" cy="58" r="16" fill="#3b7dd8" opacity="0.45"/>
+                <text x="130" y="62" text-anchor="middle" font-size="15" font-weight="800" fill="#3b7dd8" font-family="'Baloo 2', sans-serif">the tip senses</text>
+                <text x="130" y="80" text-anchor="middle" font-size="15" font-weight="800" fill="#3b7dd8" font-family="'Baloo 2', sans-serif">the light</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span><strong>Light:</strong> plants need light to make food. The stem tip senses which side the light comes from.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Animated: auxin moves to the shaded side of the stem">
+                <g class="anim-glow"><use href="#art-sun" x="455" y="40" width="80" height="80"/></g>
+                <path class="anim-flow" d="M455,120 L346,150" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <g fill="#dfe6ee" stroke="#4f6f8f" stroke-width="2.5"><rect x="224" y="178" width="52" height="32" rx="9"/><rect x="224" y="142" width="52" height="32" rx="9"/><rect x="224" y="106" width="52" height="32" rx="9"/><rect x="224" y="70" width="52" height="32" rx="9"/></g>
+                <g fill="#fdf1dc" stroke="#c1801e" stroke-width="2.5"><rect x="284" y="178" width="52" height="32" rx="9"/><rect x="284" y="142" width="52" height="32" rx="9"/><rect x="284" y="106" width="52" height="32" rx="9"/><rect x="284" y="70" width="52" height="32" rx="9"/></g>
+                <g fill="#9a7cc0" stroke="#5d4680" stroke-width="1.5"><circle cx="242" cy="86" r="6"/><circle cx="258" cy="158" r="6"/><circle cx="244" cy="194" r="6"/></g>
+                <g class="m4-slide" style="--m4-dx: -58px;" fill="#9a7cc0" stroke="#5d4680" stroke-width="1.5"><circle cx="300" cy="86" r="6"/><circle cx="318" cy="122" r="6"/><circle cx="302" cy="158" r="6"/><circle cx="320" cy="194" r="6"/></g>
+                <text x="140" y="130" text-anchor="middle" font-size="16" font-weight="800" fill="#5d4680" font-family="'Baloo 2', sans-serif">auxin &rarr; shade</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span><strong>Auxin:</strong> the plant moves auxin to the shaded side of the stem.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The shaded side's cells are longer, so the stem bends toward the light">
+                <g class="anim-glow"><use href="#art-sun" x="450" y="16" width="80" height="80"/></g>
+                <path class="anim-flow" d="M455,80 L368,112" fill="none" stroke="#e3a83b" stroke-width="4" stroke-linecap="round"/>
+                <path d="M200,215 H400" stroke="#7a5738" stroke-width="5" stroke-linecap="round"/>
+                <path d="M260,215 A200,200 0 0,1 331.4,61.8 L347.5,81 A175,175 0 0,0 285,215 Z" fill="#dfe6ee" stroke="#4f6f8f" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M285,215 A175,175 0 0,1 347.5,81 L363.6,100.1 A150,150 0 0,0 310,215 Z" fill="#fdf1dc" stroke="#c1801e" stroke-width="2.5" stroke-linejoin="round"/>
+                <g transform="translate(347.5 81) rotate(50)"><!-- the tip, with two young leaves --><path d="M-25,0 Q-22,-13 0,-15 Q22,-13 25,0 Z" fill="#a8d8a0" stroke="#2f6b4f" stroke-width="2.5" stroke-linejoin="round"/><path d="M-4,-12 C-20,-14 -40,-28 -44,-48 C-24,-46 -8,-32 -4,-12 Z" fill="#7cbf6a" stroke="#2f6b4f" stroke-width="2.5" stroke-linejoin="round"/><path d="M-5,-14 Q-24,-26 -38,-42" fill="none" stroke="#2f6b4f" stroke-width="1.5" stroke-linecap="round"/><path d="M4,-12 C20,-14 40,-28 44,-48 C24,-46 8,-32 4,-12 Z" fill="#7cbf6a" stroke="#2f6b4f" stroke-width="2.5" stroke-linejoin="round"/><path d="M5,-14 Q24,-26 38,-42" fill="none" stroke="#2f6b4f" stroke-width="1.5" stroke-linecap="round"/><path d="M-4,-13 Q0,-30 4,-13 Z" fill="#7cbf6a" stroke="#2f6b4f" stroke-width="2" stroke-linejoin="round"/></g>
+                <path d="M312.3,189 L263,180.2 M319,163.7 L272,146.6 M330.1,140 L286.8,115 M345.1,118.6 L306.8,86.4" stroke="#22301F" stroke-width="2" opacity="0.45"/>
+                <g class="anim-glow" fill="#9a7cc0" stroke="#5d4680" stroke-width="1.5"><circle cx="279.4" cy="166.6" r="6"/><circle cx="290.5" cy="135.9" r="6"/><circle cx="306.8" cy="107.7" r="6"/><circle cx="327.8" cy="82.8" r="6"/></g>
+                <text x="160" y="120" text-anchor="middle" font-size="16" font-weight="800" fill="#4f6f8f" font-family="'Baloo 2', sans-serif">longer cells</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span><strong>Cells:</strong> the shaded-side cells grow longer, so the stem bends toward the light.</p>
+          </div>
+        </div>
+        <div class="text-box">
+          <p class="step-copy"><strong>Complete the sentence:</strong> Plants grow toward light because...</p>
+        </div>
         <textarea class="notebook-textarea" style="min-height: 100px;" placeholder="Write your explanation here."></textarea>
 
         <details class="callout callout-primary">
@@ -1147,6 +1775,15 @@ print("Light side:", light_side)</textarea>
           </div>
         </div>
 
+        <details class="callout callout-tip">
+          <summary>Instructor references</summary>
+          <ul style="margin: 8px 0 0; padding-left: 20px; line-height: 1.7;">
+            <li><a href="https://openstax.org/books/chemistry-2e/pages/6-1-electromagnetic-energy" target="_blank" rel="noopener">OpenStax Chemistry 2e, Electromagnetic Energy</a></li>
+            <li><a href="https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis" target="_blank" rel="noopener">OpenStax Biology 2e, Overview of Photosynthesis</a></li>
+            <li><a href="https://openstax.org/books/biology-2e/pages/30-6-plant-sensory-systems-and-responses" target="_blank" rel="noopener">OpenStax Biology 2e, Plant Sensory Systems and Responses</a></li>
+          </ul>
+        </details>
+
         <a class="btn btn-accent" href="../../missions.html" style="align-self: flex-end;">
           Back to all missions
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -1160,9 +1797,9 @@ print("Light side:", light_side)</textarea>
       <a href="../../credits.html">Copyright &amp; credits</a>
     </footer>
 
-    <script src="mission.js"></script>
-    <script src="../../assets/mascot.js"></script>
-    <script src="../../assets/mission-engine.js"></script>
-    <script src="../../assets/animations.js"></script>
+    <script src="mission.js?v=20261227d"></script>
+    <script src="../../assets/mascot.js?v=20261227d"></script>
+    <script src="../../assets/mission-engine.js?v=20261227d"></script>
+    <script src="../../assets/animations.js?v=20261227d"></script>
   </body>
 </html>

@@ -1,0 +1,116 @@
+/* Mission 1 only: gentle motion for the salt pictures. Class names start with m1-.
+   Without this file (or with reduced motion turned on) the pictures simply stay still.
+   Note: an element that moves here never has its own transform="" attribute,
+   because a CSS transform would replace it. Moving things are wrapped in a plain <g>. */
+
+/* Proton model: the tile of the element you are on lights up */
+.proton-tile.is-on rect { fill: #fbeae0; stroke: #e2703a; stroke-width: 3; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Salt grains fall from the spoon and sink */
+  .m1-fall { animation: m1-fall 1.8s ease-in infinite; }
+  @keyframes m1-fall {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(118px); opacity: 0; }
+  }
+
+  /* A spoon stirring back and forth, pivoting at the top of its handle */
+  .m1-stir {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: m1-stir 0.7s ease-in-out infinite alternate;
+  }
+  @keyframes m1-stir {
+    from { transform: rotate(-9deg); }
+    to   { transform: rotate(9deg); }
+  }
+
+  /* Swirling water: dashes run along the swirl lines */
+  .m1-swirl { stroke-dasharray: 12 10; animation: m1-swirl 0.8s linear infinite; }
+  @keyframes m1-swirl { to { stroke-dashoffset: -44; } }
+
+  /* Grains shrink away while you stir */
+  .m1-shrink {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: m1-shrink 3.2s ease-in infinite;
+  }
+  @keyframes m1-shrink {
+    0% { transform: scale(1); opacity: 1; }
+    75%, 100% { transform: scale(0.2); opacity: 0; }
+  }
+
+  /* Question marks pop */
+  .m1-pop {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: m1-pop 1.1s ease-in-out infinite alternate;
+  }
+  @keyframes m1-pop {
+    from { transform: scale(0.88) rotate(-6deg); }
+    to   { transform: scale(1.08) rotate(6deg); }
+  }
+
+  /* Tiny pieces in a crystal wobble in place */
+  .m1-jiggle > * { animation: m1-jiggle 0.9s ease-in-out infinite alternate; }
+  .m1-jiggle > *:nth-child(2n) { animation-direction: alternate-reverse; animation-delay: -0.3s; }
+  .m1-jiggle > *:nth-child(3n) { animation-duration: 1.2s; }
+  @keyframes m1-jiggle {
+    from { transform: translate(-1.5px, 1px); }
+    to   { transform: translate(1.5px, -1px); }
+  }
+
+  /* Water molecules (and dissolved ions) wander around */
+  .m1-wander > * { animation: m1-wander 3s ease-in-out infinite alternate; }
+  .m1-wander > *:nth-child(2n) { animation-duration: 2.4s; animation-direction: alternate-reverse; }
+  .m1-wander > *:nth-child(3n) { animation-duration: 3.6s; animation-delay: -1s; }
+  @keyframes m1-wander {
+    from { transform: translate(-6px, 4px); }
+    to   { transform: translate(6px, -5px); }
+  }
+
+  /* An ion and its team of water molecules is tugged away from the crystal */
+  .m1-pull { animation: m1-pull 3.4s ease-in-out infinite; }
+  @keyframes m1-pull {
+    0% { transform: translate(0, 0); opacity: 0; }
+    8%, 18% { transform: translate(0, 0); opacity: 1; }
+    80% { transform: translate(120px, -26px); opacity: 1; }
+    92%, 100% { transform: translate(126px, -28px); opacity: 0; }
+  }
+
+  /* Na+ and Cl- pull toward each other */
+  .m1-attract-l { animation: m1-attract-l 1.6s ease-in-out infinite alternate; }
+  .m1-attract-r { animation: m1-attract-r 1.6s ease-in-out infinite alternate; }
+  @keyframes m1-attract-l { from { transform: translateX(0); } to { transform: translateX(44px); } }
+  @keyframes m1-attract-r { from { transform: translateX(0); } to { transform: translateX(-44px); } }
+
+  /* Water molecules float up out of the dish */
+  .m1-vapor > * { animation: m1-vapor 3s ease-out infinite; }
+  .m1-vapor > *:nth-child(2) { animation-delay: -0.6s; }
+  .m1-vapor > *:nth-child(3) { animation-delay: -1.2s; }
+  .m1-vapor > *:nth-child(4) { animation-delay: -1.8s; }
+  .m1-vapor > *:nth-child(5) { animation-delay: -2.4s; }
+  @keyframes m1-vapor {
+    0% { transform: translateY(24px); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-80px); opacity: 0; }
+  }
+
+  /* Sparkles on the dried salt */
+  .m1-twinkle > * {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m1-twinkle 1.2s ease-in-out infinite alternate;
+  }
+  .m1-twinkle > *:nth-child(2) { animation-delay: -0.4s; }
+  .m1-twinkle > *:nth-child(3) { animation-delay: -0.8s; }
+  @keyframes m1-twinkle {
+    from { transform: scale(0.5); opacity: 0.3; }
+    to   { transform: scale(1.1); opacity: 1; }
+  }
+
+  /* The salty cup models: each ion glides to its new place (it "dissolves") */
+  .m1-ion { transition: transform 1.2s cubic-bezier(0.3, 0.7, 0.3, 1); }
+}

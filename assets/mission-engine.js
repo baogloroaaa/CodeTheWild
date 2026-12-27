@@ -28,6 +28,26 @@
   }
 
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Animation speed: everything plays a little faster than it was drawn ----------
+     CSS animations get a faster playback rate as they start; SVG <animate> timings are
+     shortened once. animations.js reads the same number for its own animations. */
+  const ANIM_SPEED = 1.25;
+  window.CTW_ANIM_SPEED = ANIM_SPEED;
+  function speedUp(anim) {
+    if (anim.playbackRate !== ANIM_SPEED && typeof CSSAnimation !== 'undefined' && anim instanceof CSSAnimation) anim.playbackRate = ANIM_SPEED;
+  }
+  if (document.getAnimations) document.getAnimations().forEach(speedUp);
+  document.addEventListener('animationstart', (event) => {
+    if (event.target.getAnimations) event.target.getAnimations().forEach(speedUp);
+  }, true);
+  const scaleTime = (value) => value.replace(/(\d*\.?\d+)(ms|s)\b/g, (m, n, unit) => `${Math.round((Number(n) / ANIM_SPEED) * 1000) / 1000}${unit}`);
+  document.querySelectorAll('animate, animateTransform, animateMotion, set').forEach((a) => {
+    ['dur', 'begin'].forEach((attr) => {
+      const v = a.getAttribute(attr);
+      if (v && /^[\d.;\s-]*(ms|s)?[\d.;\sms-]*$/.test(v)) a.setAttribute(attr, scaleTime(v));
+    });
+  });
   const pageMascot = document.getElementById('page-mascot');
   let talkTimer = null;
 
@@ -379,6 +399,26 @@
     return copy;
   }
 
+  /* A locked "show the answer" button: one dot fills for every try that isn't right yet,
+     and it opens once all the dots are full. It hints that help is coming without
+     saying "after 5 tries", which would sound like the tries run out. Trying never stops. */
+  const UNLOCK_AFTER = 5;
+  function setUnlock(btn, fails, label) {
+    if (fails >= UNLOCK_AFTER) {
+      btn.disabled = false;
+      btn.classList.remove('is-locked', 'is-hidden');
+      btn.innerHTML = `&#128275; ${label}`;
+      btn.removeAttribute('aria-label');
+      return;
+    }
+    const dots = Array.from({ length: UNLOCK_AFTER }, (_, k) => `<span class="unlock-dot${k < fails ? ' is-on' : ''}"></span>`).join('');
+    btn.disabled = true;
+    btn.classList.add('is-locked');
+    btn.classList.remove('is-hidden');
+    btn.innerHTML = `&#128274; ${label} <span class="unlock-dots" aria-hidden="true">${dots}</span>`;
+    btn.setAttribute('aria-label', `${label}: unlocks as you keep trying`);
+  }
+
   function initSequenceBuilder(builder) {
     const answer = JSON.parse(builder.dataset.answer || '[]');
     const pool = builder.querySelector('.sequence-pool');
@@ -392,9 +432,9 @@
     if (block) {
       revealBtn = document.createElement('button');
       revealBtn.type = 'button';
-      revealBtn.className = 'reveal-btn is-hidden';
-      revealBtn.textContent = 'Reveal answer';
+      revealBtn.className = 'reveal-btn';
       block.appendChild(revealBtn);
+      setUnlock(revealBtn, 0, 'Show the answer');
     }
 
     function revealAnswer() {
@@ -508,7 +548,7 @@
         }
         if (!perfect) {
           failedAttempts += 1;
-          if (failedAttempts >= 5 && revealBtn) revealBtn.classList.remove('is-hidden');
+          if (revealBtn) setUnlock(revealBtn, failedAttempts, 'Show the answer');
         } else {
           if (revealBtn) revealBtn.classList.add('is-hidden');
           confetti(checkBtn);
@@ -892,7 +932,7 @@
 
     challengeTitle.textContent = challenge.title;
     challengePrompt.textContent = challenge.prompt;
-    challengeCounter.textContent = `Try ${attempts[challengeIndex]} of 5`;
+    challengeCounter.textContent = `Tries: ${attempts[challengeIndex]}`;
     challengeHint.textContent = challenge.hint;
     challengeHint.classList.toggle('is-hidden', !hintShown);
 
@@ -908,7 +948,8 @@
       nextChallengeButton.classList.toggle('is-hidden', challengeIndex >= challenges.length - 1);
     }
     if (revealChallengeButton) {
-      revealChallengeButton.classList.add('is-hidden');
+      if (passed[challengeIndex] || !challenge.solution) revealChallengeButton.classList.add('is-hidden');
+      else setUnlock(revealChallengeButton, attempts[challengeIndex], 'Show me the answer');
     }
   }
 
@@ -923,7 +964,7 @@
     checkChallengeButton.addEventListener('click', () => {
       const challenge = challenges[challengeIndex];
       attempts[challengeIndex] += 1;
-      challengeCounter.textContent = `Try ${attempts[challengeIndex]} of 5`;
+      challengeCounter.textContent = `Tries: ${attempts[challengeIndex]}`;
 
       if (challenge.validate(challengeMissionCode.value)) {
         passed[challengeIndex] = true;
@@ -933,13 +974,13 @@
         return;
       }
 
-      challengeFeedback.textContent = attempts[challengeIndex] >= 5
+      challengeFeedback.textContent = attempts[challengeIndex] >= UNLOCK_AFTER
         ? `Not yet. ${challenge.hint}`
         : 'Not yet. Give it another try.';
       challengeFeedback.classList.remove('is-correct');
 
       if (revealChallengeButton) {
-        revealChallengeButton.classList.toggle('is-hidden', attempts[challengeIndex] < 5 || !challenge.solution);
+        if (challenge.solution) setUnlock(revealChallengeButton, attempts[challengeIndex], 'Show me the answer');
       }
     });
   }
@@ -998,7 +1039,14 @@
       dots.appendChild(dot);
       return dot;
     });
-    nav.append(back, dots, next);
+    // "Picture 1 of 3" says where you are; the Next button just says Next.
+    const middle = document.createElement('div');
+    middle.className = 'story-where';
+    const count = document.createElement('span');
+    count.className = 'story-count';
+    count.setAttribute('aria-live', 'polite');
+    middle.append(count, dots);
+    nav.append(back, middle, next);
     board.appendChild(nav);
 
     let index = 0;
@@ -1010,7 +1058,8 @@
       dotEls.forEach((d, k) => d.classList.toggle('is-on', k <= i));
       back.disabled = i === 0;
       const last = i === panels.length - 1;
-      next.innerHTML = last ? 'See it again &#8635;' : `Next picture (${i + 2} of ${panels.length}) &rarr;`;
+      count.textContent = `Picture ${i + 1} of ${panels.length}`;
+      next.innerHTML = last ? 'See it again &#8635;' : 'Next picture &rarr;';
       next.classList.toggle('is-done', last);
     }
     back.addEventListener('click', () => { if (index > 0) show(index - 1, true); });

@@ -25,6 +25,9 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
+  // Everything plays a little faster than first built. The same number is used by
+  // mission-engine.js for the CSS and SVG animations, so they all stay in step.
+  const SPEED = window.CTW_ANIM_SPEED || 1.25;
 
   function svgEl(tag, attrs, parent) {
     const el = document.createElementNS(SVG_NS, tag);
@@ -76,7 +79,7 @@
       const ch = current.text[charIndex];
       current.node.textContent = current.text.slice(0, ++charIndex);
       if (charIndex >= current.text.length) { nodeIndex += 1; charIndex = 0; }
-      timer = setTimeout(tick, ch === '\n' ? 260 : 30 + Math.random() * 45);
+      timer = setTimeout(tick, (ch === '\n' ? 260 : 30 + Math.random() * 45) / SPEED);
     }
 
     el.addEventListener('click', finish);
@@ -268,9 +271,11 @@
 
   function looper(step) {
     let running = false;
+    let owed = 0; // frames run SPEED times per screen frame
     function loop() {
       if (!running) return;
-      step();
+      owed += SPEED;
+      while (owed >= 1) { step(); owed -= 1; }
       requestAnimationFrame(loop);
     }
     return {
@@ -423,8 +428,8 @@
       timers = [];
       fadeTarget.classList.remove('anim-fade-out');
       play();
-      timers.push(setTimeout(() => fadeTarget.classList.add('anim-fade-out'), seconds * 1000));
-      timers.push(setTimeout(cycle, seconds * 1000 + 600));
+      timers.push(setTimeout(() => fadeTarget.classList.add('anim-fade-out'), (seconds * 1000) / SPEED));
+      timers.push(setTimeout(cycle, (seconds * 1000 + 600) / SPEED));
     }
     return {
       start() { if (!timers.length) cycle(); },
@@ -1143,12 +1148,12 @@
     });
   }
 
-  /* ---------- One wave sweeping through the colors ----------
-     Added above the row of color chips: a single wave travels across while
-     its wavelength stretches from blue (~450 nm) to red (~680 nm) and back,
-     pausing on each color. Its color, the nm label and a one-wavelength bar
-     change with it, and the matching chip below is highlighted. Wave width on
-     screen is proportional to the real wavelength. */
+  /* ---------- One wave, a color the student picks ----------
+     Added above the row of color chips: a single wave travels across. Each chip
+     is a button: tapping it stretches or squeezes the wave to that color's
+     wavelength, then the wave rests there. Its color, the nm label and a
+     one-wavelength bar change with it, and the chosen chip is highlighted.
+     Wave width on screen is proportional to the real wavelength. */
 
   function buildSpectrum(row) {
     const W = 640;
@@ -1157,8 +1162,7 @@
     const X1 = 620;
     const CY = 92;
     const AMP = 26;
-    const GLIDE = 80; // frames to stretch to the next color
-    const HOLD = 130; // frames resting on a color
+    const GLIDE = 50; // frames to stretch to the chosen color
     const chips = Array.from(row.children);
     const STOPS = [
       { nm: 450, name: 'Blue', color: [59, 125, 216] },
@@ -1167,38 +1171,38 @@
       { nm: 625, name: 'Orange', color: [193, 113, 47] },
       { nm: 680, name: 'Red', color: [184, 70, 47] },
     ];
-    // there and back again: blue -> red -> blue
-    const ORDER = [0, 1, 2, 3, 4, 3, 2, 1];
     const pxPerNm = 1 / 5.2;
 
-    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'anim-spectrum', role: 'img', 'aria-label': 'Animation: a light wave stretches from short blue wavelengths to long red wavelengths.' });
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'anim-spectrum', role: 'img', 'aria-label': 'A light wave. Tap a color below to see its wavelength: blue is short, red is long.' });
     const label = svgEl('text', { x: W / 2, y: 22, 'text-anchor': 'middle', class: 'anim-spectrum-label' }, svg);
     const bar = svgEl('path', { class: 'anim-spectrum-bar' }, svg);
     const barText = svgEl('text', { y: 50, 'text-anchor': 'middle', class: 'anim-spectrum-bar-label' }, svg);
     barText.textContent = 'one wavelength';
     const wave = svgEl('path', { fill: 'none', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
     row.parentNode.insertBefore(svg, row);
+    const hint = document.createElement('p');
+    hint.className = 'spectrum-hint';
+    hint.textContent = '👆 Tap a color to see its wavelength.';
+    row.parentNode.insertBefore(hint, row);
 
     const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
     const mix = (a, b, k) => a + (b - a) * k;
-    let t = 0;
+    let target = 0;
+    let fromNm = STOPS[0].nm;
+    let fromCol = STOPS[0].color;
+    let nowNm = fromNm;
+    let nowCol = fromCol;
+    let g = GLIDE; // frames into the current glide; GLIDE = arrived
     let travel = 0;
 
-    return looper(() => {
-      t = (t + 1) % (ORDER.length * (GLIDE + HOLD));
-      const seg = Math.floor(t / (GLIDE + HOLD));
-      const c = t % (GLIDE + HOLD);
-      const from = STOPS[ORDER[seg]];
-      const to = STOPS[ORDER[(seg + 1) % ORDER.length]];
-      // hold on "from" first, then glide to "to"
-      const k = c < HOLD ? 0 : ease((c - HOLD) / GLIDE);
-      const nm = mix(from.nm, to.nm, k);
-      const col = from.color.map((v, i) => Math.round(mix(v, to.color[i], k)));
-      const rgb = `rgb(${col.join(',')})`;
-      const current = k < 0.5 ? from : to;
-
-      const lam = nm * pxPerNm;
-      travel += 0.9; // the same travel speed for every color
+    function draw() {
+      if (g < GLIDE) g += 1;
+      const k = ease(g / GLIDE);
+      const to = STOPS[target];
+      nowNm = mix(fromNm, to.nm, k);
+      nowCol = fromCol.map((v, i) => Math.round(mix(v, to.color[i], k)));
+      const rgb = `rgb(${nowCol.join(',')})`;
+      const lam = nowNm * pxPerNm;
       let d = '';
       for (let x = X0; x <= X1; x += 3) {
         const y = CY - AMP * Math.sin(((x - travel) / lam) * Math.PI * 2);
@@ -1206,13 +1210,38 @@
       }
       wave.setAttribute('d', d);
       wave.setAttribute('stroke', rgb);
-
       const bx = W / 2 - lam / 2;
       bar.setAttribute('d', `M${bx.toFixed(1)},62 L${bx.toFixed(1)},56 L${(bx + lam).toFixed(1)},56 L${(bx + lam).toFixed(1)},62`);
       barText.setAttribute('x', W / 2);
-      label.textContent = `${current.name} light · about ${Math.round(nm / 5) * 5} nm`;
+      label.textContent = `${to.name} light · about ${Math.round(nowNm / 5) * 5} nm`;
       label.setAttribute('fill', rgb);
-      chips.forEach((chip, i) => chip.classList.toggle('anim-chip-active', STOPS[i] === current));
+    }
+
+    function choose(i) {
+      fromNm = nowNm; // glide from wherever the wave is right now
+      fromCol = nowCol;
+      target = i;
+      g = 0;
+      chips.forEach((chip, n) => {
+        chip.classList.toggle('anim-chip-active', n === i);
+        chip.setAttribute('aria-pressed', String(n === i));
+      });
+      draw();
+    }
+
+    chips.forEach((chip, i) => {
+      chip.setAttribute('role', 'button');
+      chip.setAttribute('tabindex', '0');
+      chip.addEventListener('click', () => choose(i));
+      chip.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(i); }
+      });
+    });
+    choose(0);
+
+    return looper(() => {
+      travel += 0.9; // the same travel speed for every color
+      draw();
     });
   }
 

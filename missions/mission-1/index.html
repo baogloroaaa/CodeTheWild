@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mission 1 | Why Does Salt Disappear in Water?</title>
     <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
-    <link rel="stylesheet" href="../../style.css" />
-    <link rel="stylesheet" href="../../assets/animations.css" /> <!-- animations: delete this line + the script below to turn off -->
+    <link rel="stylesheet" href="../../style.css?v=20261227d" />
+    <link rel="stylesheet" href="../../assets/animations.css?v=20261227d" /> <!-- animations: delete this line + the script below to turn off -->
+    <link rel="stylesheet" href="mission.css?v=20261227d" />
   </head>
   <body>
     <div class="site-header">
@@ -65,6 +66,108 @@
       <ellipse cx="55" cy="990" rx="11" ry="24" fill="var(--gold)" opacity="0.75" transform="rotate(35 55 990)"/>
     </svg>
 
+    <!-- Cartoon art used by the pictures on this page (each drawn once, reused with <use href="#art-...">) -->
+    <svg width="0" height="0" style="position: absolute;" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- A kid, happy -->
+        <symbol id="art-kid" viewBox="0 0 100 170">
+          <rect x="34" y="112" width="13" height="44" rx="5" fill="#5e6b5a"/>
+          <rect x="53" y="112" width="13" height="44" rx="5" fill="#5e6b5a"/>
+          <ellipse cx="38" cy="158" rx="11" ry="6" fill="#22301F"/>
+          <ellipse cx="62" cy="158" rx="11" ry="6" fill="#22301F"/>
+          <path d="M31,76 C19,90 17,102 21,114" stroke="#E8D2B0" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M69,76 C81,90 83,102 79,114" stroke="#E8D2B0" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M28,70 Q50,62 72,70 L70,118 Q50,122 30,118 Z" fill="#9DB8D3" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="38" r="26" fill="#E8D2B0" stroke="#22301F" stroke-width="2.5"/>
+          <path d="M24,36 C24,14 40,8 52,10 C66,10 78,20 76,36 C70,26 60,22 50,24 C40,22 30,28 24,36 Z" fill="#7A5738"/>
+          <circle cx="41" cy="40" r="3" fill="#22301F"/>
+          <circle cx="59" cy="40" r="3" fill="#22301F"/>
+          <circle cx="35" cy="48" r="4" fill="#E2703A" opacity="0.3"/>
+          <circle cx="65" cy="48" r="4" fill="#E2703A" opacity="0.3"/>
+          <path d="M42,51 Q50,57 58,51" stroke="#22301F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- The same kid, amazed: raised brows, round open mouth -->
+        <symbol id="art-kid-wow" viewBox="0 0 100 170">
+          <rect x="34" y="112" width="13" height="44" rx="5" fill="#5e6b5a"/>
+          <rect x="53" y="112" width="13" height="44" rx="5" fill="#5e6b5a"/>
+          <ellipse cx="38" cy="158" rx="11" ry="6" fill="#22301F"/>
+          <ellipse cx="62" cy="158" rx="11" ry="6" fill="#22301F"/>
+          <path d="M31,76 C19,90 17,102 21,114" stroke="#E8D2B0" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M69,76 C81,90 83,102 79,114" stroke="#E8D2B0" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M28,70 Q50,62 72,70 L70,118 Q50,122 30,118 Z" fill="#9DB8D3" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="38" r="26" fill="#E8D2B0" stroke="#22301F" stroke-width="2.5"/>
+          <path d="M24,36 C24,14 40,8 52,10 C66,10 78,20 76,36 C70,26 60,22 50,24 C40,22 30,28 24,36 Z" fill="#7A5738"/>
+          <circle cx="41" cy="40" r="3" fill="#22301F"/>
+          <circle cx="59" cy="40" r="3" fill="#22301F"/>
+          <circle cx="35" cy="48" r="4" fill="#E2703A" opacity="0.3"/>
+          <circle cx="65" cy="48" r="4" fill="#E2703A" opacity="0.3"/>
+          <path d="M35,31 l8,-3 M65,31 l-8,-3" stroke="#22301F" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="50" cy="53" rx="4.5" ry="5.5" fill="#22301F"/>
+        </symbol>
+
+        <!-- A clear glass of water -->
+        <symbol id="art-glass" viewBox="0 0 100 130">
+          <path d="M19,40 L27,118 Q50,124 73,118 L81,40 Z" fill="#cfe3f3"/>
+          <ellipse cx="50" cy="40" rx="31" ry="6" fill="#b5d3ec" stroke="#4f6f8f" stroke-width="2"/>
+          <path d="M14,10 L26,120 Q50,128 74,120 L86,10" fill="none" stroke="#22301F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <ellipse cx="50" cy="10" rx="36" ry="6" fill="none" stroke="#22301F" stroke-width="3"/>
+          <path d="M24,26 L30,104" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+        </symbol>
+
+        <!-- A teaspoon heaped with salt -->
+        <symbol id="art-spoon-salt" viewBox="0 0 160 50">
+          <rect x="52" y="23" width="104" height="10" rx="5" fill="#c9d1d8" stroke="#6f7c87" stroke-width="2.5"/>
+          <ellipse cx="30" cy="30" rx="24" ry="13" fill="#c9d1d8" stroke="#6f7c87" stroke-width="2.5"/>
+          <path d="M9,29 C11,14 21,7 30,7 C40,7 49,15 51,29 Z" fill="#ffffff" stroke="#9aa5ae" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M19,22 h3 M29,15 h3 M38,22 h3 M27,25 h3" stroke="#b9c2bb" stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- One grain of salt: a tiny white cube -->
+        <symbol id="art-grain" viewBox="0 0 60 60">
+          <polygon points="30,6 54,18 30,30 6,18" fill="#ffffff" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="6,18 30,30 30,56 6,44" fill="#eef1f4" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="30,30 54,18 54,44 30,56" fill="#d5dde3" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+        </symbol>
+
+        <!-- A sodium ion (Na+) and a chloride ion (Cl-). Chloride is really the bigger one. -->
+        <symbol id="art-na" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="14" fill="#e3a83b" stroke="#c1801e" stroke-width="2.5"/>
+          <text x="20" y="24.5" text-anchor="middle" font-size="12" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">Na&#8314;</text>
+        </symbol>
+        <symbol id="art-cl" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="#2f6b4f" stroke="#1e4a35" stroke-width="2.5"/>
+          <text x="20" y="24.5" text-anchor="middle" font-size="12" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">Cl&#8315;</text>
+        </symbol>
+        <!-- The same two, without labels, for tiny drawings -->
+        <symbol id="art-dot-na" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#e3a83b" stroke="#c1801e" stroke-width="2.5"/></symbol>
+        <symbol id="art-dot-cl" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#2f6b4f" stroke="#1e4a35" stroke-width="2.5"/></symbol>
+
+        <!-- A water molecule: one O (blue) and two H (white). Centre of the molecule is (20,17). -->
+        <symbol id="art-water" viewBox="0 0 40 34">
+          <circle cx="9" cy="10" r="6.5" fill="#eaf2fb" stroke="#2c5580" stroke-width="1.8"/>
+          <circle cx="31" cy="10" r="6.5" fill="#eaf2fb" stroke="#2c5580" stroke-width="1.8"/>
+          <circle cx="20" cy="21" r="10.5" fill="#4d7fb8" stroke="#2c5580" stroke-width="1.8"/>
+        </symbol>
+
+        <!-- Magnifying glass -->
+        <symbol id="art-magnifier" viewBox="0 0 60 60">
+          <circle cx="24" cy="24" r="18" fill="#ffffff" fill-opacity="0.35" stroke="#22301F" stroke-width="3.5"/>
+          <line x1="37" y1="37" x2="54" y2="54" stroke="#7a5738" stroke-width="7" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- The sun -->
+        <symbol id="art-sun" viewBox="0 0 60 60">
+          <path d="M30,3 v9 M30,48 v9 M3,30 h9 M48,30 h9 M11,11 l6,6 M43,43 l6,6 M11,49 l6,-6 M43,17 l6,-6" stroke="#e3a83b" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="30" cy="30" r="13" fill="#f2c25a" stroke="#c1801e" stroke-width="2.5"/>
+        </symbol>
+
+        <!-- A little sparkle -->
+        <symbol id="art-sparkle" viewBox="0 0 20 20">
+          <path d="M10,0 L12.5,7.5 L20,10 L12.5,12.5 L10,20 L7.5,12.5 L0,10 L7.5,7.5 Z" fill="#e3a83b"/>
+        </symbol>
+      </defs>
+    </svg>
     <div class="hero-wrap">
       <header class="hero">
         <div class="hero-glow"></div>
@@ -95,7 +198,7 @@
         <div class="progress-card">
           <div class="progress-top">
             <span>Mission progress</span>
-            <span id="progress-label">Step 1 of 17</span>
+            <span id="progress-label">Step 1 of 13</span>
           </div>
           <div class="progress-track" id="progress-track">
             <div class="progress-line"></div>
@@ -143,15 +246,80 @@
         </button>
       </div>
 
-      <!-- Step 1 : WONDER -->
+      <!-- WONDER -->
       <section class="step-card" data-step="1">
         <div class="step-header">
           <span class="step-number">Step 1</span>
           <h2>&#129474; Where did the salt go?</h2>
         </div>
-        <p class="step-copy">Imagine you have a glass of water. You add a spoonful of salt.</p>
-        <p class="step-copy">At first, you can clearly see the salt crystals. Then you stir. After a few seconds&hellip;</p>
-        <p class="step-copy"><strong>The salt seems to disappear.</strong></p>
+        <div class="text-box">
+          <p class="step-copy">Imagine you have a glass of water. You add a spoonful of salt.</p>
+          <p class="step-copy">At first, you can clearly see the salt crystals. Then you stir. After a few seconds&hellip;</p>
+          <p class="step-copy"><strong>The salt seems to disappear.</strong></p>
+        </div>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A kid at a table with a clear glass of water and a spoonful of salt">
+                <rect x="160" y="188" width="380" height="12" rx="6" fill="#c99a6b" stroke="#7a5738" stroke-width="2"/>
+                <rect x="182" y="200" width="10" height="30" fill="#9C7350"/><rect x="508" y="200" width="10" height="30" fill="#9C7350"/>
+                <use href="#art-kid" x="40" y="52" width="94" height="160"/>
+                <use href="#art-glass" x="236" y="93" width="77" height="100"/>
+                <use href="#art-spoon-salt" x="352" y="157" width="120" height="37"/>
+                <text x="274" y="82" text-anchor="middle" font-size="15" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">clear water</text>
+                <text x="390" y="146" text-anchor="middle" font-size="15" fill="#6f7c87" font-family="'Baloo 2', sans-serif" font-weight="800">salt</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>You have a clear glass of water and a spoonful of salt.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Salt grains fall from the spoon into the water and sink to the bottom">
+                <rect x="160" y="188" width="380" height="12" rx="6" fill="#c99a6b" stroke="#7a5738" stroke-width="2"/>
+                <rect x="182" y="200" width="10" height="30" fill="#9C7350"/><rect x="508" y="200" width="10" height="30" fill="#9C7350"/>
+                <use href="#art-kid" x="40" y="52" width="94" height="160"/>
+                <use href="#art-glass" x="220" y="64" width="100" height="130"/>
+                <rect x="250" y="178" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="258" y="180" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="266" y="177" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="274" y="180" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="282" y="178" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="290" y="180" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="262" y="172" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="278" y="173" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="270" y="168" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/>
+                <g class="m1-fall" style="animation-delay: -0.2s;"><rect x="256" y="66" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/></g><g class="m1-fall" style="animation-delay: -0.8s;"><rect x="264" y="66" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/></g><g class="m1-fall" style="animation-delay: -1.4s;"><rect x="272" y="66" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/></g><g class="m1-fall" style="animation-delay: -1.1s;"><rect x="260" y="66" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/></g><g class="m1-fall" style="animation-delay: -0.5s;"><rect x="268" y="66" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/></g>
+                <g transform="rotate(-30 262 58)"><use href="#art-spoon-salt" x="232" y="28" width="160" height="50"/></g>
+                <text x="420" y="110" text-anchor="middle" font-size="20" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">plop!</text>
+                <path d="M340,176 H304" stroke="#22301F" stroke-width="2"/><text x="346" y="181" text-anchor="start" font-size="14" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">white grains</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>You pour the salt in. You can see the white grains sink to the bottom.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A spoon stirs the water and the grains get smaller">
+                <rect x="160" y="188" width="380" height="12" rx="6" fill="#c99a6b" stroke="#7a5738" stroke-width="2"/>
+                <rect x="182" y="200" width="10" height="30" fill="#9C7350"/><rect x="508" y="200" width="10" height="30" fill="#9C7350"/>
+                <use href="#art-kid" x="40" y="52" width="94" height="160"/>
+                <use href="#art-glass" x="220" y="64" width="100" height="130"/>
+                <g class="m1-shrink"><rect x="250" y="178" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="258" y="180" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="266" y="177" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="274" y="180" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="282" y="178" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="290" y="180" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="262" y="172" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="278" y="173" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="270" y="168" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/></g>
+                <path class="m1-swirl" d="M244,128 C262,144 292,144 306,128" fill="none" stroke="#4f6f8f" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                <path class="m1-swirl" d="M250,160 C266,172 290,172 302,160" fill="none" stroke="#4f6f8f" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                <g class="m1-stir"><rect x="266" y="16" width="10" height="132" rx="5" fill="#c9d1d8" stroke="#6f7c87" stroke-width="2.5"/><ellipse cx="271" cy="152" rx="10" ry="16" fill="#c9d1d8" stroke="#6f7c87" stroke-width="2.5"/></g>
+                <text x="430" y="100" text-anchor="middle" font-size="19" fill="#c1552a" font-family="'Baloo 2', sans-serif" font-weight="800">stir, stir, stir&hellip;</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>You stir and stir. The grains get smaller and smaller&hellip;</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The water is clear again. The kid looks amazed, with question marks around">
+                <rect x="160" y="188" width="380" height="12" rx="6" fill="#c99a6b" stroke="#7a5738" stroke-width="2"/>
+                <rect x="182" y="200" width="10" height="30" fill="#9C7350"/><rect x="508" y="200" width="10" height="30" fill="#9C7350"/>
+                <use href="#art-kid-wow" x="40" y="52" width="94" height="160"/>
+                <use href="#art-glass" x="220" y="64" width="100" height="130"/>
+                <g class="m1-pop"><text x="175" y="64" text-anchor="middle" font-size="44" fill="#e2703a" font-family="'Baloo 2', sans-serif" font-weight="800">?</text></g>
+                <g class="m1-pop" style="animation-delay: -0.6s;"><text x="360" y="70" text-anchor="middle" font-size="52" fill="#e2703a" font-family="'Baloo 2', sans-serif" font-weight="800">?</text></g>
+                <text x="450" y="120" text-anchor="middle" font-size="18" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">Where did</text><text x="450" y="142" text-anchor="middle" font-size="18" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">it go?</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">4</span>&hellip;until the water looks clear again. The salt seems to have <strong>vanished</strong>!</p>
+          </div>
+        </div>
 
         <div class="question-block">
           <p class="step-copy"><strong>What do you think happened?</strong></p>
@@ -171,7 +339,7 @@
         </span></button>
       </section>
 
-      <!-- Step 2 : GET READY TO INVESTIGATE + TEST IT -->
+      <!-- GET READY TO INVESTIGATE + TEST IT -->
       <section class="step-card" data-step="2">
         <div class="step-header">
           <span class="step-number">Step 2</span>
@@ -180,7 +348,9 @@
             Get ready to investigate
           </h2>
         </div>
-        <p class="step-copy"><strong>Materials.</strong> If you're doing this mission in person, get:</p>
+        <div class="text-box">
+          <p class="step-copy"><strong>Materials.</strong> If you're doing this mission in person, get:</p>
+        </div>
         <ul class="learn-list" style="grid-template-columns: 1fr 1fr;">
           <li><span>&#128203;</span> A clear cup</li>
           <li><span>&#128203;</span> Water</li>
@@ -188,7 +358,9 @@
           <li><span>&#128203;</span> A spoon</li>
         </ul>
 
-        <p class="step-copy"><strong>Before you mix.</strong> Place a small amount of salt on a plate or spoon. Look closely at it.</p>
+        <div class="text-box">
+          <p class="step-copy"><strong>Before you mix.</strong> Place a small amount of salt on a plate or spoon. Look closely at it.</p>
+        </div>
 
         <div class="mini-card">
           <h3>Observation 1 &middot; Before you add the salt</h3>
@@ -215,7 +387,53 @@
         </div>
 
         <h3 class="step-subhead">&#128167; Test it</h3>
-        <p class="step-copy">Add a small amount of salt to your water. Stir for about 20&ndash;30 seconds. Now look carefully.</p>
+        <div class="text-box">
+          <p class="step-copy">Add a small amount of salt to your water. Stir for about 20&ndash;30 seconds. Now look carefully.</p>
+        </div>
+
+        <p class="step-copy">Here is the test, one picture at a time:</p>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Salt grains on a dark plate under a magnifying glass">
+                <ellipse cx="280" cy="150" rx="150" ry="36" fill="#4f6f8f" stroke="#22301F" stroke-width="2.5"/><ellipse cx="280" cy="146" rx="128" ry="26" fill="#5d7fa0"/><use href="#art-grain" x="214" y="134" width="16" height="16"/><use href="#art-grain" x="236" y="142" width="16" height="16"/><use href="#art-grain" x="252" y="130" width="16" height="16"/><use href="#art-grain" x="272" y="140" width="16" height="16"/><use href="#art-grain" x="292" y="134" width="16" height="16"/><use href="#art-grain" x="312" y="144" width="16" height="16"/><use href="#art-grain" x="330" y="132" width="16" height="16"/><use href="#art-grain" x="262" y="150" width="16" height="16"/><use href="#art-grain" x="300" y="152" width="16" height="16"/><use href="#art-grain" x="228" y="152" width="16" height="16"/>
+                <use href="#art-magnifier" x="236" y="54" width="110" height="110"/>
+                <text x="470" y="60" text-anchor="middle" font-size="16" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">color?</text><text x="470" y="84" text-anchor="middle" font-size="16" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">shape?</text><text x="470" y="108" text-anchor="middle" font-size="16" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">size?</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span><strong>Look</strong> closely at a little salt on a spoon or a dark plate.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A spoon stirs salt into a glass of water while a clock counts 30 seconds">
+                <rect x="160" y="188" width="380" height="12" rx="6" fill="#c99a6b" stroke="#7a5738" stroke-width="2"/>
+                <rect x="182" y="200" width="10" height="30" fill="#9C7350"/><rect x="508" y="200" width="10" height="30" fill="#9C7350"/>
+                <use href="#art-glass" x="220" y="64" width="100" height="130"/>
+                <g class="m1-shrink"><rect x="250" y="178" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="258" y="180" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="266" y="177" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="274" y="180" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="282" y="178" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="290" y="180" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="262" y="172" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="278" y="173" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/><rect x="270" y="168" width="5" height="5" rx="1" fill="#ffffff" stroke="#6f7c87" stroke-width="1.2"/></g>
+                <g class="m1-stir"><rect x="266" y="16" width="10" height="132" rx="5" fill="#c9d1d8" stroke="#6f7c87" stroke-width="2.5"/><ellipse cx="271" cy="152" rx="10" ry="16" fill="#c9d1d8" stroke="#6f7c87" stroke-width="2.5"/></g>
+                <circle cx="430" cy="100" r="40" fill="#ffffff" stroke="#22301F" stroke-width="3"/>
+                <path d="M430,66 v6 M464,100 h-6 M430,134 v-6 M396,100 h6" stroke="#22301F" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="430" y1="100" x2="430" y2="72" stroke="#c1552a" stroke-width="4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 430 100" to="360 430 100" dur="3s" repeatCount="indefinite"/></line>
+                <circle cx="430" cy="100" r="4" fill="#22301F"/>
+                <text x="430" y="168" text-anchor="middle" font-size="15" fill="#c1552a" font-family="'Baloo 2', sans-serif" font-weight="800">about 30 seconds</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span><strong>Add</strong> it to your glass of water and stir for about 30 seconds.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A magnifying glass held up to the glass of water">
+                <rect x="160" y="188" width="380" height="12" rx="6" fill="#c99a6b" stroke="#7a5738" stroke-width="2"/>
+                <rect x="182" y="200" width="10" height="30" fill="#9C7350"/><rect x="508" y="200" width="10" height="30" fill="#9C7350"/>
+                <use href="#art-glass" x="220" y="64" width="100" height="130"/>
+                <use href="#art-magnifier" x="270" y="70" width="110" height="110"/>
+                <text x="450" y="100" text-anchor="middle" font-size="17" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">any grains</text><text x="450" y="122" text-anchor="middle" font-size="17" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">left?</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span><strong>Look again.</strong> What can you see now?</p>
+          </div>
+        </div>
 
         <div class="mini-card">
           <h3>Observation 2</h3>
@@ -251,14 +469,16 @@
         </span></button>
       </section>
 
-      <!-- Step 3 : HOW COULD WE TEST WHETHER THE SALT IS STILL THERE -->
+      <!-- HOW COULD WE TEST WHETHER THE SALT IS STILL THERE -->
       <section class="step-card" data-step="3">
         <div class="step-header">
           <span class="step-number">Step 3</span>
           <h2>&#129504; How could we test whether the salt is still there?</h2>
         </div>
-        <p class="step-copy">Scientists don't rely only on what they can see. They look for other evidence.</p>
-        <p class="step-copy">Imagine you had two cups:</p>
+        <div class="text-box">
+          <p class="step-copy">Scientists don't rely only on what they can see. They look for other evidence.</p>
+          <p class="step-copy">Imagine you had two cups:</p>
+        </div>
 
         <div class="concept-visual">
           <div style="display:flex; align-items:center; justify-content:center; gap:28px; flex-wrap:wrap; padding:6px 0;">
@@ -299,8 +519,53 @@
           </div>
         </div>
 
-        <p class="step-copy">One particularly useful test: <strong>what happens if we remove the water?</strong></p>
-        <p class="step-copy">If the water evaporates, salt crystals are left behind. So the salt did not vanish &mdash; it was there the entire time.</p>
+        <div class="text-box">
+          <p class="step-copy">One particularly useful test: <strong>what happens if we remove the water?</strong></p>
+          <p class="step-copy">If the water evaporates, salt crystals are left behind. So the salt did not vanish &mdash; it was there the entire time.</p>
+        </div>
+
+        <p class="step-copy">Watch the water evaporate, one picture at a time:</p>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A dish of salt water on a sunny windowsill">
+                <rect x="340" y="14" width="190" height="150" rx="8" fill="#dcebf7" stroke="#22301F" stroke-width="2.5"/><path d="M435,14 V164 M340,89 H530" stroke="#22301F" stroke-width="2.5"/>
+                <g class="anim-glow"><use href="#art-sun" x="452" y="22" width="62" height="62"/></g>
+                <rect x="20" y="176" width="520" height="14" rx="4" fill="#c99a6b" stroke="#7a5738" stroke-width="2"/><path d="M84,150 Q220,158 356,150 L334,176 Q220,186 106,176 Z" fill="#ffffff" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+                <ellipse cx="220" cy="153" rx="124" ry="7" fill="#cfe3f3" stroke="#4f6f8f" stroke-width="2"/><circle cx="140" cy="155" r="4" fill="#e3a83b"/><circle cx="168" cy="155" r="5" fill="#2f6b4f"/><circle cx="196" cy="155" r="4" fill="#e3a83b"/><circle cx="224" cy="155" r="5" fill="#2f6b4f"/><circle cx="252" cy="155" r="4" fill="#e3a83b"/><circle cx="280" cy="155" r="5" fill="#2f6b4f"/><circle cx="306" cy="155" r="4" fill="#e3a83b"/>
+                <text x="200" y="110" text-anchor="middle" font-size="17" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">salt water</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>Pour a little salt water into a dish. Leave it in a sunny spot.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Water molecules float up out of the dish into the air, while the ions stay in the dish">
+                <rect x="340" y="14" width="190" height="150" rx="8" fill="#dcebf7" stroke="#22301F" stroke-width="2.5"/><path d="M435,14 V164 M340,89 H530" stroke="#22301F" stroke-width="2.5"/>
+                <g class="anim-glow"><use href="#art-sun" x="452" y="22" width="62" height="62"/></g>
+                <rect x="20" y="176" width="520" height="14" rx="4" fill="#c99a6b" stroke="#7a5738" stroke-width="2"/><path d="M84,150 Q220,158 356,150 L334,176 Q220,186 106,176 Z" fill="#ffffff" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+                <ellipse cx="220" cy="155" rx="90" ry="5" fill="#cfe3f3" stroke="#4f6f8f" stroke-width="2"/><circle cx="140" cy="155" r="4" fill="#e3a83b"/><circle cx="168" cy="155" r="5" fill="#2f6b4f"/><circle cx="196" cy="155" r="4" fill="#e3a83b"/><circle cx="224" cy="155" r="5" fill="#2f6b4f"/><circle cx="252" cy="155" r="4" fill="#e3a83b"/><circle cx="280" cy="155" r="5" fill="#2f6b4f"/><circle cx="306" cy="155" r="4" fill="#e3a83b"/>
+                <g class="m1-vapor"><g><g transform="translate(140 118) rotate(0) scale(0.8)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(190 118) rotate(0) scale(0.8)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(240 118) rotate(0) scale(0.8)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(290 118) rotate(0) scale(0.8)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(215 118) rotate(0) scale(0.7)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g></g>
+                <text x="110" y="40" text-anchor="middle" font-size="16" fill="#2c5580" font-family="'Baloo 2', sans-serif" font-weight="800">water floats away</text>
+                <text x="220" y="214" text-anchor="middle" font-size="15" fill="#c1801e" font-family="'Baloo 2', sans-serif" font-weight="800">the ions stay behind</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>Day by day, the water molecules escape into the air. The ions can&rsquo;t, so they stay behind.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The dish is dry and white salt crystals are left in it, sparkling">
+                <rect x="340" y="14" width="190" height="150" rx="8" fill="#dcebf7" stroke="#22301F" stroke-width="2.5"/><path d="M435,14 V164 M340,89 H530" stroke="#22301F" stroke-width="2.5"/>
+                <g class="anim-glow"><use href="#art-sun" x="452" y="22" width="62" height="62"/></g>
+                <rect x="20" y="176" width="520" height="14" rx="4" fill="#c99a6b" stroke="#7a5738" stroke-width="2"/><path d="M84,150 Q220,158 356,150 L334,176 Q220,186 106,176 Z" fill="#ffffff" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/><use href="#art-grain" x="118" y="146" width="18" height="18"/><use href="#art-grain" x="142" y="150" width="18" height="18"/><use href="#art-grain" x="166" y="144" width="18" height="18"/><use href="#art-grain" x="196" y="150" width="18" height="18"/><use href="#art-grain" x="222" y="145" width="18" height="18"/><use href="#art-grain" x="250" y="151" width="18" height="18"/><use href="#art-grain" x="276" y="144" width="18" height="18"/><use href="#art-grain" x="302" y="150" width="18" height="18"/><use href="#art-grain" x="180" y="156" width="18" height="18"/><use href="#art-grain" x="236" y="158" width="18" height="18"/><use href="#art-grain" x="290" y="158" width="18" height="18"/>
+                <g class="m1-twinkle"><use href="#art-sparkle" x="150" y="120" width="16" height="16"/><use href="#art-sparkle" x="260" y="116" width="20" height="20"/><use href="#art-sparkle" x="310" y="128" width="14" height="14"/></g>
+                <text x="220" y="96" text-anchor="middle" font-size="18" fill="#c1801e" font-family="'Baloo 2', sans-serif" font-weight="800">salt crystals are back!</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>When the water is gone, white salt crystals are left. The salt was <strong>there all along</strong>!</p>
+          </div>
+        </div>
 
         <div class="callout callout-gold">
           <div class="callout-icon">
@@ -317,123 +582,110 @@
         </span></button>
       </section>
 
-      <!-- Step 4 : ZOOM IN + WHAT IS MATTER MADE OF -->
+      <!-- ZOOM IN + WHAT IS MATTER MADE OF -->
       <section class="step-card" data-step="4">
         <div class="step-header">
           <span class="step-number">Step 4</span>
           <h2>&#128269; Zoom in</h2>
         </div>
-        <p class="step-copy">
-          Imagine we could keep magnifying a grain of salt. A grain that looks tiny to us is actually made of an
-          enormous number of particles.
-        </p>
-
-        <div class="concept-visual">
-          <div style="display:flex; align-items:flex-start; justify-content:center; flex-wrap:wrap; gap:6px 4px; padding:6px 0;" data-anim-loop data-anim="zoom">
-
-            <div style="display:flex; flex-direction:column; align-items:center; gap:8px; width:104px;">
-              <svg width="60" height="60" viewBox="0 0 64 64">
-                <path d="M8,50 Q10,30 32,14 Q54,30 56,50 Q56,54 52,54 L12,54 Q8,54 8,50 Z" fill="var(--panel)" stroke="var(--border)" stroke-width="2"/>
-                <circle cx="24" cy="38" r="1.6" fill="var(--muted-soft)"/>
-                <circle cx="34" cy="30" r="1.6" fill="var(--muted-soft)"/>
-                <circle cx="40" cy="42" r="1.6" fill="var(--muted-soft)"/>
-                <circle cx="28" cy="46" r="1.6" fill="var(--muted-soft)"/>
-                <circle cx="20" cy="46" r="1.4" fill="var(--muted-soft)"/>
-              </svg>
-              <div style="font-weight:800; color:var(--text); font-size:12px; text-align:center; line-height:1.3;">Salt grain</div>
-            </div>
-
-            <div style="align-self:center; color:var(--muted-soft); font-size:18px; padding:0 2px;">&rarr;</div>
-
-            <div style="display:flex; flex-direction:column; align-items:center; gap:8px; width:104px;">
-              <svg width="60" height="60" viewBox="0 0 64 64">
-                <polygon points="20,54 14,34 22,18 30,34 24,54" fill="var(--gold-soft)" stroke="var(--gold-dark)" stroke-width="1.6"/>
-                <polygon points="38,54 32,28 42,10 52,28 46,54" fill="var(--panel)" stroke="var(--border)" stroke-width="1.6"/>
-                <polygon points="46,54 42,38 50,26 56,38 52,54" fill="var(--gold-soft)" stroke="var(--gold-dark)" stroke-width="1.4"/>
-                <line x1="42" y1="10" x2="42" y2="28" stroke="var(--border)" stroke-width="1"/>
-              </svg>
-              <div style="font-weight:800; color:var(--text); font-size:12px; text-align:center; line-height:1.3;">Smaller crystal</div>
-            </div>
-
-            <div style="align-self:center; color:var(--muted-soft); font-size:18px; padding:0 2px;">&rarr;</div>
-
-            <div style="display:flex; flex-direction:column; align-items:center; gap:8px; width:104px;">
-              <svg width="60" height="60" viewBox="0 0 64 64">
-                <g stroke="var(--border)" stroke-width="1.5">
-                  <line x1="14" y1="14" x2="32" y2="14"/><line x1="32" y1="14" x2="50" y2="14"/>
-                  <line x1="14" y1="32" x2="32" y2="32"/><line x1="32" y1="32" x2="50" y2="32"/>
-                  <line x1="14" y1="50" x2="32" y2="50"/><line x1="32" y1="50" x2="50" y2="50"/>
-                  <line x1="14" y1="14" x2="14" y2="32"/><line x1="14" y1="32" x2="14" y2="50"/>
-                  <line x1="32" y1="14" x2="32" y2="32"/><line x1="32" y1="32" x2="32" y2="50"/>
-                  <line x1="50" y1="14" x2="50" y2="32"/><line x1="50" y1="32" x2="50" y2="50"/>
-                </g>
-                <circle cx="14" cy="14" r="5" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="1"/>
-                <circle cx="32" cy="14" r="5" fill="var(--primary)" stroke="var(--primary-dark)" stroke-width="1"/>
-                <circle cx="50" cy="14" r="5" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="1"/>
-                <circle cx="14" cy="32" r="5" fill="var(--primary)" stroke="var(--primary-dark)" stroke-width="1"/>
-                <circle cx="32" cy="32" r="5" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="1"/>
-                <circle cx="50" cy="32" r="5" fill="var(--primary)" stroke="var(--primary-dark)" stroke-width="1"/>
-                <circle cx="14" cy="50" r="5" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="1"/>
-                <circle cx="32" cy="50" r="5" fill="var(--primary)" stroke="var(--primary-dark)" stroke-width="1"/>
-                <circle cx="50" cy="50" r="5" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="1"/>
-              </svg>
-              <div style="font-weight:800; color:var(--text); font-size:12px; text-align:center; line-height:1.3;">Tiny particles</div>
-            </div>
-
-            <div style="align-self:center; color:var(--muted-soft); font-size:18px; padding:0 2px;">&rarr;</div>
-
-            <div style="display:flex; flex-direction:column; align-items:center; gap:8px; width:104px;">
-              <svg width="60" height="60" viewBox="0 0 64 64">
-                <circle cx="32" cy="32" r="26" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
-                <circle cx="28" cy="28" r="7" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="1"/>
-                <text x="28" y="31.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">+</text>
-                <circle cx="37" cy="35" r="7" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="1"/>
-                <text x="37" y="38.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">+</text>
-                <circle cx="32" cy="6" r="6" fill="var(--primary)" stroke="var(--primary-dark)" stroke-width="1"/>
-                <text x="32" y="9" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">&#8722;</text>
-                <circle cx="32" cy="58" r="6" fill="var(--primary)" stroke="var(--primary-dark)" stroke-width="1"/>
-                <text x="32" y="61" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">&#8722;</text>
-              </svg>
-              <div style="font-weight:800; color:var(--primary-dark); font-size:12px; text-align:center; line-height:1.3;">&#9889; Atoms and ions</div>
-            </div>
-
-          </div>
-          <p class="concept-visual-caption">We have reached a scale far too small to see with our eyes.</p>
+        <div class="text-box">
+          <p class="step-copy">
+            Imagine we could keep magnifying a grain of salt. A grain that looks tiny to us is actually made of an
+            enormous number of particles.
+          </p>
         </div>
 
+        <p class="step-copy">Let's zoom in, one picture at a time:</p>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A pinch of salt on a dark plate. A magnifying glass picks out one grain.">
+                <ellipse cx="280" cy="150" rx="150" ry="36" fill="#4f6f8f" stroke="#22301F" stroke-width="2.5"/><ellipse cx="280" cy="146" rx="128" ry="26" fill="#5d7fa0"/><use href="#art-grain" x="214" y="134" width="16" height="16"/><use href="#art-grain" x="236" y="142" width="16" height="16"/><use href="#art-grain" x="252" y="130" width="16" height="16"/><use href="#art-grain" x="272" y="140" width="16" height="16"/><use href="#art-grain" x="292" y="134" width="16" height="16"/><use href="#art-grain" x="312" y="144" width="16" height="16"/><use href="#art-grain" x="330" y="132" width="16" height="16"/><use href="#art-grain" x="262" y="150" width="16" height="16"/><use href="#art-grain" x="300" y="152" width="16" height="16"/><use href="#art-grain" x="228" y="152" width="16" height="16"/>
+                <circle cx="300" cy="160" r="15" fill="none" stroke="#e2703a" stroke-width="3"/>
+                <path d="M314,170 L380,200" stroke="#e2703a" stroke-width="2.5"/><text x="386" y="206" text-anchor="start" font-size="16" fill="#c1552a" font-family="'Baloo 2', sans-serif" font-weight="800">one grain</text>
+                <text x="280" y="60" text-anchor="middle" font-size="16" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">a pinch of salt = lots of little grains</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>A pinch of salt is lots of little grains. Let&rsquo;s zoom in on <strong>one grain</strong>.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="One grain of salt drawn very big: it is a tiny cube">
+                <use href="#art-grain" x="190" y="30" width="170" height="170"/>
+                <use href="#art-magnifier" x="330" y="30" width="80" height="80"/>
+                <text x="470" y="150" text-anchor="middle" font-size="18" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">a tiny cube!</text>
+                <text x="470" y="174" text-anchor="middle" font-size="14" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">(smaller than</text><text x="470" y="192" text-anchor="middle" font-size="14" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">a sesame seed)</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>One grain, drawn super big. It is a tiny <strong>cube</strong>!</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Zoomed far into the grain: tiny balls stacked in neat rows, wobbling in place">
+                <circle cx="250" cy="115" r="106" fill="#f4f7fa" stroke="#6f7c87" stroke-width="4"/>
+                <g class="m1-jiggle"><use href="#art-dot-na" x="173" y="38" width="26" height="26"/><use href="#art-dot-cl" x="205" y="38" width="26" height="26"/><use href="#art-dot-na" x="237" y="38" width="26" height="26"/><use href="#art-dot-cl" x="269" y="38" width="26" height="26"/><use href="#art-dot-na" x="301" y="38" width="26" height="26"/><use href="#art-dot-cl" x="173" y="70" width="26" height="26"/><use href="#art-dot-na" x="205" y="70" width="26" height="26"/><use href="#art-dot-cl" x="237" y="70" width="26" height="26"/><use href="#art-dot-na" x="269" y="70" width="26" height="26"/><use href="#art-dot-cl" x="301" y="70" width="26" height="26"/><use href="#art-dot-na" x="173" y="102" width="26" height="26"/><use href="#art-dot-cl" x="205" y="102" width="26" height="26"/><use href="#art-dot-na" x="237" y="102" width="26" height="26"/><use href="#art-dot-cl" x="269" y="102" width="26" height="26"/><use href="#art-dot-na" x="301" y="102" width="26" height="26"/><use href="#art-dot-cl" x="173" y="134" width="26" height="26"/><use href="#art-dot-na" x="205" y="134" width="26" height="26"/><use href="#art-dot-cl" x="237" y="134" width="26" height="26"/><use href="#art-dot-na" x="269" y="134" width="26" height="26"/><use href="#art-dot-cl" x="301" y="134" width="26" height="26"/><use href="#art-dot-na" x="173" y="166" width="26" height="26"/><use href="#art-dot-cl" x="205" y="166" width="26" height="26"/><use href="#art-dot-na" x="237" y="166" width="26" height="26"/><use href="#art-dot-cl" x="269" y="166" width="26" height="26"/><use href="#art-dot-na" x="301" y="166" width="26" height="26"/></g>
+                <text x="450" y="104" text-anchor="middle" font-size="17" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">tiny balls</text><text x="450" y="126" text-anchor="middle" font-size="17" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">in neat rows</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>Zoom in a LOT more. The grain is built from tiny balls stacked in neat rows, like oranges at the store.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The tiny balls are of two kinds: sodium (gold) and chlorine (green)">
+                <circle cx="250" cy="115" r="106" fill="#f4f7fa" stroke="#6f7c87" stroke-width="4"/>
+                <g class="m1-jiggle"><use href="#art-na" x="167" y="32" width="54" height="54"/><use href="#art-cl" x="223" y="32" width="54" height="54"/><use href="#art-na" x="279" y="32" width="54" height="54"/><use href="#art-cl" x="167" y="88" width="54" height="54"/><use href="#art-na" x="223" y="88" width="54" height="54"/><use href="#art-cl" x="279" y="88" width="54" height="54"/><use href="#art-na" x="167" y="144" width="54" height="54"/><use href="#art-cl" x="223" y="144" width="54" height="54"/><use href="#art-na" x="279" y="144" width="54" height="54"/></g>
+                <use href="#art-dot-na" x="392" y="70" width="34" height="34"/><text x="434" y="93" text-anchor="start" font-size="17" fill="#c1801e" font-family="'Baloo 2', sans-serif" font-weight="800">sodium (Na)</text>
+                <use href="#art-dot-cl" x="392" y="122" width="34" height="34"/><text x="434" y="145" text-anchor="start" font-size="17" fill="#2f6b4f" font-family="'Baloo 2', sans-serif" font-weight="800">chlorine (Cl)</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">4</span>They come in two kinds: <strong>sodium</strong> and <strong>chlorine</strong>. One grain holds about a billion billion of them!</p>
+          </div>
+        </div>
+
+        <p class="step-copy" style="text-align: center;">We have reached a scale far too small to see with our eyes.</p>
+
         <h3 class="step-subhead">&#9883; What is matter made of?</h3>
-        <p class="step-copy">Everything you can touch is made of matter.</p>
+        <div class="text-box">
+          <p class="step-copy">Everything you can touch is made of matter.</p>
+        </div>
         <ul class="learn-list" style="grid-template-columns: 1fr 1fr;">
           <li><span>&#128221;</span> Your desk is matter.</li>
           <li><span>&#128167;</span> Water is matter.</li>
           <li><span>&#129474;</span> Salt is matter.</li>
           <li><span>&#128100;</span> Your body is matter.</li>
         </ul>
-        <p class="step-copy" style="text-align: center;"><strong>Matter is built from incredibly small particles called atoms.</strong></p>
-        <p class="step-copy">
-          An atom is one of the basic building blocks of matter. Atoms are so small that you cannot see an individual
-          atom with your eyes or an ordinary classroom microscope. But scientists have developed ways to study how
-          atoms behave.
-        </p>
+        <div class="text-box">
+          <p class="step-copy" style="text-align: center;"><strong>Matter is built from incredibly small particles called atoms.</strong></p>
+          <p class="step-copy">
+            An atom is one of the basic building blocks of matter. Atoms are so small that you cannot see an individual
+            atom with your eyes or an ordinary classroom microscope. But scientists have developed ways to study how
+            atoms behave.
+          </p>
+        </div>
 
         <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </span></button>
       </section>
 
-      <!-- Step 5 : WHAT IS INSIDE AN ATOM -->
+      <!-- WHAT IS INSIDE AN ATOM -->
       <section class="step-card" data-step="5">
         <div class="step-header">
           <span class="step-number">Step 5</span>
           <h2>&#9883; What is inside an atom?</h2>
         </div>
-        <p class="step-copy">Atoms themselves contain even smaller particles. There are three especially important ones:</p>
+        <div class="text-box">
+          <p class="step-copy">Atoms themselves contain even smaller particles. There are three especially important ones:</p>
+        </div>
         <ul class="learn-list" style="grid-template-columns: 1fr;">
           <li><span>&#10133;</span> <strong>Protons</strong> &mdash; positive charge (+)</li>
           <li><span>&#9899;</span> <strong>Neutrons</strong> &mdash; no electrical charge</li>
           <li><span>&#10134;</span> <strong>Electrons</strong> &mdash; negative charge (&minus;)</li>
         </ul>
-        <p class="step-copy">Protons and neutrons are found together in the center of the atom &mdash; this center is called the <strong>nucleus</strong>. Electrons occupy the space around the nucleus.</p>
+        <div class="text-box">
+          <p class="step-copy">Protons and neutrons are found together in the center of the atom &mdash; this center is called the <strong>nucleus</strong>. Electrons occupy the space around the nucleus.</p>
+        </div>
 
         <div class="concept-visual">
           <svg data-anim="orbit" viewBox="0 0 320 340" width="100%" style="max-width:360px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
@@ -496,36 +748,14 @@
           <p class="concept-visual-caption">Protons and neutrons are packed together in the nucleus, at the center. Electrons move around the nucleus in shells.</p>
         </div>
 
-        <p class="step-copy"><strong>&#9989; Quick check</strong></p>
-
-        <div class="mini-card">
-          <p>Question 1 &middot; Which particle has a positive charge?</p>
-          <div class="question-block">
-            <div class="choice-grid compact" data-mode="reveal" data-explain="Protons carry a positive charge.">
-              <button class="choice-btn" type="button" data-correct="true">Proton<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="false">Neutron<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="false">Electron<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-            </div>
-            <button class="check-btn" type="button">Submit</button>
-            <div class="feedback-box">Pick a choice and submit.</div>
-          </div>
+        <div class="text-box">
+          <p class="step-copy"><strong>&#9989; Quick check</strong></p>
         </div>
 
-        <div class="mini-card">
-          <p>Question 2 &middot; Which particle has no charge?</p>
-          <div class="question-block">
-            <div class="choice-grid compact" data-mode="reveal" data-explain="Neutrons carry no electrical charge.">
-              <button class="choice-btn" type="button" data-correct="false">Proton<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="true">Neutron<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="false">Electron<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-            </div>
-            <button class="check-btn" type="button">Submit</button>
-            <div class="feedback-box">Pick a choice and submit.</div>
-          </div>
-        </div>
+
 
         <div class="mini-card">
-          <p>Question 3 &middot; Which particle has a negative charge?</p>
+          <p>Which particle has a negative charge?</p>
           <div class="question-block">
             <div class="choice-grid compact" data-mode="reveal" data-explain="Electrons carry a negative charge.">
               <button class="choice-btn" type="button" data-correct="false">Proton<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
@@ -542,15 +772,17 @@
         </span></button>
       </section>
 
-      <!-- Step 6 : DIFFERENT ATOMS MAKE DIFFERENT ELEMENTS + WHAT ABOUT WATER -->
+      <!-- DIFFERENT ATOMS MAKE DIFFERENT ELEMENTS + WHAT ABOUT WATER -->
       <section class="step-card" data-step="6">
         <div class="step-header">
           <span class="step-number">Step 6</span>
           <h2>&#129514; Different atoms make different elements</h2>
         </div>
-        <p class="step-copy">Not every atom is the same. The type of atom is determined by how many protons it has.</p>
-        <p class="step-copy" style="text-align: center;"><strong>Each type of atom belongs to an element.</strong> An element is a substance made from one type of atom.</p>
-        <p class="step-copy">For example:</p>
+        <div class="text-box">
+          <p class="step-copy">Not every atom is the same. The type of atom is determined by how many protons it has.</p>
+          <p class="step-copy" style="text-align: center;"><strong>Each type of atom belongs to an element.</strong> An element is a substance made from one type of atom.</p>
+          <p class="step-copy">For example:</p>
+        </div>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; padding:6px 0;">
           <div style="position:relative; display:flex; flex-direction:column; align-items:center; gap:2px; width:78px; padding:10px 6px; border-radius:12px; background:var(--primary-soft); border:1.5px solid var(--primary);">
@@ -580,7 +812,36 @@
           </div>
         </div>
 
-        <p class="step-copy">There are many different elements, and they can interact in different ways to create the substances around us.</p>
+        <div class="model-box" id="proton-model">
+          <p class="step-copy" style="text-align: center;"><strong>&#127899;&#65039; Try it:</strong> add or take away protons. Watch the atom become a different element.</p>
+          <svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An atom whose number of protons you choose, and the element it makes">
+            <circle id="proton-shell-1" cx="120" cy="112" r="44" fill="none" stroke="#b9c2bb" stroke-width="2"/>
+            <circle id="proton-shell-2" cx="120" cy="112" r="68" fill="none" stroke="#b9c2bb" stroke-width="2"/>
+            <circle id="proton-shell-3" cx="120" cy="112" r="92" fill="none" stroke="#b9c2bb" stroke-width="2"/>
+            <g id="proton-electrons" fill="#4f6f8f"></g>
+            <g id="proton-nucleus"></g>
+            <text x="120" y="224" text-anchor="middle" font-size="13" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">protons in the middle, electrons around</text>
+            <rect x="250" y="16" width="164" height="164" rx="20" fill="#fdf1dc" stroke="#c1801e" stroke-width="3"/>
+            <text id="proton-num" x="266" y="46" font-size="22" fill="#c1801e" font-family="'Baloo 2', sans-serif" font-weight="800">1</text>
+            <text id="proton-symbol" x="332" y="126" text-anchor="middle" font-size="70" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">H</text>
+            <text id="proton-name" x="332" y="164" text-anchor="middle" font-size="20" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">Hydrogen</text>
+            <text x="332" y="210" text-anchor="middle" font-size="13" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">number = how many protons</text>
+            <g class="proton-tile" data-z="1"><rect x="440" y="8" width="104" height="38" rx="10" fill="#ffffff" stroke="#e7dcc3" stroke-width="2"/><text x="458" y="33" font-size="19" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">H</text><text x="534" y="33" text-anchor="end" font-size="13" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">1 p</text></g>
+            <g class="proton-tile" data-z="6"><rect x="440" y="52" width="104" height="38" rx="10" fill="#ffffff" stroke="#e7dcc3" stroke-width="2"/><text x="458" y="77" font-size="19" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">C</text><text x="534" y="77" text-anchor="end" font-size="13" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">6 p</text></g>
+            <g class="proton-tile" data-z="8"><rect x="440" y="96" width="104" height="38" rx="10" fill="#ffffff" stroke="#e7dcc3" stroke-width="2"/><text x="458" y="121" font-size="19" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">O</text><text x="534" y="121" text-anchor="end" font-size="13" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">8 p</text></g>
+            <g class="proton-tile" data-z="11"><rect x="440" y="140" width="104" height="38" rx="10" fill="#ffffff" stroke="#e7dcc3" stroke-width="2"/><text x="458" y="165" font-size="19" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">Na</text><text x="534" y="165" text-anchor="end" font-size="13" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">11 p</text></g>
+            <g class="proton-tile" data-z="17"><rect x="440" y="184" width="104" height="38" rx="10" fill="#ffffff" stroke="#e7dcc3" stroke-width="2"/><text x="458" y="209" font-size="19" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">Cl</text><text x="534" y="209" text-anchor="end" font-size="13" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">17 p</text></g>
+          </svg>
+          <div class="model-controls">
+            <button class="model-toggle" type="button" id="proton-less">&#10134; Take away a proton</button>
+            <button class="model-toggle" type="button" id="proton-more">&#10133; Add a proton</button>
+          </div>
+          <p class="model-readout" id="proton-readout">1 proton: this atom is hydrogen (H).</p>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">There are many different elements, and they can interact in different ways to create the substances around us.</p>
+        </div>
 
         <div class="mini-card">
           <p>Which of these is an element?</p>
@@ -597,10 +858,12 @@
         </div>
 
         <h3 class="step-subhead">&#128167; What about water?</h3>
-        <p class="step-copy">
-          The water in your cup is made of water molecules. A <strong>molecule</strong> forms when atoms are chemically
-          joined together. One water molecule contains two hydrogen atoms and one oxygen atom.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            The water in your cup is made of water molecules. A <strong>molecule</strong> forms when atoms are chemically
+            joined together. One water molecule contains two hydrogen atoms and one oxygen atom.
+          </p>
+        </div>
 
         <div class="concept-visual">
           <svg width="150" height="120" viewBox="0 0 150 120" style="max-width:150px; display:block; margin:0 auto;">
@@ -616,30 +879,36 @@
           <p class="concept-visual-caption">This is why water is written H&#8322;O &mdash; the small 2 means there are two hydrogen atoms.</p>
         </div>
 
-        <p class="step-copy">
-          So even though a drop of water looks like one continuous substance, zoom in far enough and you would find
-          enormous numbers of water molecules.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            So even though a drop of water looks like one continuous substance, zoom in far enough and you would find
+            enormous numbers of water molecules.
+          </p>
+        </div>
 
         <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </span></button>
       </section>
 
-      <!-- Step 7 : NOW ZOOM IN ON SALT + WHAT IS AN ION -->
+      <!-- NOW ZOOM IN ON SALT + WHAT IS AN ION -->
       <section class="step-card" data-step="7">
         <div class="step-header">
           <span class="step-number">Step 7</span>
           <h2>&#129474; Now zoom in on salt</h2>
         </div>
-        <p class="step-copy">Table salt is called <strong>sodium chloride</strong>. Its chemical formula is:</p>
+        <div class="text-box">
+          <p class="step-copy">Table salt is called <strong>sodium chloride</strong>. Its chemical formula is:</p>
+        </div>
 
         <div class="concept-visual">
           <div style="font-family:'Baloo 2', sans-serif; font-weight:800; font-size:32px; color:var(--primary-dark); text-align:center;">NaCl</div>
           <p class="concept-visual-caption">Na represents sodium. Cl represents chlorine.</p>
         </div>
 
-        <p class="step-copy">But there is something interesting about salt.</p>
+        <div class="text-box">
+          <p class="step-copy">But there is something interesting about salt.</p>
+        </div>
         <div class="callout callout-tip">
           <div class="callout-icon" data-mascot="curious" data-mascot-size="42" style="width: 48px; height: 54px; overflow: visible;"></div>
           <div class="callout-body">
@@ -649,12 +918,71 @@
         </div>
 
         <h3 class="step-subhead">&#9889; What is an ion?</h3>
-        <p class="step-copy">Remember: protons have positive charge, electrons have negative charge.</p>
-        <p class="step-copy">
-          Normally, an atom has equal numbers of protons and electrons &mdash; the positive and negative charges balance.
-          But atoms can lose or gain electrons. When that happens, the particle becomes electrically charged. A charged
-          atom or group of atoms is called an <strong>ion</strong>.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">Remember: protons have positive charge, electrons have negative charge.</p>
+          <p class="step-copy">
+            Normally, an atom has equal numbers of protons and electrons &mdash; the positive and negative charges balance.
+            But atoms can lose or gain electrons. When that happens, the particle becomes electrically charged. A charged
+            atom or group of atoms is called an <strong>ion</strong>.
+          </p>
+        </div>
+
+        <p class="step-copy">Watch it happen, one picture at a time:</p>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A sodium atom with 1 electron on its outer shell, next to a chlorine atom with 7 on its outer shell and room for 1 more">
+                <circle cx="150" cy="112" r="30" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="150" cy="112" r="48" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="150" cy="112" r="66" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="150" cy="112" r="18" fill="#e2703a" stroke="#c1552a" stroke-width="2.5"/><text x="150" y="117" text-anchor="middle" font-size="14" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">11+</text><circle cx="150" cy="82" r="5.5" fill="#4f6f8f"/><circle cx="150" cy="142" r="5.5" fill="#4f6f8f"/><circle cx="194.3" cy="130.4" r="5.5" fill="#4f6f8f"/><circle cx="168.4" cy="156.3" r="5.5" fill="#4f6f8f"/><circle cx="131.6" cy="156.3" r="5.5" fill="#4f6f8f"/><circle cx="105.7" cy="130.4" r="5.5" fill="#4f6f8f"/><circle cx="105.7" cy="93.6" r="5.5" fill="#4f6f8f"/><circle cx="131.6" cy="67.7" r="5.5" fill="#4f6f8f"/><circle cx="168.4" cy="67.7" r="5.5" fill="#4f6f8f"/><circle cx="194.3" cy="93.6" r="5.5" fill="#4f6f8f"/><circle cx="216" cy="112" r="5.5" fill="#4f6f8f"/>
+                <circle cx="216" cy="112" r="11" fill="none" stroke="#e3a83b" stroke-width="3"/>
+                <circle cx="410" cy="112" r="30" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="410" cy="112" r="48" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="410" cy="112" r="66" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="410" cy="112" r="18" fill="#e2703a" stroke="#c1552a" stroke-width="2.5"/><text x="410" y="117" text-anchor="middle" font-size="14" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">17+</text><circle cx="410" cy="82" r="5.5" fill="#4f6f8f"/><circle cx="410" cy="142" r="5.5" fill="#4f6f8f"/><circle cx="454.3" cy="130.4" r="5.5" fill="#4f6f8f"/><circle cx="428.4" cy="156.3" r="5.5" fill="#4f6f8f"/><circle cx="391.6" cy="156.3" r="5.5" fill="#4f6f8f"/><circle cx="365.7" cy="130.4" r="5.5" fill="#4f6f8f"/><circle cx="365.7" cy="93.6" r="5.5" fill="#4f6f8f"/><circle cx="391.6" cy="67.7" r="5.5" fill="#4f6f8f"/><circle cx="428.4" cy="67.7" r="5.5" fill="#4f6f8f"/><circle cx="454.3" cy="93.6" r="5.5" fill="#4f6f8f"/><circle cx="363.3" cy="65.3" r="5.5" fill="#4f6f8f"/><circle cx="410" cy="46" r="5.5" fill="#4f6f8f"/><circle cx="456.7" cy="65.3" r="5.5" fill="#4f6f8f"/><circle cx="476" cy="112" r="5.5" fill="#4f6f8f"/><circle cx="456.7" cy="158.7" r="5.5" fill="#4f6f8f"/><circle cx="410" cy="178" r="5.5" fill="#4f6f8f"/><circle cx="363.3" cy="158.7" r="5.5" fill="#4f6f8f"/><circle cx="344" cy="112" r="7" fill="none" stroke="#4f6f8f" stroke-width="2" stroke-dasharray="3 3"/>
+                <text x="150" y="26" text-anchor="middle" font-size="14" fill="#c1801e" font-family="'Baloo 2', sans-serif" font-weight="800">1 electron on the outside</text>
+                <text x="410" y="26" text-anchor="middle" font-size="14" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">room for 1 more</text>
+                <text x="150" y="212" text-anchor="middle" font-size="16" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">sodium atom (Na)</text><text x="410" y="212" text-anchor="middle" font-size="16" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">chlorine atom (Cl)</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>A sodium atom has 1 lonely electron on the outside. A chlorine atom has room for <strong>one more</strong>.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The outer electron jumps from the sodium atom to the chlorine atom">
+                <circle cx="150" cy="112" r="30" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="150" cy="112" r="48" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="150" cy="112" r="66" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="150" cy="112" r="18" fill="#e2703a" stroke="#c1552a" stroke-width="2.5"/><text x="150" y="117" text-anchor="middle" font-size="14" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">11+</text><circle cx="150" cy="82" r="5.5" fill="#4f6f8f"/><circle cx="150" cy="142" r="5.5" fill="#4f6f8f"/><circle cx="194.3" cy="130.4" r="5.5" fill="#4f6f8f"/><circle cx="168.4" cy="156.3" r="5.5" fill="#4f6f8f"/><circle cx="131.6" cy="156.3" r="5.5" fill="#4f6f8f"/><circle cx="105.7" cy="130.4" r="5.5" fill="#4f6f8f"/><circle cx="105.7" cy="93.6" r="5.5" fill="#4f6f8f"/><circle cx="131.6" cy="67.7" r="5.5" fill="#4f6f8f"/><circle cx="168.4" cy="67.7" r="5.5" fill="#4f6f8f"/><circle cx="194.3" cy="93.6" r="5.5" fill="#4f6f8f"/>
+                <circle cx="410" cy="112" r="30" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="410" cy="112" r="48" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="410" cy="112" r="66" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="410" cy="112" r="18" fill="#e2703a" stroke="#c1552a" stroke-width="2.5"/><text x="410" y="117" text-anchor="middle" font-size="14" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">17+</text><circle cx="410" cy="82" r="5.5" fill="#4f6f8f"/><circle cx="410" cy="142" r="5.5" fill="#4f6f8f"/><circle cx="454.3" cy="130.4" r="5.5" fill="#4f6f8f"/><circle cx="428.4" cy="156.3" r="5.5" fill="#4f6f8f"/><circle cx="391.6" cy="156.3" r="5.5" fill="#4f6f8f"/><circle cx="365.7" cy="130.4" r="5.5" fill="#4f6f8f"/><circle cx="365.7" cy="93.6" r="5.5" fill="#4f6f8f"/><circle cx="391.6" cy="67.7" r="5.5" fill="#4f6f8f"/><circle cx="428.4" cy="67.7" r="5.5" fill="#4f6f8f"/><circle cx="454.3" cy="93.6" r="5.5" fill="#4f6f8f"/><circle cx="363.3" cy="65.3" r="5.5" fill="#4f6f8f"/><circle cx="410" cy="46" r="5.5" fill="#4f6f8f"/><circle cx="456.7" cy="65.3" r="5.5" fill="#4f6f8f"/><circle cx="476" cy="112" r="5.5" fill="#4f6f8f"/><circle cx="456.7" cy="158.7" r="5.5" fill="#4f6f8f"/><circle cx="410" cy="178" r="5.5" fill="#4f6f8f"/><circle cx="363.3" cy="158.7" r="5.5" fill="#4f6f8f"/><circle cx="344" cy="112" r="7" fill="none" stroke="#4f6f8f" stroke-width="2" stroke-dasharray="3 3"/>
+                <path d="M216,104 C250,30 310,30 344,100" fill="none" stroke="#4f6f8f" stroke-width="2.5" stroke-dasharray="6 6"/>
+                <polygon points="336,94 348,104 349,88" fill="#4f6f8f"/>
+                <circle r="6.5" fill="#e3a83b" stroke="#c1801e" stroke-width="2"><animateMotion dur="1.8s" repeatCount="indefinite" path="M216,112 C250,30 310,30 344,112"/></circle>
+                <text x="280" y="26" text-anchor="middle" font-size="15" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">gives away 1 electron</text>
+                <text x="150" y="212" text-anchor="middle" font-size="16" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">sodium</text><text x="410" y="212" text-anchor="middle" font-size="16" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">chlorine</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>Sodium <strong>gives</strong> its outer electron to chlorine.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Now sodium has one more plus than minus (Na+), and chlorine has one more minus than plus (Cl-)">
+                <circle cx="150" cy="104" r="30" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="150" cy="104" r="48" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="150" cy="104" r="18" fill="#e2703a" stroke="#c1552a" stroke-width="2.5"/><text x="150" y="109" text-anchor="middle" font-size="14" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">11+</text><circle cx="150" cy="74" r="5.5" fill="#4f6f8f"/><circle cx="150" cy="134" r="5.5" fill="#4f6f8f"/><circle cx="194.3" cy="122.4" r="5.5" fill="#4f6f8f"/><circle cx="168.4" cy="148.3" r="5.5" fill="#4f6f8f"/><circle cx="131.6" cy="148.3" r="5.5" fill="#4f6f8f"/><circle cx="105.7" cy="122.4" r="5.5" fill="#4f6f8f"/><circle cx="105.7" cy="85.6" r="5.5" fill="#4f6f8f"/><circle cx="131.6" cy="59.7" r="5.5" fill="#4f6f8f"/><circle cx="168.4" cy="59.7" r="5.5" fill="#4f6f8f"/><circle cx="194.3" cy="85.6" r="5.5" fill="#4f6f8f"/>
+                <circle cx="410" cy="104" r="30" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="410" cy="104" r="48" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="410" cy="104" r="66" fill="none" stroke="#b9c2bb" stroke-width="2"/><circle cx="410" cy="104" r="18" fill="#e2703a" stroke="#c1552a" stroke-width="2.5"/><text x="410" y="109" text-anchor="middle" font-size="14" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">17+</text><circle cx="410" cy="74" r="5.5" fill="#4f6f8f"/><circle cx="410" cy="134" r="5.5" fill="#4f6f8f"/><circle cx="454.3" cy="122.4" r="5.5" fill="#4f6f8f"/><circle cx="428.4" cy="148.3" r="5.5" fill="#4f6f8f"/><circle cx="391.6" cy="148.3" r="5.5" fill="#4f6f8f"/><circle cx="365.7" cy="122.4" r="5.5" fill="#4f6f8f"/><circle cx="365.7" cy="85.6" r="5.5" fill="#4f6f8f"/><circle cx="391.6" cy="59.7" r="5.5" fill="#4f6f8f"/><circle cx="428.4" cy="59.7" r="5.5" fill="#4f6f8f"/><circle cx="454.3" cy="85.6" r="5.5" fill="#4f6f8f"/><circle cx="476" cy="104" r="5.5" fill="#4f6f8f"/><circle cx="456.7" cy="150.7" r="5.5" fill="#4f6f8f"/><circle cx="410" cy="170" r="5.5" fill="#4f6f8f"/><circle cx="363.3" cy="150.7" r="5.5" fill="#4f6f8f"/><circle cx="344" cy="104" r="5.5" fill="#4f6f8f"/><circle cx="363.3" cy="57.3" r="5.5" fill="#4f6f8f"/><circle cx="410" cy="38" r="5.5" fill="#4f6f8f"/><circle cx="456.7" cy="57.3" r="5.5" fill="#4f6f8f"/>
+                <circle cx="210" cy="46" r="16" fill="#e3a83b" stroke="#c1801e" stroke-width="2.5"/><text x="210" y="53" text-anchor="middle" font-size="22" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">+</text>
+                <circle cx="482" cy="46" r="16" fill="#2f6b4f" stroke="#1e4a35" stroke-width="2.5"/><text x="482" y="52" text-anchor="middle" font-size="22" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">&#8722;</text>
+                <text x="150" y="196" text-anchor="middle" font-size="14" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">11 plus, 10 minus</text><text x="150" y="218" text-anchor="middle" font-size="16" fill="#c1801e" font-family="'Baloo 2', sans-serif" font-weight="800">Na&#8314; (one extra plus)</text>
+                <text x="410" y="196" text-anchor="middle" font-size="14" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">17 plus, 18 minus</text><text x="410" y="218" text-anchor="middle" font-size="16" fill="#2f6b4f" font-family="'Baloo 2', sans-serif" font-weight="800">Cl&#8315; (one extra minus)</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>Sodium now has one extra <strong>plus</strong>: Na&#8314;. Chlorine has one extra <strong>minus</strong>: Cl&#8315;.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Na+ and Cl- pull toward each other">
+                <g class="m1-attract-l"><use href="#art-na" x="95" y="57" width="110" height="110"/></g>
+                <g class="m1-attract-r"><use href="#art-cl" x="355" y="57" width="110" height="110"/></g>
+                <path d="M126,196 H186" stroke="#c1552a" stroke-width="4" stroke-linecap="round"/><polygon points="184,188 198,196 184,204" fill="#c1552a"/>
+                <path d="M434,196 H374" stroke="#c1552a" stroke-width="4" stroke-linecap="round"/><polygon points="376,188 362,196 376,204" fill="#c1552a"/>
+                <text x="280" y="30" text-anchor="middle" font-size="18" fill="#c1552a" font-family="'Baloo 2', sans-serif" font-weight="800">plus and minus attract!</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">4</span>Plus and minus <strong>attract</strong>, so Na&#8314; and Cl&#8315; stick together.</p>
+          </div>
+        </div>
 
         <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; padding:6px 0;">
           <div class="mini-card" style="flex:1; min-width:220px; margin:0;">
@@ -718,7 +1046,9 @@
           </div>
         </div>
 
-        <p class="step-copy" style="text-align: center;"><strong>Opposite charges attract</strong> &mdash; that's why Na&#8314; and Cl&#8315; are drawn to each other.</p>
+        <div class="text-box">
+          <p class="step-copy" style="text-align: center;"><strong>Opposite charges attract</strong> &mdash; that's why Na&#8314; and Cl&#8315; are drawn to each other.</p>
+        </div>
 
         <div class="mini-card">
           <p>If a particle loses a negatively charged electron, does it become more positive or more negative?</p>
@@ -733,22 +1063,14 @@
           </div>
         </div>
 
-        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </span></button>
-      </section>
-
-      <!-- Step 8 : INSIDE A SALT CRYSTAL -->
-      <section class="step-card" data-step="8">
-        <div class="step-header">
-          <span class="step-number">Step 8</span>
-          <h2>&#128296; Inside a salt crystal</h2>
+        <h3 class="step-subhead">&#128296; Inside a salt crystal</h3>
+        <div class="text-box">
+          <p class="step-copy">
+            A salt crystal contains huge numbers of Na<sup>+</sup> ions and Cl<sup>&minus;</sup> ions arranged in a
+            repeating structure. The positive and negative charges attract each other &mdash; this helps hold the salt
+            crystal together.
+          </p>
         </div>
-        <p class="step-copy">
-          A salt crystal contains huge numbers of Na<sup>+</sup> ions and Cl<sup>&minus;</sup> ions arranged in a
-          repeating structure. The positive and negative charges attract each other &mdash; this helps hold the salt
-          crystal together.
-        </p>
 
         <div class="concept-visual" data-anim="crystal3d">
           <div style="display:flex; justify-content:center;">
@@ -882,16 +1204,18 @@
         </span></button>
       </section>
 
-      <!-- Step 9 : WHAT HAPPENS WHEN WATER ARRIVES + DISSOLVING -->
-      <section class="step-card" data-step="9">
+      <!-- WHAT HAPPENS WHEN WATER ARRIVES + DISSOLVING -->
+      <section class="step-card" data-step="8">
         <div class="step-header">
-          <span class="step-number">Step 9</span>
+          <span class="step-number">Step 8</span>
           <h2>&#128167; What happens when water arrives?</h2>
         </div>
-        <p class="step-copy">
-          Now let's return to our cup. It contains both salt and water, and <strong>water</strong> plays a big role in
-          what happens next.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            Now let's return to our cup. It contains both salt and water, and <strong>water</strong> plays a big role in
+            what happens next.
+          </p>
+        </div>
 
         <div class="concept-visual">
           <svg width="150" height="120" viewBox="0 0 150 120" style="max-width:150px; display:block; margin:0 auto;">
@@ -907,20 +1231,76 @@
           <p class="concept-visual-caption">A single water molecule &mdash; two hydrogen atoms and one oxygen atom.</p>
         </div>
 
-        <p class="step-copy">
-          Water molecules have regions with slightly different electrical charges. Unlike ions, which have full
-          electrical charges, water molecules have areas that are <strong>slightly more positive and areas that are
-          slightly more negative</strong>. Because of this, water molecules can interact with charged particles, such
-          as ions.
-        </p>
-        <p class="step-copy">
-          When salt is placed in water, the water molecules begin interacting with the sodium and chloride ions at the
-          surface of the salt crystal. The water molecules surround these ions and help pull them away from the
-          crystal. This process is what we commonly call <strong>dissolving</strong>.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            Water molecules have regions with slightly different electrical charges. Unlike ions, which have full
+            electrical charges, water molecules have areas that are <strong>slightly more positive and areas that are
+            slightly more negative</strong>. Because of this, water molecules can interact with charged particles, such
+            as ions.
+          </p>
+          <p class="step-copy">
+            When salt is placed in water, the water molecules begin interacting with the sodium and chloride ions at the
+            surface of the salt crystal. The water molecules surround these ions and help pull them away from the
+            crystal. This process is what we commonly call <strong>dissolving</strong>.
+          </p>
+        </div>
+
+        <p class="step-copy">Watch the water go to work, one picture at a time:</p>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A salt crystal in water, with water molecules moving all around it">
+                <rect x="8" y="8" width="544" height="214" rx="18" fill="#eaf2fb" stroke="#9db8d3" stroke-width="2.5"/>
+                <use href="#art-na" x="93" y="63" width="34" height="34"/><use href="#art-cl" x="127" y="63" width="34" height="34"/><use href="#art-na" x="161" y="63" width="34" height="34"/><use href="#art-cl" x="195" y="63" width="34" height="34"/><use href="#art-cl" x="93" y="97" width="34" height="34"/><use href="#art-na" x="127" y="97" width="34" height="34"/><use href="#art-cl" x="161" y="97" width="34" height="34"/><use href="#art-na" x="195" y="97" width="34" height="34"/><use href="#art-na" x="93" y="131" width="34" height="34"/><use href="#art-cl" x="127" y="131" width="34" height="34"/><use href="#art-na" x="161" y="131" width="34" height="34"/><use href="#art-cl" x="195" y="131" width="34" height="34"/>
+                <g class="m1-wander"><g><g transform="translate(300 60) rotate(20) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(360 120) rotate(200) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(420 70) rotate(90) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(480 150) rotate(300) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(330 180) rotate(150) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(410 190) rotate(40) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(500 50) rotate(250) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(60 50) rotate(120) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(50 130) rotate(30) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(70 200) rotate(280) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(170 40) rotate(330) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(250 200) rotate(60) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(260 120) rotate(180) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g></g>
+                <text x="161" y="200" text-anchor="middle" font-size="15" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">salt crystal</text>
+                <text x="430" y="32" text-anchor="middle" font-size="15" fill="#2c5580" font-family="'Baloo 2', sans-serif" font-weight="800">water molecules</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>Drop the crystal in water. Water molecules are always moving, and they bump into it.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Close-up: water molecules turn their oxygen end toward Na+ and their hydrogen ends toward Cl-">
+                <rect x="8" y="8" width="544" height="214" rx="18" fill="#eaf2fb" stroke="#9db8d3" stroke-width="2.5"/>
+                <g transform="translate(210 110) rotate(90) scale(1.15)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(160 160) rotate(180) scale(1.15)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(110 110) rotate(270) scale(1.15)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(160 60) rotate(360) scale(1.15)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-na" x="125" y="75" width="70" height="70"/>
+                <g transform="translate(441 151) rotate(-45) scale(1.15)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(359 151) rotate(45) scale(1.15)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(359 69) rotate(135) scale(1.15)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(441 69) rotate(225) scale(1.15)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-cl" x="365" y="75" width="70" height="70"/>
+                <text x="160" y="206" text-anchor="middle" font-size="15" fill="#c1801e" font-family="'Baloo 2', sans-serif" font-weight="800">blue O end (&#8722;) faces Na&#8314;</text>
+                <text x="400" y="206" text-anchor="middle" font-size="15" fill="#2f6b4f" font-family="'Baloo 2', sans-serif" font-weight="800">white H ends (+) face Cl&#8315;</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>Water&rsquo;s O end is a little bit minus, so it turns to Na&#8314;. Its H ends are a little bit plus, so they turn to Cl&#8315;.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A team of water molecules tugs one Na+ ion off the edge of the crystal">
+                <rect x="8" y="8" width="544" height="214" rx="18" fill="#eaf2fb" stroke="#9db8d3" stroke-width="2.5"/>
+                <use href="#art-na" x="93" y="63" width="34" height="34"/><use href="#art-cl" x="127" y="63" width="34" height="34"/><use href="#art-na" x="161" y="63" width="34" height="34"/><use href="#art-cl" x="195" y="63" width="34" height="34"/><use href="#art-cl" x="93" y="97" width="34" height="34"/><use href="#art-na" x="127" y="97" width="34" height="34"/><use href="#art-cl" x="161" y="97" width="34" height="34"/><use href="#art-na" x="93" y="131" width="34" height="34"/><use href="#art-cl" x="127" y="131" width="34" height="34"/><use href="#art-na" x="161" y="131" width="34" height="34"/><use href="#art-cl" x="195" y="131" width="34" height="34"/>
+                <g class="m1-wander"><g><g transform="translate(60 50) rotate(120) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(50 150) rotate(30) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(170 200) rotate(60) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(420 190) rotate(300) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g><g><g transform="translate(500 120) rotate(200) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g></g></g>
+                <g class="m1-pull"><g><g transform="translate(306 114) rotate(90) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(274 146) rotate(180) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(274 82) rotate(360) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-na" x="256" y="96" width="36" height="36"/></g></g>
+                <path d="M300,70 C340,50 370,46 400,50" fill="none" stroke="#c1552a" stroke-width="3" stroke-dasharray="6 6"/><polygon points="398,42 412,50 398,58" fill="#c1552a"/>
+                <text x="470" y="42" text-anchor="middle" font-size="16" fill="#c1552a" font-family="'Baloo 2', sans-serif" font-weight="800">tugged away!</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>A team of water molecules <strong>tugs</strong> an ion off the edge of the crystal.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="No crystal left: every ion is wrapped in water molecules and spread all through the water">
+                <rect x="8" y="8" width="544" height="214" rx="18" fill="#eaf2fb" stroke="#9db8d3" stroke-width="2.5"/>
+                <g class="m1-wander"><g><g transform="translate(99.1 103) rotate(120) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(60.9 103) rotate(240) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(80 70) rotate(360) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-na" x="67" y="79" width="26" height="26"/></g><g><g transform="translate(212.5 185) rotate(-60) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(167.5 185) rotate(60) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(190 146) rotate(180) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-cl" x="177" y="159" width="26" height="26"/></g><g><g transform="translate(319.1 101) rotate(120) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(280.9 101) rotate(240) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(300 68) rotate(360) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-na" x="287" y="77" width="26" height="26"/></g><g><g transform="translate(422.5 189) rotate(-60) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(377.5 189) rotate(60) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(400 150) rotate(180) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-cl" x="387" y="163" width="26" height="26"/></g><g><g transform="translate(509.1 105) rotate(120) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(470.9 105) rotate(240) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(490 72) rotate(360) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-na" x="477" y="81" width="26" height="26"/></g><g><g transform="translate(108.5 195) rotate(-60) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(63.5 195) rotate(60) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(86 156) rotate(180) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-cl" x="73" y="169" width="26" height="26"/></g><g><g transform="translate(222.5 99) rotate(-60) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(177.5 99) rotate(60) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(200 60) rotate(180) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-cl" x="187" y="73" width="26" height="26"/></g><g><g transform="translate(319.1 193) rotate(120) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(280.9 193) rotate(240) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(300 160) rotate(360) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-na" x="287" y="169" width="26" height="26"/></g><g><g transform="translate(422.5 101) rotate(-60) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(377.5 101) rotate(60) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(400 62) rotate(180) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-cl" x="387" y="75" width="26" height="26"/></g><g><g transform="translate(505.1 195) rotate(120) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(466.9 195) rotate(240) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(486 162) rotate(360) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-na" x="473" y="171" width="26" height="26"/></g></g>
+                <text x="280" y="36" text-anchor="middle" font-size="15" fill="#2c5580" font-family="'Baloo 2', sans-serif" font-weight="800">dissolved: the ions are spread everywhere</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">4</span>One by one, every ion is carried off and spread through the water. That&rsquo;s <strong>dissolving</strong>!</p>
+          </div>
+        </div>
 
         <h3 class="step-subhead">&#129474;&#8594;&#128167; Dissolving</h3>
-        <p class="step-copy">Imagine the salt crystal like this &mdash; ions packed tightly together. When water surrounds the crystal:</p>
+        <div class="text-box">
+          <p class="step-copy">Imagine the salt crystal like this &mdash; ions packed tightly together. When water surrounds the crystal:</p>
+        </div>
 
         <div class="concept-visual" data-anim="dissolve">
           <div style="display:flex; align-items:center; justify-content:center; gap:24px; flex-wrap:wrap; padding:8px 0;">
@@ -1031,24 +1411,18 @@
           <p class="concept-visual-caption">Water molecules interact with the ions &rarr; Na&#8314; and Cl&#8315; separate from the crystal &rarr; water molecules surround (hydrate) each one &rarr; the ions spread throughout the water.</p>
         </div>
 
-        <p class="step-copy" style="text-align: center;"><strong>The salt has now dissolved.</strong></p>
-
-        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </span></button>
-      </section>
-
-      <!-- Step 10 : DID THE SALT DISAPPEAR -->
-      <section class="step-card" data-step="10">
-        <div class="step-header">
-          <span class="step-number">Step 10</span>
-          <h2>&#129300; Did the salt disappear?</h2>
+        <div class="text-box">
+          <p class="step-copy" style="text-align: center;"><strong>The salt has now dissolved.</strong></p>
         </div>
-        <p class="step-copy" style="text-align: center;"><strong>No.</strong></p>
-        <p class="step-copy">
-          The salt particles became separated and spread throughout the water. They are simply much too small for us to
-          see individually.
-        </p>
+
+        <h3 class="step-subhead">&#129300; Did the salt disappear?</h3>
+        <div class="text-box">
+          <p class="step-copy" style="text-align: center;"><strong>No.</strong></p>
+          <p class="step-copy">
+            The salt particles became separated and spread throughout the water. They are simply much too small for us to
+            see individually.
+          </p>
+        </div>
 
         <div class="callout callout-gold">
           <div class="callout-icon">
@@ -1060,22 +1434,9 @@
           </div>
         </div>
 
-        <div class="mini-card">
-          <p>Question 1 &middot; What happens when salt dissolves?</p>
-          <div class="question-block">
-            <div class="choice-grid compact" data-mode="reveal" data-explain="Dissolving separates the ions and spreads them through the water &mdash; nothing is destroyed.">
-              <button class="choice-btn" type="button" data-correct="false">The atoms disappear.<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="false">The salt becomes water.<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="true">Sodium and chloride ions separate and spread throughout the water.<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="false">The salt is destroyed.<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-            </div>
-            <button class="check-btn" type="button">Submit</button>
-            <div class="feedback-box">Pick a choice and submit.</div>
-          </div>
-        </div>
 
         <div class="mini-card">
-          <p>Question 2 &middot; Why can't you see the salt anymore?</p>
+          <p>Why can't you see the salt anymore?</p>
           <div class="question-block">
             <div class="choice-grid compact" data-mode="reveal" data-explain="The particles are still there &mdash; just spread out and far too small to see.">
               <button class="choice-btn" type="button" data-correct="false">The salt no longer exists.<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
@@ -1093,52 +1454,94 @@
         </span></button>
       </section>
 
-      <!-- Step 11 : RETURN TO YOUR EXPERIMENT + SOLVE THE MYSTERY -->
-      <section class="step-card" data-step="11">
+      <!-- RETURN TO YOUR EXPERIMENT + SOLVE THE MYSTERY -->
+      <section class="step-card" data-step="9">
         <div class="step-header">
-          <span class="step-number">Step 11</span>
+          <span class="step-number">Step 9</span>
           <h2>&#128269; Return to your experiment</h2>
         </div>
-        <p class="step-copy">Look at your cup again. You started with visible salt crystals. Now you may see only clear water.</p>
-        <p class="step-copy">But based on what we learned, finish this sentence:</p>
-        <p class="step-copy" style="text-align: center;"><strong>The salt is still in the cup because...</strong></p>
+        <div class="text-box">
+          <p class="step-copy">Look at your cup again. You started with visible salt crystals. Now you may see only clear water.</p>
+          <p class="step-copy">But based on what we learned, finish this sentence:</p>
+          <p class="step-copy" style="text-align: center;"><strong>The salt is still in the cup because...</strong></p>
+        </div>
         <textarea class="notebook-textarea" style="min-height: 90px;" placeholder="Finish the sentence in your own words."></textarea>
-        <p class="step-copy" style="font-size: 13.5px; color: var(--muted);">
-          Try to include at least one of these ideas: ions &middot; particles &middot; water molecules &middot; dissolved &middot; too small to see
-        </p>
-
-        <h3 class="step-subhead">&#129504; Solve the mystery</h3>
-        <p class="step-copy">Let's put all of our evidence together. Where does salt go when it dissolves?</p>
-
-        <div class="concept-visual">
-          <ol style="margin:0; padding-left:22px; display:flex; flex-direction:column; gap:8px; font-size:14px; color:var(--text); font-weight:700;">
-            <li>Salt is made of matter.</li>
-            <li>Matter is made of atoms.</li>
-            <li>Different types of atoms are different elements.</li>
-            <li>Table salt contains sodium and chlorine.</li>
-            <li>In salt, these exist as charged particles called Na&#8314; and Cl&#8315; ions.</li>
-            <li>Water molecules interact with these ions.</li>
-            <li>The ions are pulled away from the salt crystal.</li>
-            <li>The ions spread throughout the water.</li>
-            <li>They are far too small for us to see individually.</li>
-          </ol>
+        <div class="text-box">
+          <p class="step-copy" style="font-size: 13.5px; color: var(--muted);">
+            Try to include at least one of these ideas: ions &middot; particles &middot; water molecules &middot; dissolved &middot; too small to see
+          </p>
         </div>
 
-        <p class="step-copy" style="text-align: center;"><strong>So&hellip; the salt never disappeared. It dissolved.</strong></p>
+        <h3 class="step-subhead">&#129504; Solve the mystery</h3>
+        <div class="text-box">
+          <p class="step-copy">Let's put all of our evidence together. Where does salt go when it dissolves?</p>
+        </div>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A salt crystal made of Na+ and Cl- ions">
+                <use href="#art-na" x="176" y="31" width="48" height="48"/><use href="#art-cl" x="226" y="31" width="48" height="48"/><use href="#art-na" x="276" y="31" width="48" height="48"/><use href="#art-cl" x="326" y="31" width="48" height="48"/><use href="#art-cl" x="176" y="81" width="48" height="48"/><use href="#art-na" x="226" y="81" width="48" height="48"/><use href="#art-cl" x="276" y="81" width="48" height="48"/><use href="#art-na" x="326" y="81" width="48" height="48"/><use href="#art-na" x="176" y="131" width="48" height="48"/><use href="#art-cl" x="226" y="131" width="48" height="48"/><use href="#art-na" x="276" y="131" width="48" height="48"/><use href="#art-cl" x="326" y="131" width="48" height="48"/>
+                <text x="460" y="100" text-anchor="middle" font-size="16" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">plus and minus</text><text x="460" y="122" text-anchor="middle" font-size="16" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">hold on tight</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span><strong>Ions:</strong> salt is a crystal of Na&#8314; and Cl&#8315; ions. Plus and minus hold them together.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Water molecules tug an ion off the crystal">
+                <rect x="8" y="8" width="544" height="214" rx="18" fill="#eaf2fb" stroke="#9db8d3" stroke-width="2.5"/>
+                <use href="#art-na" x="93" y="63" width="34" height="34"/><use href="#art-cl" x="127" y="63" width="34" height="34"/><use href="#art-na" x="161" y="63" width="34" height="34"/><use href="#art-cl" x="195" y="63" width="34" height="34"/><use href="#art-cl" x="93" y="97" width="34" height="34"/><use href="#art-na" x="127" y="97" width="34" height="34"/><use href="#art-cl" x="161" y="97" width="34" height="34"/><use href="#art-na" x="93" y="131" width="34" height="34"/><use href="#art-cl" x="127" y="131" width="34" height="34"/><use href="#art-na" x="161" y="131" width="34" height="34"/><use href="#art-cl" x="195" y="131" width="34" height="34"/>
+                <g class="m1-pull"><g><g transform="translate(306 114) rotate(90) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(274 146) rotate(180) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(274 82) rotate(360) scale(1)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-na" x="256" y="96" width="36" height="36"/></g></g>
+                <path d="M300,70 C340,50 370,46 400,50" fill="none" stroke="#c1552a" stroke-width="3" stroke-dasharray="6 6"/><polygon points="398,42 412,50 398,58" fill="#c1552a"/>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span><strong>Water molecules</strong> tug the ions off, one by one, and spread them through the water.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A clear glass of salt water. A zoom bubble shows ions wrapped in water inside it.">
+                <rect x="160" y="188" width="380" height="12" rx="6" fill="#c99a6b" stroke="#7a5738" stroke-width="2"/>
+                <rect x="182" y="200" width="10" height="30" fill="#9C7350"/><rect x="508" y="200" width="10" height="30" fill="#9C7350"/>
+                <use href="#art-glass" x="220" y="64" width="100" height="130"/>
+                <path d="M300,120 L352,104 M300,150 L352,170" stroke="#9db8d3" stroke-width="2.5"/>
+                <circle cx="430" cy="114" r="88" fill="#eaf2fb" stroke="#4f6f8f" stroke-width="3"/>
+                <g transform="translate(411.1 91) rotate(120) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(372.9 91) rotate(240) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(392 58) rotate(360) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-na" x="379" y="67" width="26" height="26"/><g transform="translate(492.5 109) rotate(-60) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(447.5 109) rotate(60) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(470 70) rotate(180) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-cl" x="457" y="83" width="26" height="26"/><g transform="translate(469.1 171) rotate(120) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(430.9 171) rotate(240) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(450 138) rotate(360) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-na" x="437" y="147" width="26" height="26"/><g transform="translate(408.5 163) rotate(-60) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(363.5 163) rotate(60) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><g transform="translate(386 124) rotate(180) scale(0.75)"><use href="#art-water" x="-20" y="-17" width="40" height="34"/></g><use href="#art-cl" x="373" y="137" width="26" height="26"/>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span><strong>Still there:</strong> the ions are too small to see. But you can taste them, or dry the water off and get the salt back.</p>
+          </div>
+        </div>
+
+        <div class="sequence-block">
+          <p class="step-copy"><strong>Put the evidence in order:</strong> start with what salt is made of, and end with why we can't see it.</p>
+          <div class="sequence-builder" data-answer='["Salt is made of matter.", "Matter is made of atoms.", "Different types of atoms are different elements.", "Table salt contains sodium and chlorine.", "In salt, these exist as charged particles called Na⁺ and Cl⁻ ions.", "Water molecules interact with these ions.", "The ions are pulled away from the salt crystal.", "The ions spread throughout the water.", "They are far too small for us to see individually."]'>
+            <div class="sequence-pool"></div>
+            <div class="sequence-slots"></div>
+          </div>
+          <button class="check-btn" type="button">Submit order</button>
+          <div class="feedback-box">Tap the cards to build the sequence, then submit.</div>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy" style="text-align: center;"><strong>So&hellip; the salt never disappeared. It dissolved.</strong></p>
+        </div>
 
         <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </span></button>
       </section>
 
-      <!-- Step 12 : CODE IT PART 1 - RECORDING OUR EXPERIMENT -->
-      <section class="step-card" data-step="12">
+      <!-- CODE IT PART 1 - RECORDING OUR EXPERIMENT -->
+      <section class="step-card" data-step="10">
         <div class="step-header">
-          <span class="step-number">Step 12</span>
+          <span class="step-number">Step 10</span>
           <h2>&#128187; Code it: Part 1 &mdash; Recording our experiment</h2>
         </div>
-        <p class="step-copy">Scientists collect observations during experiments. Computers can help us store and organize that information.</p>
-        <p class="step-copy">One way we store information in Python is with a <strong>variable</strong>. A variable is a name that stores a value. For example:</p>
+        <div class="text-box">
+          <p class="step-copy">Scientists collect observations during experiments. Computers can help us store and organize that information.</p>
+          <p class="step-copy">One way we store information in Python is with a <strong>variable</strong>. A variable is a name that stores a value. For example:</p>
+        </div>
 
         <div class="code-console">
           <div class="code-toolbar">
@@ -1147,11 +1550,13 @@
           <pre class="code-static" data-code-static>salt_grams = 5</pre>
         </div>
 
-        <p class="step-copy">
-          The variable is called <code class="code-inline" style="display: inline; padding: 1px 6px;">salt_grams</code>,
-          and the value stored inside it is <code class="code-inline" style="display: inline; padding: 1px 6px;">5</code>.
-          But variables can store different types of information.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            The variable is called <code class="code-inline" style="display: inline; padding: 1px 6px;">salt_grams</code>,
+            and the value stored inside it is <code class="code-inline" style="display: inline; padding: 1px 6px;">5</code>.
+            But variables can store different types of information.
+          </p>
+        </div>
 
         <div style="display:flex; flex-direction:column; gap:14px; padding:6px 0;">
           <div class="mini-card" style="margin:0;">
@@ -1184,7 +1589,7 @@
         </div>
 
         <div class="mini-card">
-          <p><strong>Quick Check &middot;</strong> What type of variable is each one?</p>
+          <p><strong>Quick check &middot;</strong> What type of variable is this?</p>
           <p style="font-size:13.5px; margin:4px 0;"><code class="code-inline" style="display: inline; padding: 1px 6px;">water_mL = 100</code></p>
           <div class="question-block">
             <div class="choice-grid compact" data-mode="reveal" data-explain="100 is a whole number, so this is an Integer.">
@@ -1197,44 +1602,12 @@
           </div>
         </div>
 
-        <div class="mini-card">
-          <p style="font-size:13.5px; margin:4px 0;"><code class="code-inline" style="display: inline; padding: 1px 6px;">substance = "salt"</code></p>
-          <div class="question-block">
-            <div class="choice-grid compact" data-mode="reveal" data-explain="Text written inside quotation marks is a String.">
-              <button class="choice-btn" type="button" data-correct="false">Integer<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="true">String<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="false">Boolean<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-            </div>
-            <button class="check-btn" type="button">Submit</button>
-            <div class="feedback-box">Pick a choice and submit.</div>
-          </div>
-        </div>
 
-        <div class="mini-card">
-          <p style="font-size:13.5px; margin:4px 0;"><code class="code-inline" style="display: inline; padding: 1px 6px;">crystals_visible = False</code></p>
-          <div class="question-block">
-            <div class="choice-grid compact" data-mode="reveal" data-explain="True and False are Booleans.">
-              <button class="choice-btn" type="button" data-correct="false">Integer<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="false">String<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="true">Boolean<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-            </div>
-            <button class="check-btn" type="button">Submit</button>
-            <div class="feedback-box">Pick a choice and submit.</div>
-          </div>
-        </div>
 
-        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </span></button>
-      </section>
-
-      <!-- Step 13 : RECORD WHAT WE OBSERVED + DISPLAYING OUR RECORD -->
-      <section class="step-card" data-step="13">
-        <div class="step-header">
-          <span class="step-number">Step 13</span>
-          <h2>&#129514; Record what we observed</h2>
+        <h3 class="step-subhead">&#128221; Record what we observed</h3>
+        <div class="text-box">
+          <p class="step-copy">Now let's use variables to record our actual salt experiment. Think back to what you observed. Our experiment might look like this:</p>
         </div>
-        <p class="step-copy">Now let's use variables to record our actual salt experiment. Think back to what you observed. Our experiment might look like this:</p>
 
         <div class="code-console">
           <div class="code-toolbar">
@@ -1247,36 +1620,14 @@ crystals_visible = False
 water_clear = True</pre>
         </div>
 
-        <p class="step-copy">Each variable stores a different piece of information.</p>
-
-        <div class="mini-card">
-          <p>Question 1 &middot; Which variable tells us what substance we used?</p>
-          <div class="question-block">
-            <div class="choice-grid compact" data-mode="reveal" data-explain="substance = &quot;salt&quot; stores the name of the substance.">
-              <button class="choice-btn" type="button" data-correct="true">substance<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="false">salt_grams<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="false">crystals_visible<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-            </div>
-            <button class="check-btn" type="button">Submit</button>
-            <div class="feedback-box">Pick a choice and submit.</div>
-          </div>
+        <div class="text-box">
+          <p class="step-copy">Each variable stores a different piece of information.</p>
         </div>
 
-        <div class="mini-card">
-          <p>Question 2 &middot; Which pair of variables stores numbers?</p>
-          <div class="question-block">
-            <div class="choice-grid compact" data-mode="reveal" data-explain="salt_grams and water_mL both store numbers (integers).">
-              <button class="choice-btn" type="button" data-correct="true">salt_grams &amp; water_mL<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="false">substance &amp; crystals_visible<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-              <button class="choice-btn" type="button" data-correct="false">crystals_visible &amp; water_clear<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-            </div>
-            <button class="check-btn" type="button">Submit</button>
-            <div class="feedback-box">Pick a choice and submit.</div>
-          </div>
-        </div>
+
 
         <div class="mini-card">
-          <p>Question 3 &middot; Which pair of variables stores yes-or-no observations?</p>
+          <p><strong>Quick check &middot;</strong> Which pair of variables stores yes-or-no observations?</p>
           <div class="question-block">
             <div class="choice-grid compact" data-mode="reveal" data-explain="crystals_visible and water_clear are both Booleans &mdash; True or False observations.">
               <button class="choice-btn" type="button" data-correct="false">salt_grams &amp; water_mL<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
@@ -1289,95 +1640,49 @@ water_clear = True</pre>
         </div>
 
         <h3 class="step-subhead">&#128421;&#65039; Displaying our record</h3>
-        <p class="step-copy">Storing information is useful, but sometimes we want the computer to show us what it stored. We can do this using the <code class="code-inline" style="display: inline; padding: 1px 6px;">print()</code> function.</p>
-        <p class="step-copy"><code class="code-inline" style="display: inline; padding: 1px 6px;">print()</code> tells Python: display something on the screen. For example:</p>
+        <div class="text-box">
+          <p class="step-copy">Storing information is useful, but sometimes we want the computer to show us what it stored. We can do this using the <code class="code-inline" style="display: inline; padding: 1px 6px;">print()</code> function.</p>
+          <p class="step-copy"><code class="code-inline" style="display: inline; padding: 1px 6px;">print()</code> tells Python: display something on the screen. For example:</p>
+        </div>
 
         <div class="code-console">
           <div class="code-toolbar"><div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div></div>
           <pre class="code-static" data-code-static>print("Hello!")</pre>
         </div>
-        <p class="step-copy">displays: <code class="code-inline" style="display: inline; padding: 1px 6px;">Hello!</code></p>
-
-        <p class="step-copy">We can also print a variable:</p>
-        <div class="code-console">
-          <div class="code-toolbar"><div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div></div>
-          <pre class="code-static" data-code-static>print(salt_grams)</pre>
+        <div class="text-box">
+          <p class="step-copy">displays: <code class="code-inline" style="display: inline; padding: 1px 6px;">Hello!</code></p>
         </div>
-        <p class="step-copy">which displays: <code class="code-inline" style="display: inline; padding: 1px 6px;">5</code></p>
-
-        <p class="step-copy"><strong>Printing text and variables together.</strong> Sometimes we want to display both a label and a variable. For example:</p>
-        <div class="code-console">
-          <div class="code-toolbar"><div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div></div>
-          <pre class="code-static" data-code-static>print("Salt added:", salt_grams)</pre>
+        <div class="text-box">
+          <p class="step-copy"><strong>Printing text and variables together.</strong> Put a comma between a label and a variable, and Python shows both:</p>
         </div>
-        <p class="step-copy">The comma tells Python to display both pieces of information together. Python displays: <code class="code-inline" style="display: inline; padding: 1px 6px;">Salt added: 5</code></p>
-        <p class="step-copy">We can also write:</p>
         <div class="code-console">
           <div class="code-toolbar"><div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div></div>
           <pre class="code-static" data-code-static>print("Salt added:", salt_grams, "grams")</pre>
         </div>
-        <p class="step-copy">which displays: <code class="code-inline" style="display: inline; padding: 1px 6px;">Salt added: 5 grams</code></p>
+        <div class="text-box">
+          <p class="step-copy">which displays: <code class="code-inline" style="display: inline; padding: 1px 6px;">Salt added: 5 grams</code></p>
+        </div>
 
-        <p class="step-copy">What did we just use code to do? We used code to <strong>record and display observations</strong> from an experiment.</p>
-        <p class="step-copy">But computers can do more than remember what we already know. They can also <strong>calculate new information</strong> for us.</p>
+        <div class="text-box">
+          <p class="step-copy">What did we just use code to do? We used code to <strong>record and display observations</strong> from an experiment.</p>
+          <p class="step-copy">But computers can do more than remember what we already know. They can also <strong>calculate new information</strong> for us.</p>
+        </div>
 
         <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </span></button>
       </section>
 
-      <!-- Step 14 : CODE IT PART 2 - USING CODE TO CALCULATE + WHAT IS CONCENTRATION -->
-      <section class="step-card" data-step="14">
+      <!-- CODE IT PART 2 - USING CODE TO CALCULATE + WHAT IS CONCENTRATION -->
+      <section class="step-card" data-step="11">
         <div class="step-header">
-          <span class="step-number">Step 14</span>
+          <span class="step-number">Step 11</span>
           <h2>&#128187; Code it: Part 2 &mdash; Using code to calculate</h2>
         </div>
-        <p class="step-copy">Imagine you have two cups of salt water. Both look clear.</p>
-
-        <div style="display:flex; gap:20px; justify-content:center; padding:6px 0; flex-wrap:wrap;">
-          <div class="mini-card" style="flex:1; min-width:150px; max-width:170px; margin:0; text-align:center;">
-            <h3 style="text-align:center;">Cup A</h3>
-            <svg width="70" height="90" viewBox="0 0 100 130" style="display:block; margin:6px auto;">
-              <path d="M22,32 L32,113 Q50,120 68,113 L78,32 Z" fill="#8fb8e8"/>
-              <ellipse cx="50" cy="32" rx="28" ry="7" fill="#6fa0da" stroke="#16324f" stroke-width="3"/>
-              <path d="M18,18 L30,115 Q50,123 70,115 L82,18" fill="none" stroke="#16324f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              <ellipse cx="50" cy="18" rx="32" ry="9" fill="#eaf2fc" stroke="#16324f" stroke-width="4"/>
-              <path d="M36,104 Q50,109 64,104" fill="none" stroke="#16324f" stroke-width="2" opacity="0.5"/>
-              <path d="M40,109 Q50,113 60,109" fill="none" stroke="#16324f" stroke-width="2" opacity="0.4"/>
-            </svg>
-            <p style="text-align:center; margin:0;">clear liquid</p>
-          </div>
-          <div class="mini-card" style="flex:1; min-width:150px; max-width:170px; margin:0; text-align:center;">
-            <h3 style="text-align:center;">Cup B</h3>
-            <svg width="70" height="90" viewBox="0 0 100 130" style="display:block; margin:6px auto;">
-              <path d="M22,32 L32,113 Q50,120 68,113 L78,32 Z" fill="#8fb8e8"/>
-              <ellipse cx="50" cy="32" rx="28" ry="7" fill="#6fa0da" stroke="#16324f" stroke-width="3"/>
-              <path d="M18,18 L30,115 Q50,123 70,115 L82,18" fill="none" stroke="#16324f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              <ellipse cx="50" cy="18" rx="32" ry="9" fill="#eaf2fc" stroke="#16324f" stroke-width="4"/>
-              <path d="M36,104 Q50,109 64,104" fill="none" stroke="#16324f" stroke-width="2" opacity="0.5"/>
-              <path d="M40,109 Q50,113 60,109" fill="none" stroke="#16324f" stroke-width="2" opacity="0.4"/>
-            </svg>
-            <p style="text-align:center; margin:0;">clear liquid</p>
-          </div>
+        <div class="text-box">
+          <p class="step-copy">Two cups of salt water can both look clear, but have different amounts of salt dissolved in them. We can give the computer our measurements and ask it to compare them for us.</p>
+          <p class="step-copy">Imagine these two cups:</p>
         </div>
-
-        <p class="step-copy">At first glance, the two cups may look exactly the same.</p>
-        <p class="step-copy">But scientists can describe a solution using characteristics that we cannot always see just by looking.</p>
-        <p class="step-copy">For example, we can ask:</p>
-        <ul class="learn-list" style="grid-template-columns: 1fr;">
-          <li>How much salt is dissolved?</li>
-          <li>How much water is present?</li>
-          <li>How concentrated is the solution?</li>
-        </ul>
-        <p class="step-copy">These measurements help us describe and compare the two cups more precisely.</p>
-        <p class="step-copy">One useful characteristic is <strong>concentration</strong>.</p>
-        <p class="step-copy">Concentration tells us how much of a substance is present compared with the amount of liquid.</p>
-        <p class="step-copy">Even if two cups both look clear, they can have very different concentrations.</p>
-        <p class="step-copy"><strong>This is where computation becomes useful.</strong></p>
-        <p class="step-copy">We can give the computer our measurements and ask it to calculate the concentration for us.</p>
-
-        <h3 class="step-subhead">&#129689; What is concentration?</h3>
-        <p class="step-copy">Imagine these two cups:</p>
 
         <div style="display:flex; gap:14px; flex-wrap:wrap; padding:6px 0;">
           <div class="mini-card" style="flex:1; min-width:200px; margin:0;">
@@ -1402,7 +1707,9 @@ water_clear = True</pre>
           </div>
         </div>
 
-        <p class="step-copy">Scientists use the idea of <strong>concentration</strong> to describe how much of a substance is present in a certain amount of liquid. For this mission, we'll use a simple measurement: grams of salt per milliliter of water.</p>
+        <div class="text-box">
+          <p class="step-copy">Scientists use the idea of <strong>concentration</strong> to describe how much of a substance is present in a certain amount of liquid. For this mission, we'll use a simple measurement: grams of salt per milliliter of water.</p>
+        </div>
 
         <div class="callout callout-primary">
           <div class="callout-icon" data-mascot="curious" data-mascot-size="42" style="width: 48px; height: 54px; overflow: visible;"></div>
@@ -1412,43 +1719,64 @@ water_clear = True</pre>
           </div>
         </div>
 
+        <div class="model-box" id="cup-model">
+          <p class="step-copy" style="text-align: center;"><strong>&#127899;&#65039; Try it:</strong> add salt or water.</p>
+          <svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A glass of water with salt ions in it, and its concentration">
+            <defs><clipPath id="cup-clip"><polygon points="52,30 228,30 214,212 66,212"/></clipPath></defs>
+            <g clip-path="url(#cup-clip)">
+              <rect id="cup-water" x="40" y="144" width="200" height="80" fill="#cfe3f3"/>
+              <g id="cup-ions" class="anim-jiggle is-cool"></g>
+            </g>
+            <line id="cup-surface" x1="54" y1="144" x2="226" y2="144" stroke="#4f6f8f" stroke-width="2.5"/>
+            <path d="M46,22 L62,216 Q140,226 218,216 L234,22" fill="none" stroke="#22301F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M64,44 L74,190" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+            <path d="M204.6,178 H216.6" stroke="#8b9285" stroke-width="2"/><text x="226.6" y="182" font-size="11" fill="#8b9285" font-family="'Baloo 2', sans-serif" font-weight="800">100</text>
+            <path d="M207.2,144 H219.2" stroke="#8b9285" stroke-width="2"/><text x="229.2" y="148" font-size="11" fill="#8b9285" font-family="'Baloo 2', sans-serif" font-weight="800">200</text>
+            <path d="M209.8,110 H221.8" stroke="#8b9285" stroke-width="2"/><text x="231.8" y="114" font-size="11" fill="#8b9285" font-family="'Baloo 2', sans-serif" font-weight="800">300</text>
+            <path d="M212.5,76 H224.5" stroke="#8b9285" stroke-width="2"/><text x="234.5" y="80" font-size="11" fill="#8b9285" font-family="'Baloo 2', sans-serif" font-weight="800">400</text>
+            <path d="M215.1,42 H227.1" stroke="#8b9285" stroke-width="2"/><text x="237.1" y="46" font-size="11" fill="#8b9285" font-family="'Baloo 2', sans-serif" font-weight="800">500</text>
+            <text id="cup-spoon-label" x="280" y="26" font-size="13" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">spoons of salt</text>
+            <g id="cup-spoons"></g>
+            <text id="cup-line1" x="280" y="88" font-size="16" fill="#c1801e" font-family="'Baloo 2', sans-serif" font-weight="800">Salt: 10 g</text>
+            <text id="cup-line2" x="420" y="88" font-size="16" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">Water: 200 mL</text>
+            <text x="280" y="120" font-size="13" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">salt per mL</text>
+            <rect x="280" y="128" width="260" height="24" rx="12" fill="#fbf3e3" stroke="#e7dcc3" stroke-width="1.5"/>
+            <rect id="cup-bar" x="280" y="128" width="87" height="24" rx="12" fill="#e3a83b"/>
+            <text id="cup-num" x="290" y="145" font-size="13" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">0.05 g</text>
+            <text id="cup-face" x="280" y="214" font-size="26">&#128523;</text>
+            <text id="cup-status" x="316" y="211" font-size="19" fill="#c1801e" font-family="'Baloo 2', sans-serif" font-weight="800">A little salty.</text>
+          </svg>
+          <div class="model-controls">
+            <button class="model-toggle" type="button" id="cup-salt-more">&#10133; Salt</button>
+            <button class="model-toggle" type="button" id="cup-salt-less">&#10134; Salt</button>
+            <button class="model-toggle" type="button" id="cup-water-more">&#10133; Water</button>
+            <button class="model-toggle" type="button" id="cup-water-less">&#10134; Water</button>
+          </div>
+          <p class="model-readout" id="cup-readout" aria-live="polite">10 g of salt &divide; 200 mL of water = 0.05 g per mL</p>
+        </div>
+
         <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </span></button>
       </section>
 
-      <!-- Step 15 : LET THE COMPUTER DO THE MATH + RUN THE CALCULATION -->
-      <section class="step-card" data-step="15">
+      <!-- LET THE COMPUTER DO THE MATH + RUN THE CALCULATION -->
+      <section class="step-card" data-step="12">
         <div class="step-header">
-          <span class="step-number">Step 15</span>
+          <span class="step-number">Step 12</span>
           <h2>&#129504; Let the computer do the math</h2>
+        </div>        <div class="text-box">
+          <p class="step-copy">We could work out the concentration ourselves. But Python can do it for us:</p>
         </div>
-        <p class="step-copy">For our experiment:</p>
         <div class="code-console">
           <div class="code-toolbar"><div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div></div>
-          <pre class="code-static" data-code-static>salt_grams = 5
-water_mL = 100</pre>
+          <pre class="code-static" data-code-static>concentration = salt_grams / water_mL</pre>
         </div>
-        <p class="step-copy">We could calculate the answer ourselves. But Python can do it for us.</p>
-        <div class="code-console">
-          <div class="code-toolbar"><div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div></div>
-          <pre class="code-static" data-code-static>salt_per_mL = salt_grams / water_mL</pre>
+        <div class="text-box">
+          <p class="step-copy">The <code class="code-inline" style="display: inline; padding: 1px 6px;">/</code> symbol means divide. So Python calculates <code class="code-inline" style="display: inline; padding: 1px 6px;">5 &divide; 100</code> and stores the answer in a new variable: <code class="code-inline" style="display: inline; padding: 1px 6px;">concentration</code>.</p>
         </div>
-        <p class="step-copy">The <code class="code-inline" style="display: inline; padding: 1px 6px;">/</code> symbol means divide. So Python calculates <code class="code-inline" style="display: inline; padding: 1px 6px;">5 &divide; 100</code> and stores the answer in a new variable: <code class="code-inline" style="display: inline; padding: 1px 6px;">salt_per_mL</code>.</p>
-
-        <p class="step-copy"><strong>Read the code:</strong></p>
-        <div class="code-console">
-          <div class="code-toolbar"><div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div></div>
-          <pre class="code-static" data-code-static data-anim="type">salt_grams = 5
-water_mL = 100
-
-salt_per_mL = salt_grams / water_mL
-
-print("Salt per mL:", salt_per_mL)</pre>
-        </div>
-
         <div class="mini-card">
-          <p>Before you run it &middot; what does this line do? <code class="code-inline" style="display: inline; padding: 1px 6px;">salt_per_mL = salt_grams / water_mL</code></p>
+          <p>Before you run it &middot; what does this line do? <code class="code-inline" style="display: inline; padding: 1px 6px;">concentration = salt_grams / water_mL</code></p>
           <div class="question-block">
             <div class="choice-grid compact" data-mode="reveal" data-explain="The / symbol divides the amount of salt by the amount of water.">
               <button class="choice-btn" type="button" data-correct="false">Adds the salt and water together<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
@@ -1460,50 +1788,10 @@ print("Salt per mL:", salt_per_mL)</pre>
             <div class="feedback-box">Pick a choice and submit.</div>
           </div>
         </div>
-
-        <h3 class="step-subhead">&#9654;&#65039; Run the calculation</h3>
-        <p class="step-copy">Run the code below. You should get <code class="code-inline" style="display: inline; padding: 1px 6px;">Salt per mL: 0.05</code>.</p>
-
-        <div class="code-console">
-          <div class="code-toolbar">
-            <div class="code-toolbar-left">
-              <span>Python console</span>
-              <span class="lang-pill">Python</span>
-            </div>
-            <button class="console-btn" type="button">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="#1B2A20" stroke="none"><polygon points="6 4 20 12 6 20"></polygon></svg>
-              Run
-            </button>
-          </div>
-          <div class="code-editor-shell">
-            <div class="line-numbers"></div>
-            <div class="code-editor-wrapper">
-              <textarea class="mission-code-input" spellcheck="false">salt_grams = 5
-water_mL = 100
-
-salt_per_mL = salt_grams / water_mL
-
-print("Salt per mL:", salt_per_mL)</textarea>
-              <pre class="code-highlight" aria-hidden="true"></pre>
-            </div>
-          </div>
-          <pre class="code-output">Output will appear here.</pre>
+        <h3 class="step-subhead">&#9654;&#65039; Run it, then change it</h3>
+        <div class="text-box">
+          <p class="step-copy">Press <strong>Run</strong>. You should see a concentration of <strong>0.05 grams per mL</strong>. Then it&#39;s your turn to change the code. You don&#39;t need to write a program from scratch &mdash; change only the numbers.</p>
         </div>
-
-        <p class="step-copy">This tells us that our simple solution contains <strong>0.05 grams of salt for every 1 mL of water.</strong></p>
-
-        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </span></button>
-      </section>
-
-      <!-- Step 16 : YOUR TURN - CHANGE THE MODEL -->
-      <section class="step-card" data-step="16">
-        <div class="step-header">
-          <span class="step-number">Step 16</span>
-          <h2>&#9999;&#65039; Your turn: change the model</h2>
-        </div>
-        <p class="step-copy">Now you get to change the code. You do not need to write a program from scratch &mdash; use the template below and change only the numbers.</p>
 
         <div class="code-console">
           <div class="code-toolbar">
@@ -1551,7 +1839,7 @@ print("Concentration:", concentration, "grams per mL")</textarea>
         <div class="challenge-box">
           <div class="challenge-head">
             <h3 id="challenge-title">Challenge 1</h3>
-            <span id="challenge-counter">Try 0 of 5</span>
+            <span id="challenge-counter">Tries: 0</span>
           </div>
           <p id="challenge-prompt">Change <code class="code-inline" style="display: inline; padding: 1px 6px;">salt_grams = 5</code> to <code class="code-inline" style="display: inline; padding: 1px 6px;">salt_grams = 10</code>, keeping <code class="code-inline" style="display: inline; padding: 1px 6px;">water_mL = 100</code>. Then press Check answer and run the code.</p>
           <p id="challenge-hint" class="challenge-hint is-hidden">Find the line that says <code class="code-inline" style="display: inline; padding: 1px 6px;">salt_grams = 5</code> and change the <code class="code-inline" style="display: inline; padding: 1px 6px;">5</code> to <code class="code-inline" style="display: inline; padding: 1px 6px;">10</code>.</p>
@@ -1581,10 +1869,10 @@ print("Concentration:", concentration, "grams per mL")</textarea>
         </span></button>
       </section>
 
-      <!-- Step 17 : FINAL QUESTION + NEXT MYSTERY -->
-      <section class="step-card" data-step="17">
+      <!-- FINAL QUESTION + NEXT MYSTERY -->
+      <section class="step-card" data-step="13">
         <div class="step-header">
-          <span class="step-number">Step 17</span>
+          <span class="step-number">Step 13</span>
           <h2>&#10067; Final question</h2>
         </div>
         <div class="mini-card">
@@ -1602,14 +1890,16 @@ print("Concentration:", concentration, "grams per mL")</textarea>
         </div>
 
         <h3 class="step-subhead">&#127775; Next mystery</h3>
-        <p class="step-copy">
-          Today, we learned that the world around us is made of atoms &mdash; and that electrons help determine the
-          electrical charge of particles.
-        </p>
-        <p class="step-copy">
-          But electrons can do much more than create ions. During chemical reactions, the way electrons are arranged
-          can change. And sometimes, those reactions produce something we can actually see.
-        </p>
+        <div class="text-box">
+          <p class="step-copy">
+            Today, we learned that the world around us is made of atoms &mdash; and that electrons help determine the
+            electrical charge of particles.
+          </p>
+          <p class="step-copy">
+            But electrons can do much more than create ions. During chemical reactions, the way electrons are arranged
+            can change. And sometimes, those reactions produce something we can actually see.
+          </p>
+        </div>
         <div class="callout callout-gold">
           <div class="callout-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C1801E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"></path><path d="M12 11c0-4 -3-6-7-6 0 4 3 6 7 6Z"></path><path d="M12 14c0-3.5 2.5-5.5 6-5.5 0 3.5 -2.5 5.5 -6 5.5Z"></path></svg>
@@ -1619,6 +1909,15 @@ print("Concentration:", concentration, "grams per mL")</textarea>
             <p>Why does a freshly cut apple slowly turn brown?</p>
           </div>
         </div>
+
+        <details class="callout callout-tip">
+          <summary>Instructor references</summary>
+          <ul style="margin: 8px 0 0; padding-left: 20px; line-height: 1.7;">
+            <li><a href="https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism" target="_blank" rel="noopener">OpenStax Chemistry 2e, Atomic Structure and Symbolism</a></li>
+            <li><a href="https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding" target="_blank" rel="noopener">OpenStax Chemistry 2e, Ionic Bonding</a></li>
+            <li><a href="https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process" target="_blank" rel="noopener">OpenStax Chemistry 2e, The Dissolution Process</a></li>
+          </ul>
+        </details>
 
         <a class="btn btn-accent" href="../mission-2/index.html" style="align-self: flex-end;">
           Mission 2 &middot; Why Do Apples Turn Brown?
@@ -1633,9 +1932,9 @@ print("Concentration:", concentration, "grams per mL")</textarea>
       <a href="../../credits.html">Copyright &amp; credits</a>
     </footer>
 
-    <script src="mission.js"></script>
-    <script src="../../assets/mascot.js"></script>
-    <script src="../../assets/mission-engine.js"></script>
-    <script src="../../assets/animations.js"></script>
+    <script src="mission.js?v=20261227d"></script>
+    <script src="../../assets/mascot.js?v=20261227d"></script>
+    <script src="../../assets/mission-engine.js?v=20261227d"></script>
+    <script src="../../assets/animations.js?v=20261227d"></script>
   </body>
 </html>

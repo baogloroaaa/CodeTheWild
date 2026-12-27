@@ -1,0 +1,40 @@
+/* Mission 4: plants and light. Styles and gentle motion used only on this page.
+   Everything still makes sense without motion: the still pictures show the
+   END of each little movement (auxin already on the shaded side, cells already
+   stretched), and the student-controlled models are drawn by mission.js. */
+
+/* Lamps in the hands-on model and the code picture: the lit one glows, the others are grey */
+.m4-bulb { fill: #ffe08a; }
+.m4-lamp.is-off .m4-bulb { fill: #ece7da; stroke: #b9b2a2; }
+.m4-lamp.is-off .m4-shade { fill: #c9cfc8; stroke: #8b9285; }
+
+/* Still versions (also what reduced-motion users see) */
+.m4-slide { transform: translateX(var(--m4-dx, -56px)); }
+.m4-stretch { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(1.35); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Auxin dots slide across the stem to the shaded side, wait, then start again */
+  .m4-slide { animation: m4-slide 3.4s ease-in-out infinite; }
+  @keyframes m4-slide {
+    0%, 15% { transform: translateX(0); }
+    60%, 100% { transform: translateX(var(--m4-dx, -56px)); }
+  }
+
+  /* Shaded-side cells grow longer (from the bottom up) */
+  .m4-stretch { animation: m4-stretch 3.4s ease-in-out infinite; }
+  @keyframes m4-stretch {
+    0%, 15% { transform: scaleY(1); }
+    60%, 100% { transform: scaleY(1.35); }
+  }
+
+  /* A plant gently swaying, so the cartoons feel alive */
+  .m4-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: m4-sway 2.6s ease-in-out infinite alternate;
+  }
+  @keyframes m4-sway {
+    from { transform: rotate(-1.5deg); }
+    to { transform: rotate(1.5deg); }
+  }
+}

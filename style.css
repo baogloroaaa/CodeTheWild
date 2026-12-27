@@ -1695,9 +1695,36 @@ details.callout p {
   cursor: pointer;
 }
 
-.reveal-btn:hover {
+.reveal-btn:hover:not(:disabled) {
   background: var(--gold);
   color: #ffffff;
+}
+
+/* Locked until the dots fill up, one per try */
+.reveal-btn.is-locked {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: default;
+  opacity: 0.75;
+  border-style: dotted;
+}
+
+.unlock-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.unlock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-dark);
+  background: transparent;
+}
+
+.unlock-dot.is-on {
+  background: var(--gold-dark);
 }
 
 .challenge-icon-btn {
@@ -1907,6 +1934,19 @@ details.callout p {
 .story-dots {
   display: flex;
   gap: 6px;
+}
+
+.story-where {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.story-count {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
 }
 
 .story-dot {

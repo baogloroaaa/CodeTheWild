@@ -558,3 +558,9 @@ svg.anim-fade-out path[fill="none"] {
     100% { transform: translateX(56px); opacity: 0; }
   }
 }
+
+/* Mission 4: the color chips under the wave are buttons the student taps. */
+[data-anim="spectrum"] .spectrum-chip { cursor: pointer; }
+[data-anim="spectrum"] .spectrum-chip:hover { opacity: 0.85; }
+[data-anim="spectrum"] .spectrum-chip:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.spectrum-hint { text-align: center; font-weight: 800; font-size: 14px; color: var(--muted); margin: 0 0 6px; }

@@ -3,32 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- TODO: update the title -->
     <title>Mission X | [Your Mission Title]</title>
     <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
-    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../style.css?v=20261227d" />
+    <link rel="stylesheet" href="../../assets/animations.css?v=20261227d" /> <!-- animations: delete this line + the script below to turn off -->
   </head>
   <body>
     <!--
       HOW TO USE THIS TEMPLATE
       =========================
-      This is a copy of Mission 1, trimmed down to one example of each
-      reusable pattern the shared engine (assets/mission-engine.js) supports.
+      This template is built from Mission 3 ("Why do we shiver?"), the model for every mission.
+      It has one working example of each pattern; every [bracketed] text is a placeholder.
+
       To build a new mission:
         1. Copy this whole "_template" folder to "missions/mission-N/".
-        2. Replace every TODO / [bracketed] placeholder below with real
-           content for the new mission.
-        3. Duplicate whichever step patterns you need (a mission can have
-           as many steps as it wants — the engine counts .step-card
-           elements automatically and builds the progress bar from that).
-        4. Renumber the data-step="N" attributes sequentially starting at 1.
-        5. Add a new mission card to the top-level index.html pointing at
-           missions/mission-N/index.html.
-        6. Do not touch style.css or assets/mission-engine.js / mascot.js
-           for mission-specific changes — those are shared by every
-           mission. Only mission.js and this index.html are per-mission.
-    -->
+        2. Replace every [bracketed] placeholder and every drawing with real content.
+        3. Copy whichever step patterns you need; the engine counts the .step-card
+           elements and builds the progress bar itself. Number data-step="N" from 1.
+        4. Add a mission card to missions.html (and index.html) pointing at the new page.
+        5. Shared files (style.css, assets/*) are used by every mission: change them only
+           for something every mission should get. Mission-only code goes in mission.js.
+        6. When you change a shared file, bump the "?v=..." on the six style/script links
+           at the top and bottom of every mission page so browsers fetch the new copy.
 
+      HOW A MISSION SHOULD FEEL (what worked for Mission 3)
+        - For middle schoolers who barely know the basics: short sentences, everyday words,
+          one idea at a time. Picture first, words second.
+        - One direct storyline from the mystery to the answer. Cut tangents.
+        - Reading paragraphs go in a .text-box. Bold the key words: inside a text-box
+          they show as gold word chips.
+        - A process is a storyboard of 3-5 numbered pictures, each gently animated.
+          Zooming in (body -> arm -> muscle -> cell) is one picture per level.
+        - Pictures must be unambiguous: labels, arrows for what moves where, fire for warm,
+          ice for cold. Keep drawings modest in size (the CSS already caps them).
+        - Word cards only for the few words the mission needs. No "New word" labels.
+          Add data-no-audio to every card except words that are hard to say.
+        - Start with the mystery and ONE prediction; quick checks along the way.
+          Confetti, sounds and the talking hedgehog come from the engine automatically.
+        - At least one hands-on model the student controls; a slider always has step buttons too.
+        - The code models the same thing as the hands-on model, a picture under the code
+          redraws on every Run, and there are 3-4 challenges (the last can be a bonus).
+        - Finish with "Solve the mystery": a 3-picture recap, a written answer, a word review.
+    -->
     <div class="site-header">
       <a class="site-brand" href="../../index.html">
         <span class="site-brand-mark">
@@ -85,24 +101,55 @@
       <ellipse cx="55" cy="990" rx="11" ry="24" fill="var(--gold)" opacity="0.75" transform="rotate(35 55 990)"/>
     </svg>
 
+
+
+    <!-- Cartoon art used by the pictures on this page: each drawn once here, then reused with
+         <use href="#art-..."> inside any picture. Mission 3 has many more to copy from. -->
+    <svg width="0" height="0" style="position: absolute;" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- A kid, happy -->
+        <symbol id="art-kid" viewBox="0 0 100 170">
+          <rect x="34" y="112" width="13" height="44" rx="5" fill="#5e6b5a"/>
+          <rect x="53" y="112" width="13" height="44" rx="5" fill="#5e6b5a"/>
+          <ellipse cx="38" cy="158" rx="11" ry="6" fill="#22301F"/>
+          <ellipse cx="62" cy="158" rx="11" ry="6" fill="#22301F"/>
+          <path d="M31,76 C19,90 17,102 21,114" stroke="#E8D2B0" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M69,76 C81,90 83,102 79,114" stroke="#E8D2B0" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M28,70 Q50,62 72,70 L70,118 Q50,122 30,118 Z" fill="#9DB8D3" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="38" r="26" fill="#E8D2B0" stroke="#22301F" stroke-width="2.5"/>
+          <path d="M24,36 C24,14 40,8 52,10 C66,10 78,20 76,36 C70,26 60,22 50,24 C40,22 30,28 24,36 Z" fill="#7A5738"/>
+          <circle cx="41" cy="40" r="3" fill="#22301F"/>
+          <circle cx="59" cy="40" r="3" fill="#22301F"/>
+          <circle cx="35" cy="48" r="4" fill="#E2703A" opacity="0.3"/>
+          <circle cx="65" cy="48" r="4" fill="#E2703A" opacity="0.3"/>
+          <path d="M42,51 Q50,57 58,51" stroke="#22301F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </symbol>
+        <!-- [A placeholder "thing" with a face: replace with the mission's main object] -->
+        <symbol id="art-thing" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="34" fill="#fdf1dc" stroke="#22301F" stroke-width="3"/>
+          <circle cx="30" cy="36" r="3.4" fill="#22301F"/>
+          <circle cx="50" cy="36" r="3.4" fill="#22301F"/>
+          <path d="M30,50 Q40,58 50,50" stroke="#22301F" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </symbol>
+      </defs>
+    </svg>
     <div class="hero-wrap">
       <header class="hero">
         <div class="hero-glow"></div>
         <div class="hero-content">
-        <!-- TODO: replace hero copy -->
         <span class="eyebrow">Mission X &middot; Science + Coding</span>
-        <h1>[Your mission's mystery question?]</h1>
+        <h1>[Why does something happen?]</h1>
         <p class="hero-text">
-          [One or two sentences describing what this mission investigates.]
+          [One sentence: what the student will investigate.]
         </p>
 
         <div class="hero-meta">
           <span>Middle school &ndash; early high school</span>
-          <span>25&ndash;35 minutes</span>
+          <span>[About 40 minutes]</span>
+          <span>In person or at home</span>
         </div>
 
         <div class="hero-badges">
-          <!-- TODO: set the star ratings (filled vs empty star, 1-5) -->
           <span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F6E4B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"></path><path d="M12 11c0-4 -3-6-7-6 0 4 3 6 7 6Z"></path><path d="M12 14c0-3.5 2.5-5.5 6-5.5 0 3.5 -2.5 5.5 -6 5.5Z"></path></svg>
             Science &#9733;&#9733;&#9733;&#9734;&#9734;
@@ -116,8 +163,7 @@
         <div class="progress-card">
           <div class="progress-top">
             <span>Mission progress</span>
-            <!-- Text here is just a fallback; mission-engine.js overwrites it once the page loads -->
-            <span id="progress-label">Step 1 of 10</span>
+            <span id="progress-label">Step 1 of 7</span>
           </div>
           <div class="progress-track" id="progress-track">
             <div class="progress-line"></div>
@@ -130,26 +176,22 @@
 
     <main class="mission-shell">
 
-      <!-- Intro card : shown before Step 1. TODO: replace learning goals. -->
+      <!-- Intro : shown before Step 1. Keep the learn list to 4-6 short goals. -->
       <div class="intro-card" id="mission-intro">
         <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
           <div style="flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 14px;">
             <h2>&#128300; Ready to investigate?</h2>
             <p class="step-copy">Here's what you'll walk away understanding by the end of this mission:</p>
             <ul class="learn-list">
-              <li><span>&#127811;</span> [Learning goal 1.]</li>
-              <li><span>&#127811;</span> [Learning goal 2.]</li>
-              <li><span>&#127811;</span> [Learning goal 3.]</li>
+              <li><span>&#11088;</span> [Explain the first big idea.]</li>
+              <li><span>&#11088;</span> [Explain the second big idea.]</li>
+              <li><span>&#11088;</span> [Explain the answer to the mystery.]</li>
+              <li><span>&#11088;</span> Use simple code to model [what the code models].</li>
             </ul>
+            <!-- Only if the mission has a real hands-on experiment:
             <div class="callout callout-gold">
-              <div class="callout-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C1801E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-              </div>
-              <div class="callout-body">
-                <h3>What you'll need</h3>
-                <p>[List any physical materials needed, or write "No materials &mdash; just your imagination" if none.]</p>
-              </div>
-            </div>
+              <div class="callout-body"><h3>What you'll need</h3><p>[A cup of water, ...]</p></div>
+            </div> -->
           </div>
           <div data-mascot="idle" data-mascot-size="140" style="flex-shrink: 0;"></div>
         </div>
@@ -161,26 +203,71 @@
       </div>
 
       <!-- ============================================================
-           STEP 1 : PATTERN = prediction with no correct answer
-           Use data-mode="ack" when you just want the student to commit
-           to a guess and move on, with a fixed acknowledgment message
-           (no right/wrong styling, no mascot reaction).
+           STEP 1 : THE MYSTERY
+           Storyboard: .storyboard > .story-panel (picture + one-sentence caption).
+           The engine shows one picture at a time with Back / Next picture buttons.
+           Give every picture a gentle animation: put a class from
+           assets/animations.css on a <g> (anim-bob, anim-glow, anim-shiver, anim-lean,
+           anim-snowfall, anim-gust, anim-flow, anim-jiggle, anim-flicker, ...).
+           data-sound="wind" on a panel plays a whoosh when the student reaches it.
+           Then the mystery callout and ONE prediction (data-mode="ack": no right answer).
       ============================================================= -->
       <section class="step-card" data-step="1">
         <div class="step-header">
           <span class="step-number">Step 1</span>
-          <h2>&#127793; [Hook: a strange observation or question]</h2>
+          <h2>&#128269; [A curious observation]</h2>
         </div>
-        <p class="step-copy">
-          [Set up the mystery in 2-3 sentences. Give the student something concrete to picture.]
-        </p>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="[What picture 1 shows]">
+                <rect x="0" y="208" width="560" height="22" fill="#e8f0dc"/>
+                <use href="#art-kid" x="120" y="52" width="94" height="160"/>
+                <g class="anim-bob"><use href="#art-thing" x="330" y="90" width="90" height="90"/></g>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>[Picture 1: set the scene in one sentence.]</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="[What picture 2 shows]">
+                <rect x="0" y="208" width="560" height="22" fill="#e8f0dc"/>
+                <use href="#art-kid" x="120" y="52" width="94" height="160"/>
+                <g class="anim-glow"><use href="#art-thing" x="330" y="90" width="90" height="90"/></g>
+                <text x="375" y="70" text-anchor="middle" font-size="18" fill="#c1552a" font-family="'Baloo 2', sans-serif" font-weight="800">[something happens!]</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>[Picture 2: something surprising happens.]</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="[What picture 3 shows]">
+                <rect x="0" y="208" width="560" height="22" fill="#e8f0dc"/>
+                <g class="anim-shiver"><use href="#art-kid" x="230" y="52" width="94" height="160"/></g>
+                <text x="400" y="110" font-size="20" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">[huh?]</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>[Picture 3: the student notices it and wonders why.]</p>
+          </div>
+        </div>
+
+        <div class="callout callout-gold">
+          <div class="callout-icon" data-mascot="curious" data-mascot-size="42" style="width: 48px; height: 54px; overflow: visible;"></div>
+          <div class="callout-body">
+            <h3>Today's mystery</h3>
+            <p><strong>[Why does this happen?]</strong></p>
+          </div>
+        </div>
+
+        <h3 class="step-subhead">Make a prediction</h3>
 
         <div class="question-block">
-          <p class="step-copy"><strong>[Prediction question?]</strong></p>
-          <div class="choice-grid" data-mode="ack" data-message="[Message shown after any choice is submitted — no correct/incorrect styling.]">
-            <button class="choice-btn" type="button">[Option A]</button>
-            <button class="choice-btn" type="button">[Option B]</button>
-            <button class="choice-btn" type="button">[Option C]</button>
+          <p class="step-copy"><strong>[Which idea makes the most sense to you right now?]</strong></p>
+          <div class="choice-grid" data-mode="ack" data-message="Got it! No need to know the answer yet &mdash; keep your prediction in mind. We&rsquo;ll come back to it at the very end.">
+            <button class="choice-btn" type="button">&#128161; [Idea A]</button>
+            <button class="choice-btn" type="button">&#129300; [Idea B]</button>
+            <button class="choice-btn" type="button">&#10067; [Idea C]</button>
           </div>
           <button class="check-btn" type="button">Submit</button>
           <div class="feedback-box">Pick a choice and submit.</div>
@@ -192,92 +279,81 @@
       </section>
 
       <!-- ============================================================
-           STEP 2 : PATTERN = graded question + concept diagram
-           Use data-mode="reveal" with data-correct="true"/"false" on each
-           button when there IS a right answer. It shows check/x icons,
-           colors the choices, and triggers the mascot celebrate/sad
-           reaction. .concept-visual holds any explanatory SVG diagram —
-           replace the placeholder shapes with a real diagram, or delete
-           the whole block if this step doesn't need one.
+           STEP 2 : A NEW IDEA
+           .text-box around reading paragraphs (bold words become gold chips).
+           .vocab-card: a small drawing (viewBox 0 0 100 100), the word, an optional
+           "say it", and a one-sentence meaning. The engine adds a "Hear it" button
+           unless the card has data-no-audio: keep audio only for hard-to-say words.
+           To speak something other than the written word, add data-say="..." on
+           .vocab-word (Mission 3 says "A T P. Adenosine triphosphate").
+           Then a storyboard of the process and a quick check (data-mode="reveal",
+           exactly one data-correct="true").
       ============================================================= -->
       <section class="step-card" data-step="2">
         <div class="step-header">
           <span class="step-number">Step 2</span>
-          <h2>[Section title]</h2>
-        </div>
-        <p class="step-copy">[A short explanation that sets up the diagram below.]</p>
-
-        <div class="concept-visual">
-          <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg">
-            <!-- TODO: replace with a real diagram. This placeholder just shows
-                 the box/label/arrow pattern used elsewhere in the site. -->
-            <rect x="30" y="45" width="90" height="50" rx="8" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/>
-            <text x="75" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)" font-family="'Baloo 2', sans-serif">A</text>
-            <path d="M130,70 h60" stroke="var(--muted-soft)" stroke-width="2.5"/>
-            <polygon points="190,63 204,70 190,77" fill="var(--muted-soft)"/>
-            <rect x="210" y="45" width="90" height="50" rx="8" fill="var(--accent)" opacity="0.85"/>
-            <text x="255" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff" font-family="'Baloo 2', sans-serif">B</text>
-          </svg>
-          <p class="concept-visual-caption">[One sentence explaining what the diagram shows.]</p>
+          <h2>&#9889; [What is ___?]</h2>
         </div>
 
-        <div class="question-block">
-          <p class="step-copy"><strong>[Quick-check question with one right answer?]</strong></p>
-          <div class="choice-grid" data-mode="reveal" data-explain="[Sentence shown after submitting, added to 'Correct!' or 'Not quite'.]">
-            <button class="choice-btn" type="button" data-correct="true">[Correct option]<span class="result-icon icon-check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
-            <button class="choice-btn" type="button" data-correct="false">[Wrong option]<span class="result-icon icon-check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+        <div class="text-box">
+          <p class="step-copy">[Two or three short sentences that lead to the new word. Bold the <strong>key word</strong>.]</p>
+        </div>
+
+        <div class="vocab-card" data-no-audio>
+          <div class="vocab-art">
+            <svg viewBox="0 0 100 100"><g class="anim-bob"><use href="#art-thing" x="10" y="10" width="80" height="80"/></g></svg>
           </div>
-          <button class="check-btn" type="button">Submit</button>
-          <div class="feedback-box">Pick a choice and submit.</div>
+          <div class="vocab-body">
+            <span class="vocab-word">[Word]</span>
+            <span class="vocab-say">say it: [WURD]</span>
+            <p>[What it means, in one sentence a 12-year-old can read.]</p>
+          </div>
         </div>
 
-        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </span></button>
-      </section>
+        <p class="step-copy">Watch it happen, one picture at a time:</p>
 
-      <!-- ============================================================
-           STEP 3 : PATTERN = hands-on observation + notebook + callout
-           .mini-card groups one observation prompt with its own ack-mode
-           choice-grid. .notebook-textarea is a free-response box. The
-           callout at the end is a tip/aside (use callout-primary,
-           callout-tip, or callout-gold for different accent colors).
-      ============================================================= -->
-      <section class="step-card" data-step="3">
-        <div class="step-header">
-          <span class="step-number">Step 3</span>
-          <h2>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px; margin-right: 4px;"><circle cx="10.5" cy="10.5" r="6"></circle><path d="m20.5 20.5-4.6-4.6"></path></svg>
-            [Become a ___ scientist]
-          </h2>
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="[Picture 1]">
+                <g class="anim-jiggle"><use href="#art-thing" x="235" y="60" width="90" height="90"/></g>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>[Step 1 of the process.]</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="[Picture 2]">
+                <use href="#art-thing" x="120" y="60" width="90" height="90"/>
+                <path class="anim-flow" d="M225,105 H330" fill="none" stroke="#e2703a" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 12"/>
+                <polygon points="330,92 352,105 330,118" fill="#e2703a"/>
+                <use href="#art-thing" x="360" y="60" width="90" height="90"/>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>[Step 2: use an arrow to show what moves where.]</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="[Picture 3]">
+                <g class="anim-glow"><use href="#art-thing" x="235" y="60" width="90" height="90"/></g>
+                <text x="280" y="190" text-anchor="middle" font-size="16" fill="var(--text)" font-family="'Baloo 2', sans-serif" font-weight="800">[label]</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>[Step 3: the result.]</p>
+          </div>
         </div>
-        <p class="step-copy">
-          [Instructions for a hands-on observation the student can do right now — find an object, watch something happen,
-          look something up, etc.]
-        </p>
 
         <div class="mini-card">
-          <h3>Observation 1 &middot; [what to look at]</h3>
-          <p>[Observation prompt?]</p>
+          <p><strong>Quick check:</strong> [a question with one right answer?]</p>
           <div class="question-block">
-            <div class="choice-grid compact" data-mode="ack" data-message="[Acknowledgment message.]">
-              <button class="choice-btn" type="button">[Option A]</button>
-              <button class="choice-btn" type="button">[Option B]</button>
-              <button class="choice-btn" type="button">[Option C]</button>
+                      <div class="choice-grid compact" data-mode="reveal" data-explain="[One sentence that explains the right answer.]">
+            <button class="choice-btn" type="button" data-correct="true">[Right answer]<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">[Wrong answer]<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">[Wrong answer]<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
             </div>
             <button class="check-btn" type="button">Submit</button>
             <div class="feedback-box">Pick a choice and submit.</div>
           </div>
-          <label class="notebook-label" for="notebook-1">&#128300; Scientist's Notebook &mdash; [what to describe]</label>
-          <textarea id="notebook-1" class="notebook-textarea" placeholder="[Example of the kind of answer you're looking for.]"></textarea>
-        </div>
-
-        <div class="callout callout-tip">
-          <div class="callout-icon" data-mascot="curious" data-mascot-size="42" style="width: 48px; height: 54px; overflow: visible;"></div>
-          <div class="callout-body">
-            <h3>[Callout title]</h3>
-            <p>[A tip, aside, or piece of context that supports the observation above.]</p>
-          </div>
         </div>
 
         <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
@@ -286,24 +362,93 @@
       </section>
 
       <!-- ============================================================
-           STEP 4 : PATTERN = tap-to-order sequence builder
-           .sequence-builder's data-answer is a JSON array (as a string)
-           of the labels in their correct order. The engine shuffles them
-           into .sequence-pool as tappable chips; tapping moves a chip
-           into the next empty .sequence-slots slot (tap again to send it
-           back to the pool). After 5 failed Submits, a "Reveal answer"
-           button appears automatically.
+           STEP 3 : ZOOM IN + A HANDS-ON MODEL
+           A zoom is a storyboard with one level per picture (a magnifier ring helps).
+           .model-box is something the student controls: .model-toggle buttons
+           (aria-pressed) and/or a slider, which always gets step buttons too.
+           .model-readout says in words what changed. The JS is in mission.js.
+      ============================================================= -->
+      <section class="step-card" data-step="3">
+        <div class="step-header">
+          <span class="step-number">Step 3</span>
+          <h2>&#128300; [Zoom in on ___]</h2>
+        </div>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="[The whole object]">
+                <use href="#art-thing" x="200" y="40" width="160" height="160"/>
+                <circle cx="300" cy="90" r="22" fill="none" stroke="#c1552a" stroke-width="4"/>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>[The whole thing, as you see it.]</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="[Closer]">
+                <circle cx="280" cy="115" r="95" fill="#fdf1dc" stroke="#c1552a" stroke-width="4"/>
+                <g class="anim-jiggle"><circle cx="250" cy="100" r="16" fill="#9db8d3"/><circle cx="300" cy="130" r="16" fill="#9db8d3"/><circle cx="310" cy="80" r="16" fill="#9db8d3"/></g>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>[Closer: the pieces it is made of.]</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="[Closest]">
+                <circle cx="280" cy="115" r="95" fill="#fdf1dc" stroke="#c1552a" stroke-width="4"/>
+                <g class="anim-bob"><circle cx="280" cy="115" r="40" fill="#9db8d3" stroke="#4f6f8f" stroke-width="3"/></g>
+                <text x="280" y="122" text-anchor="middle" font-size="16" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">[one piece]</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>[Closest: one piece, labelled.]</p>
+          </div>
+        </div>
+
+        <div class="model-box" id="demo-model">
+          <p class="step-copy" style="text-align: center;"><strong>&#127899;&#65039; Try it:</strong> [what to change and what to watch].</p>
+          <svg viewBox="0 0 440 190" role="img" aria-label="[What the model shows]">
+            <use id="demo-thing" href="#art-thing" x="30" y="45" width="100" height="100"/>
+            <text x="170" y="62" font-size="14" fill="var(--accent-dark)" font-family="'Baloo 2', sans-serif" font-weight="800">[Amount]</text>
+            <rect x="170" y="72" width="240" height="26" rx="13" fill="var(--bg)"/>
+            <rect id="demo-bar" x="170" y="72" width="120" height="26" rx="13" fill="#e2703a"/>
+            <text id="demo-num" x="180" y="90" font-size="14" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">5</text>
+          </svg>
+          <div class="model-controls">
+            <button class="model-toggle" type="button" id="demo-less">&minus; Less</button>
+            <input type="range" id="demo-slider" min="0" max="10" step="1" value="5" aria-label="[Amount]">
+            <button class="model-toggle" type="button" id="demo-more">More +</button>
+          </div>
+          <p class="model-readout" id="demo-readout" aria-live="polite">[Readout text]</p>
+        </div>
+
+        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span></button>
+      </section>
+
+      <!-- ============================================================
+           STEP 4 : PUT IT IN ORDER
+           .sequence-builder data-answer is a JSON array of the cards in the right order.
+           The engine shuffles them; the student taps them into place.
+           "The big idea" callout states the key idea in one sentence.
       ============================================================= -->
       <section class="step-card" data-step="4">
         <div class="step-header">
           <span class="step-number">Step 4</span>
-          <h2>[Section title]</h2>
+          <h2>&#129513; [How it all fits together]</h2>
         </div>
-        <p class="step-copy">[Set up why putting these items in order matters.]</p>
+
+        <div class="callout callout-primary">
+          <div class="callout-body">
+            <h3>The big idea</h3>
+            <p>[The key idea of the mission, in one sentence.]</p>
+          </div>
+        </div>
 
         <div class="sequence-block">
-          <p class="step-copy"><strong>Challenge</strong> &mdash; put these in the correct order.</p>
-          <div class="sequence-builder" data-answer='["First","Second","Third","Fourth"]'>
+          <p class="step-copy"><strong>Put it in order:</strong> [what happens first, next and last?]</p>
+          <div class="sequence-builder" data-answer='["1 [First]","2 [Next]","3 [Then]","4 [Last]"]'>
             <div class="sequence-pool"></div>
             <div class="sequence-slots"></div>
           </div>
@@ -317,25 +462,98 @@
       </section>
 
       <!-- ============================================================
-           STEP 5 : PATTERN = static (read-only) code explainer
-           Use <pre class="code-static" data-code-static> for code the
-           student reads but doesn't run yet — mission-engine.js
-           syntax-highlights it automatically. Good for introducing one
-           coding concept at a time before the live console in Step 6.
+           STEP 5 : CODE IT (READ FIRST)
+           The code models the SAME thing as a hands-on model the student just used:
+           each button becomes a True/False switch, each number a variable.
+           <pre class="code-static" data-code-static> is highlighted, not runnable.
+           .code-walk-item explains a few lines at a time. Then a read-the-code
+           question (reveal) and a predict-the-output question (ack).
       ============================================================= -->
       <section class="step-card" data-step="5">
         <div class="step-header">
           <span class="step-number">Step 5</span>
-          <h2>&#128260; [A coding concept, e.g. "What is a variable?"]</h2>
+          <h2>&#128187; Code it: [the question the code answers]</h2>
         </div>
-        <p class="step-copy">[Plain-language explanation of the concept, no jargon.]</p>
+
+        <div class="model-box" id="switch-model">
+          <p class="step-copy" style="text-align: center;"><strong>&#127899;&#65039; Try it:</strong> turn each thing on or off.</p>
+          <svg viewBox="0 0 440 150" role="img" aria-label="[What the model shows]">
+            <use id="switch-thing" href="#art-thing" x="30" y="25" width="100" height="100"/>
+            <text x="170" y="52" font-size="14" fill="var(--accent-dark)" font-family="'Baloo 2', sans-serif" font-weight="800">[Amount]</text>
+            <rect x="170" y="62" width="240" height="26" rx="13" fill="var(--bg)"/>
+            <rect id="switch-bar" x="170" y="62" width="192" height="26" rx="13" fill="#e2703a"/>
+            <text id="switch-num" x="180" y="80" font-size="14" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">8</text>
+            <text id="switch-status" x="290" y="130" text-anchor="middle" font-size="16" fill="#c1552a" font-family="'Baloo 2', sans-serif" font-weight="800">[Lots!]</text>
+          </svg>
+          <div class="model-controls">
+            <button class="model-toggle" type="button" id="toggle-a" aria-pressed="true">[Switch A] (+3)</button>
+            <button class="model-toggle" type="button" id="toggle-b" aria-pressed="false">[Switch B] (&minus;2)</button>
+          </div>
+          <p class="model-readout" id="switch-readout" aria-live="polite">[Readout text]</p>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">Now let's build the <strong>same model</strong> in Python. Each button becomes a <strong>switch</strong>: <strong>True</strong> means ON, <strong>False</strong> means OFF.</p>
+        </div>
+
         <div class="code-console">
           <div class="code-toolbar">
             <div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div>
           </div>
-          <pre class="code-static" data-code-static>count = 0</pre>
+          <pre class="code-static" data-code-static>switch_a = True
+switch_b = False
+
+amount = 5
+
+if switch_a:
+    amount = amount + 3
+if switch_b:
+    amount = amount - 2
+
+print("Amount:", amount)
+
+if amount &gt; 6:
+    print("[Lots!]")
+else:
+    print("[Only a little.]")</pre>
         </div>
-        <p class="step-copy">[Explain what that line means in plain language.]</p>
+
+        <div class="text-box">
+          <p class="step-copy"><strong>Let's read it in small parts.</strong></p>
+        </div>
+
+        <div class="code-walk-item">
+          <code class="code-inline">switch_a = True
+switch_b = False</code>
+          <p>Two switches. Right now only <strong>switch_a</strong> is ON.</p>
+        </div>
+
+        <div class="code-walk-item">
+          <code class="code-inline">if switch_a:
+    amount = amount + 3</code>
+          <p><strong>If</strong> switch_a is ON, add 3 to the amount. switch_b works the same way, but takes 2 away.</p>
+        </div>
+
+        <div class="question-block">
+          <p class="step-copy"><strong>Read the code:</strong> what number ends up in <code class="code-inline" style="display: inline; padding: 1px 6px;">amount</code>?</p>
+          <div class="choice-grid" data-mode="reveal" data-explain="It starts at 5. switch_a is ON, so the program adds 3. 5 + 3 = 8.">
+            <button class="choice-btn" type="button" data-correct="false">5<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="true">8<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">6<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+
+        <div class="question-block">
+          <p class="step-copy"><strong>Predict:</strong> what will the program print at the end?</p>
+          <div class="choice-grid" data-mode="ack" data-message="Lock in your guess &mdash; you&rsquo;ll run the code on the next step and find out.">
+            <button class="choice-btn" type="button">[Lots!]</button>
+            <button class="choice-btn" type="button">[Only a little.]</button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
 
         <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -343,27 +561,23 @@
       </section>
 
       <!-- ============================================================
-           STEP 6 : PATTERN = live, runnable code console
-           #mission-code / #run-code-btn / #code-output / #line-numbers /
-           #code-highlight are fixed ids the engine wires up automatically
-           — keep them exactly as-is, there is only ever one live console
-           per mission page. The interpreter (runSimplePythonCode in
-           mission-engine.js) supports: variable assignment, var = var +/- N,
-           ONE top-level "for x in range(N):" loop, and print() with
-           comma-separated string/variable args. Keep example code inside
-           that subset so it actually runs correctly.
+           STEP 6 : RUN THE MODEL + CHALLENGES
+           Fixed ids the engine wires up: #mission-code, #run-code-btn, #code-output,
+           #line-numbers, #code-highlight (one runnable console with these ids per page).
+           #run-scene is the "Your code, as a picture" box: mission.js redraws it from
+           the code's variables after every Run.
+           The challenge box steps through window.MISSION_CHALLENGES in mission.js;
+           keep its ids exactly. The Python runner is small: numbers, strings, True/False,
+           + - * /, for x in range(N), if / elif / else with one comparison, print().
       ============================================================= -->
       <section class="step-card" data-step="6">
         <div class="step-header">
           <span class="step-number">Step 6</span>
           <h2>&#127919; Run the model</h2>
         </div>
-        <p class="step-copy">Before you run it, what number do you predict?</p>
-        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-          <label style="flex: 1; min-width: 150px; display: flex; flex-direction: column; gap: 6px;">
-            <span class="notebook-label">Your guess</span>
-            <input type="text" class="notebook-textarea" style="min-height: auto; padding: 10px 12px;" placeholder="?">
-          </label>
+
+        <div class="text-box">
+          <p class="step-copy">Press <strong>Run</strong> to check your prediction. Then look at the picture below the code.</p>
         </div>
 
         <div class="code-console">
@@ -380,105 +594,151 @@
           <div class="code-editor-shell">
             <div class="line-numbers" id="line-numbers"></div>
             <div class="code-editor-wrapper">
-              <textarea id="mission-code" spellcheck="false">count = 0
+              <textarea id="mission-code" spellcheck="false">switch_a = True
+switch_b = False
 
-for step in range(5):
-    count = count + 1
+amount = 5
 
-print("Count:", count)</textarea>
+if switch_a:
+    amount = amount + 3
+if switch_b:
+    amount = amount - 2
+
+print("Amount:", amount)
+
+if amount &gt; 6:
+    print("[Lots!]")
+else:
+    print("[Only a little.]")</textarea>
               <pre id="code-highlight" class="code-highlight" aria-hidden="true"></pre>
             </div>
           </div>
           <pre id="code-output" class="code-output">Output will appear here.</pre>
         </div>
 
-        <div class="callout callout-tip">
-          <div class="callout-icon" data-mascot="curious" data-mascot-size="42" style="width: 48px; height: 54px; overflow: visible;"></div>
-          <div class="callout-body">
-            <h3>Think about it</h3>
-            <p>[Explain what the output means once the student runs it.]</p>
-          </div>
+        <div class="model-box" id="run-scene">
+          <p class="step-copy" style="text-align: center;"><strong>&#128250; Your code, as a picture.</strong> It changes every time you press Run.</p>
+          <svg viewBox="0 0 440 150" role="img" aria-label="A picture of what your code worked out">
+            <use id="run-thing" href="#art-thing" x="30" y="25" width="100" height="100"/>
+            <text x="170" y="52" font-size="14" fill="var(--accent-dark)" font-family="'Baloo 2', sans-serif" font-weight="800">[Amount]</text>
+            <rect x="170" y="62" width="240" height="26" rx="13" fill="var(--bg)"/>
+            <rect id="run-bar" x="170" y="62" width="0" height="26" rx="13" fill="#e2703a"/>
+            <text id="run-num" x="180" y="80" font-size="14" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800"></text>
+            <text id="run-status" x="290" y="130" text-anchor="middle" font-size="16" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">Press Run</text>
+          </svg>
+          <p class="model-readout" id="run-readout" aria-live="polite">Press Run to start the model.</p>
         </div>
 
-        <!-- OPTIONAL PATTERN = "now you try" challenge box
-             Put this at the end of whichever step holds the live console
-             above, so the student edits the SAME #mission-code textarea.
-             #challenge-title / #challenge-prompt / #challenge-hint /
-             #challenge-counter / #check-challenge / #hint-btn /
-             #reveal-challenge-btn / #challenge-feedback are fixed ids the
-             engine wires up automatically — keep them exactly as-is, there
-             is only ever one challenge flow per mission page. Define the
-             matching { title, prompt, hint, solution, validate(code),
-             successMessage } entry in mission.js's window.MISSION_CHALLENGES
-             array (currently empty in this template). validate(code)
-             should be a small regex check for the one edit you're asking
-             for — don't try to fully re-run the student's code. -->
+        <h3 class="step-subhead">&#127918; Challenges</h3>
+
+        <div class="text-box">
+          <p class="step-copy">Now <strong>you</strong> change the code. For each challenge: <strong>predict</strong>, change the code, press <strong>Check answer</strong>, then press <strong>Run</strong> to watch the picture change.</p>
+        </div>
+
         <div class="challenge-box">
           <div class="challenge-head">
-            <h3 id="challenge-title">Now you try</h3>
-            <span id="challenge-counter">Try 0 of 5</span>
+            <h3 id="challenge-title">Challenge 1 of 3</h3>
+            <span id="challenge-counter">Tries: 0</span>
           </div>
-          <p id="challenge-prompt">[One simple edit — e.g. "Change count = 0 to count = 10. Then press Check answer."]</p>
-          <p id="challenge-hint" class="challenge-hint is-hidden">[A more specific hint, shown if the student taps Hint.]</p>
+          <p id="challenge-prompt">[Filled in from mission.js]</p>
+          <p id="challenge-hint" class="challenge-hint is-hidden">[Filled in from mission.js]</p>
           <div class="challenge-actions">
             <button id="check-challenge" class="check-btn" type="button">Check answer</button>
             <button id="hint-btn" class="hint-btn" type="button">Hint</button>
+            <button id="next-challenge" class="hint-btn" type="button">Next challenge &rarr;</button>
           </div>
           <button id="reveal-challenge-btn" class="reveal-btn is-hidden" type="button">Show me the answer</button>
           <div id="challenge-feedback" class="challenge-feedback">Edit the code above and press Check answer.</div>
         </div>
 
+        <div class="callout callout-gold">
+          <div class="callout-icon" data-mascot="curious" data-mascot-size="42" style="width: 48px; height: 54px; overflow: visible;"></div>
+          <div class="callout-body">
+            <h3>What this model can and can't do</h3>
+            <p>[One honest sentence about what the made-up numbers show, and what they don't.]</p>
+          </div>
+        </div>
+
         <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </span></button>
       </section>
 
       <!-- ============================================================
-           STEP 7 : PATTERN = final checkpoint (free response + reveal)
-           <details><summary> is a native, no-JS "click to reveal" —
-           used here so the student writes their own answer before
-           peeking at a model answer.
+           STEP 7 : SOLVE THE MYSTERY
+           A 3-picture recap storyboard, a written answer with a sample answer to
+           reveal, a word review of every word card, then the next mission.
+           The last step has no Next button.
       ============================================================= -->
       <section class="step-card" data-step="7">
         <div class="step-header">
           <span class="step-number">Step 7</span>
-          <h2>&#129504; Can you explain the mystery?</h2>
+          <h2>&#128270; Solve the mystery</h2>
         </div>
-        <p class="step-copy"><strong>Complete the sentence:</strong> [Prompt tying back to the mission's opening mystery]...</p>
-        <textarea class="notebook-textarea" style="min-height: 100px;" placeholder="Write your explanation here."></textarea>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="[Recap 1]">
+                <g class="anim-bob"><use href="#art-thing" x="235" y="60" width="90" height="90"/></g>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>[First, ...]</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="[Recap 2]">
+                <g class="anim-jiggle"><use href="#art-thing" x="235" y="60" width="90" height="90"/></g>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>[Then, ...]</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="[Recap 3]">
+                <g class="anim-glow"><use href="#art-thing" x="235" y="60" width="90" height="90"/></g>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>[So, ...]</p>
+          </div>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy"><strong>[Why does it happen?]</strong> Explain it in your own words. Try to use the words <strong>[word 1]</strong> and <strong>[word 2]</strong>.</p>
+        </div>
+        <textarea class="notebook-textarea" style="min-height: 110px;" placeholder="Write your explanation here."></textarea>
 
         <details class="callout callout-primary">
-          <summary>Reveal a possible answer</summary>
-          <p>[A model answer summarizing the mission's key idea.]</p>
+          <summary>Reveal a sample answer</summary>
+          <p>[A model answer in two or three sentences.]</p>
         </details>
 
-        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </span></button>
-      </section>
+        <details class="callout callout-gold">
+          <summary>&#128214; Word review: all the new words from this mission</summary>
+          <ul class="recap-list" style="margin-top: 8px;">
+            <li><span class="icon">&#11088;</span> <span><strong>[Word]</strong> &mdash; [meaning].</span></li>
+            <li><span class="icon">&#128230;</span> <span><strong>Variable</strong> &mdash; a labeled box in code that stores a value.</span></li>
+          </ul>
+        </details>
 
-      <!-- ============================================================
-           STEP 8 : PATTERN = teaser for the next mission
-           The final step has no Next button — swap it for a link back
-           to the landing page (or to the next mission once it's live).
-      ============================================================= -->
-      <section class="step-card" data-step="8">
-        <div class="step-header">
-          <span class="step-number">Step 8</span>
-          <h2>&#127775; Next mystery</h2>
-        </div>
+        <h3 class="step-subhead">&#127775; Next mystery</h3>
+
         <div class="callout callout-gold">
-          <div class="callout-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C1801E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"></path><path d="M12 11c0-4 -3-6-7-6 0 4 3 6 7 6Z"></path><path d="M12 14c0-3.5 2.5-5.5 6-5.5 0 3.5 -2.5 5.5 -6 5.5Z"></path></svg>
-          </div>
           <div class="callout-body">
-            <h3>[Recap sentence of what this mission answered.]</h3>
-            <p>[Tease the question the next mission will investigate.]</p>
+            <h3>[We've figured out why ___.]</h3>
+            <p>[Tease the question the next mission investigates.]</p>
           </div>
         </div>
 
-        <a class="btn btn-accent" href="../mission-N+1/index.html" style="align-self: flex-end;">
-          [Mission N+1 &middot; Next mission title]
+        <details class="callout callout-tip">
+          <summary>Instructor references</summary>
+          <ul style="margin: 8px 0 0; padding-left: 20px; line-height: 1.7;">
+            <li><a href="https://openstax.org/" target="_blank" rel="noopener">[A trusted source, e.g. an OpenStax chapter]</a></li>
+          </ul>
+        </details>
+
+        <a class="btn btn-accent" href="../mission-N/index.html" style="align-self: flex-end;">
+          [Mission N &middot; Next mission title]
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
       </section>
@@ -490,8 +750,9 @@ print("Count:", count)</textarea>
       <a href="../../credits.html">Copyright &amp; credits</a>
     </footer>
 
-    <script src="mission.js"></script>
-    <script src="../../assets/mascot.js"></script>
-    <script src="../../assets/mission-engine.js"></script>
+    <script src="mission.js?v=20261227d"></script>
+    <script src="../../assets/mascot.js?v=20261227d"></script>
+    <script src="../../assets/mission-engine.js?v=20261227d"></script>
+    <script src="../../assets/animations.js?v=20261227d"></script>
   </body>
 </html>

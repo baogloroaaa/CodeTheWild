@@ -1,0 +1,105 @@
+/* Mission 2 only: gentle motion for the apple pictures (storyboards, word cards, models).
+   Shared motion classes (anim-bob, anim-drift, anim-glow, ...) come from assets/animations.css.
+   Without this file the pictures simply stay still. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A knife chops down into the apple, then lifts */
+  .m2-chop { animation: m2-chop 1.6s ease-in-out infinite; }
+  @keyframes m2-chop {
+    0%, 15% { transform: translateY(-46px); }
+    45%, 70% { transform: translateY(0); }
+    100% { transform: translateY(-46px); }
+  }
+
+  /* The two halves of the apple fall open after the cut */
+  .m2-open-left { animation: m2-open-left 1.6s ease-in-out infinite; }
+  .m2-open-right { animation: m2-open-right 1.6s ease-in-out infinite; }
+  @keyframes m2-open-left { 0%, 45% { transform: translateX(0); } 70%, 100% { transform: translateX(-8px); } }
+  @keyframes m2-open-right { 0%, 45% { transform: translateX(0); } 70%, 100% { transform: translateX(8px); } }
+
+  /* Brown slowly spreads over a cut apple, holds, then starts again */
+  .m2-brown-in { animation: m2-brown-in 6s ease-in-out infinite; }
+  @keyframes m2-brown-in {
+    0%, 8% { opacity: 0; }
+    65%, 92% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* A clock hand sweeps round (transform-origin is set inline) */
+  .m2-spin { animation: m2-spin 2s linear infinite; }
+  @keyframes m2-spin { to { transform: rotate(360deg); } }
+
+  /* Drops of lemon juice fall onto the apple */
+  .m2-fall { animation: m2-fall 1.5s ease-in infinite; }
+  @keyframes m2-fall {
+    0% { transform: translateY(-10px); opacity: 0; }
+    20% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(42px); opacity: 0; }
+  }
+
+  /* A target molecule drops into the enzyme's pocket, waits, and lifts out */
+  .m2-fit { animation: m2-fit 2.4s ease-in-out infinite; }
+  @keyframes m2-fit {
+    0%, 10% { transform: translateY(-24px); }
+    40%, 75% { transform: translateY(0); }
+    100% { transform: translateY(-24px); }
+  }
+
+  /* In acid: the target tries the bent pocket and bounces away */
+  .m2-bounce {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m2-bounce 2s ease-in-out infinite;
+  }
+  @keyframes m2-bounce {
+    0% { transform: translate(0, -30px) rotate(0deg); }
+    40% { transform: translate(0, -4px) rotate(0deg); }
+    55% { transform: translate(14px, -24px) rotate(25deg); }
+    100% { transform: translate(0, -30px) rotate(0deg); }
+  }
+
+  /* The enzyme wobbles out of shape in acid */
+  .m2-wobble {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: m2-wobble 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes m2-wobble {
+    from { transform: skewX(-4deg) scale(1, 1); }
+    to { transform: skewX(4deg) scale(1.03, 0.95); }
+  }
+
+  /* Small particles (H+, oxygen) float around */
+  .m2-float { animation: m2-float 2.2s ease-in-out infinite alternate; }
+  .m2-float.is-b { animation-duration: 1.7s; animation-delay: -0.6s; }
+  .m2-float.is-c { animation-duration: 2.6s; animation-delay: -1.1s; }
+  @keyframes m2-float {
+    from { transform: translate(-4px, 3px); }
+    to { transform: translate(4px, -4px); }
+  }
+
+  /* An electron hops from one atom to the other (word card) */
+  .m2-hop { animation: m2-hop 2.2s ease-in-out infinite; }
+  @keyframes m2-hop {
+    0%, 15% { transform: translateX(0); opacity: 1; }
+    65%, 90% { transform: translateX(40px); opacity: 1; }
+    100% { transform: translateX(40px); opacity: 0; }
+  }
+
+  /* The magnifying glass scans across the apple */
+  .m2-scan { animation: m2-scan 3s ease-in-out infinite alternate; }
+  @keyframes m2-scan { from { transform: translate(-16px, 4px); } to { transform: translate(16px, -4px); } }
+}
+
+/* The hands-on apple model and the "your code, as a picture" scene */
+.m2-scene-label {
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+}
+
+/* Keep the bigger live animations (cell cut, enzyme, oxidation, pH) a comfortable size */
+.anim-dissolve,
+.anim-ox-steps {
+  max-width: 470px;
+}
