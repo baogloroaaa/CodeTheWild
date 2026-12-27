@@ -1,9 +1,10 @@
 /* Mission 6: could plants have helped prevent the Dust Bowl?
    Loads BEFORE mission-engine.js (at the end of the page, so the HTML already exists).
-   1. window.MISSION_CHALLENGES: the coding challenges (Step 10).
+   1. window.MISSION_CHALLENGES: the coding challenges (Step 11).
    2. Models: virtual runoff trays (Step 3), sand / silt / clay sizes (Step 4),
-      wind vs. soil tug-of-war (Step 5), protect-your-field planner (Step 8),
-      and "Your code, as a picture" (Step 10). */
+      wind vs. soil tug-of-war (Step 5), protect-your-field planner (Step 9),
+      slake test (Step 7), "Your code, as a picture" (Step 11),
+      and the drought simulation graph (Step 12). */
 
 const MODEL_CODE = document.getElementById('mission-code').value;
 
@@ -332,7 +333,7 @@ window.MISSION_CHALLENGES = [
   });
   drawFarm();
 
-  /* ---------- Step 10: your code, as a picture ---------- */
+  /* ---------- Step 11: your code, as a picture ---------- */
   const runSvg = document.getElementById('run-svg');
   const runScene = document.getElementById('run-scene');
   function drawRun(v) {
@@ -372,5 +373,128 @@ window.MISSION_CHALLENGES = [
     runScene.classList.remove('is-updated');
     void runScene.offsetWidth; // restart the little "updated" flash
     runScene.classList.add('is-updated');
+  });
+  /* ---------- Step 7: slake test (drop two dry crumbs into water) ---------- */
+  const slakeSvg = document.getElementById('slake-svg');
+  // A crumb is a little cluster of grains (fixed offsets so it looks the same every time).
+  const CRUMB = [[0, 0, 6], [-9, -4, 5], [8, -6, 5.5], [-5, 8, 5], [7, 7, 5], [-13, 5, 4], [13, 1, 4], [0, -11, 4.5], [-6, -12, 3.5], [10, -13, 3.5], [3, 13, 4], [-11, -9, 3.5], [14, -5, 3]];
+  const JARS = [
+    { x: 40, name: 'Grassland crumb', col: '#3f7a43', breaks: false },
+    { x: 250, name: 'Plowed crumb', col: '#8f6a3c', breaks: true },
+  ];
+  let slakeDone = false;
+  let slakeBusy = false;
+  function drawSlake(t) {
+    slakeSvg.replaceChildren();
+    el('rect', { x: 0, y: 0, width: 440, height: 190, fill: '#faf6ee' }, slakeSvg);
+    JARS.forEach((j) => {
+      const w = 150, top = 58, bottom = 162;
+      // water, then cloudiness from loose grains
+      el('rect', { x: j.x, y: top + 10, width: w, height: bottom - top - 10, fill: '#cfe8f7' }, slakeSvg);
+      const fallT = Math.min(1, t / 0.3);
+      const breakT = Math.max(0, (t - 0.3) / 0.7);
+      if (j.breaks && breakT > 0) el('rect', { x: j.x, y: top + 10, width: w, height: bottom - top - 10, fill: '#a77d4a', opacity: 0.35 * breakT }, slakeSvg);
+      const cx = j.x + w / 2;
+      const cy = 30 + fallT * (bottom - 16 - 30);
+      CRUMB.forEach(([dx, dy, r], i) => {
+        let gx = cx + dx, gy = cy + dy;
+        if (j.breaks && breakT > 0) {
+          // grains drift apart and settle across the bottom
+          const tx = j.x + 14 + ((i * 47) % (w - 28));
+          const ty = bottom - 3 - (i % 3) * 4;
+          gx += (tx - gx) * breakT;
+          gy += (ty - gy) * breakT;
+        }
+        el('circle', { cx: gx, cy: gy, r, fill: '#a77d4a', stroke: '#5e4630', 'stroke-width': 1 }, slakeSvg);
+      });
+      if (!j.breaks) {
+        // roots and glue keep the crumb together
+        el('path', { d: `M${cx - 14},${cy - 6} C${cx - 4},${cy + 6} ${cx + 4},${cy - 10} ${cx + 15},${cy + 2}`, fill: 'none', stroke: '#e9d8a6', 'stroke-width': 2 }, slakeSvg);
+        el('path', { d: `M${cx - 10},${cy + 10} C${cx},${cy} ${cx + 6},${cy + 14} ${cx + 13},${cy + 6}`, fill: 'none', stroke: '#ffffff', 'stroke-width': 1.5 }, slakeSvg);
+      }
+      // the jar
+      el('path', { d: `M${j.x},${top} L${j.x},${bottom} Q${j.x},${bottom + 8} ${j.x + 10},${bottom + 8} L${j.x + w - 10},${bottom + 8} Q${j.x + w},${bottom + 8} ${j.x + w},${bottom} L${j.x + w},${top}`, fill: 'none', stroke: '#22301F', 'stroke-width': 2.5 }, slakeSvg);
+      txt(slakeSvg, cx, 186, j.name, 14, j.col);
+    });
+  }
+  function slakeIntro() {
+    say('slake-readout', 'Two dry crumbs: one from grassland that was never plowed, and one from a plowed field. Press Drop them in.');
+  }
+  document.getElementById('slake-drop').addEventListener('click', () => {
+    if (slakeBusy) return;
+    if (slakeDone) { say('slake-readout', 'Already dropped! Press Start over to try again.'); return; }
+    slakeBusy = true;
+    say('slake-readout', 'Splash! Watch the two crumbs...');
+    tween(3200, drawSlake, () => {
+      slakeBusy = false;
+      slakeDone = true;
+      say('slake-readout', 'The grassland crumb held together: roots, fungi threads and glue kept its grains stuck. The plowed crumb fell apart and clouded the water. Loose grains like these are easy for wind and water to carry away.');
+    });
+  });
+  document.getElementById('slake-reset').addEventListener('click', () => {
+    if (slakeBusy) return;
+    slakeDone = false;
+    drawSlake(0);
+    slakeIntro();
+  });
+  drawSlake(0);
+  slakeIntro();
+
+  /* ---------- Step 12: the drought simulation, as a bar graph ---------- */
+  const simSvg = document.getElementById('sim-svg');
+  const simScene = document.getElementById('sim-scene');
+  function drawSim(rows, start) {
+    simSvg.replaceChildren();
+    el('rect', { x: 0, y: 0, width: 440, height: 190, fill: '#faf6ee' }, simSvg);
+    if (!rows) {
+      txt(simSvg, 220, 100, 'Press Run to draw the graph', 15, '#7a8a99');
+      return;
+    }
+    const base = 158, maxH = 118;
+    const top = Math.max(start, ...rows.map((r) => r.soil), 1);
+    el('line', { x1: 30, y1: base, x2: 430, y2: base, stroke: '#7a5738', 'stroke-width': 2 }, simSvg);
+    const n = rows.length;
+    const slot = 400 / n;
+    const bw = Math.min(36, slot * 0.7);
+    rows.forEach((r, i) => {
+      const cx = 30 + slot * (i + 0.5);
+      const h = Math.max(0, r.soil) / top * maxH;
+      if (h > 0) {
+        el('rect', { x: cx - bw / 2, y: base - h, width: bw, height: h, rx: 4, fill: '#8a5a33' }, simSvg);
+        el('rect', { x: cx - bw / 2, y: base - h, width: bw, height: Math.min(6, h), rx: 3, fill: '#6fa86f' }, simSvg);
+      }
+      txt(simSvg, cx, base - h - 6, `${r.soil}`, 13, r.soil <= 0 ? '#c1552a' : '#22301F');
+      txt(simSvg, cx, base + 16, `${r.year}`, 12, '#5e6b5a');
+    });
+    txt(simSvg, 230, 186, 'Year', 13, '#5e6b5a');
+    txt(simSvg, 30, 16, 'Topsoil left (cm)', 13, '#5e4630', 'start');
+  }
+  drawSim(null);
+  document.getElementById('sim-run-btn').addEventListener('click', () => {
+    const code = document.getElementById('sim-code').value;
+    const out = runOutput(code);
+    const startMatch = code.match(/^\s*topsoil\s*=\s*(-?\d+(?:\.\d+)?)\s*$/m);
+    const start = startMatch ? Number(startMatch[1]) : 30;
+    const rows = out.split('\n').map((line) => {
+      const nums = line.match(/-?\d+(?:\.\d+)?/g);
+      return nums && nums.length >= 2 ? { year: Number(nums[0]), soil: Number(nums[nums.length - 1]) } : null;
+    }).filter(Boolean).slice(0, 12);
+    const readout = document.getElementById('sim-readout');
+    if (!rows.length) {
+      drawSim(null);
+      readout.textContent = 'The graph needs printed lines like "Year 1 topsoil: 29 cm". Check the print line.';
+      return;
+    }
+    drawSim(rows, start);
+    const last = rows[rows.length - 1];
+    const goneAt = rows.find((r) => r.soil <= 0);
+    if (goneAt) {
+      readout.textContent = `The topsoil runs out in year ${goneAt.year}. (A negative number means the model forgot that soil can't go below zero!)`;
+    } else {
+      readout.textContent = `After ${rows.length} years, ${last.soil} cm of topsoil is left out of ${start} cm.`;
+    }
+    simScene.classList.remove('is-updated');
+    void simScene.offsetWidth;
+    simScene.classList.add('is-updated');
   });
 })();

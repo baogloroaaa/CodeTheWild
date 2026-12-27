@@ -154,7 +154,7 @@
 
         <div class="hero-meta">
           <span>Middle school &ndash; early high school</span>
-          <span>About 45&ndash;55 minutes</span>
+          <span>About 55&ndash;65 minutes</span>
           <span>In person or at home</span>
         </div>
 
@@ -165,14 +165,14 @@
           </span>
           <span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F6E4B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"></polyline><polyline points="16 7 21 12 16 17"></polyline></svg>
-            Coding &#9733;&#9733;&#9734;&#9734;&#9734;
+            Coding &#9733;&#9733;&#9733;&#9734;&#9734;
           </span>
         </div>
 
         <div class="progress-card">
           <div class="progress-top">
             <span>Mission progress</span>
-            <span id="progress-label">Step 1 of 11</span>
+            <span id="progress-label">Step 1 of 13</span>
           </div>
           <div class="progress-track" id="progress-track">
             <div class="progress-line"></div>
@@ -192,10 +192,10 @@
             <p class="step-copy">Here's what you'll walk away understanding by the end of this mission:</p>
             <ul class="learn-list">
               <li><span>&#11088;</span> Explain what soil is made of.</li>
-              <li><span>&#11088;</span> Explain how wind and water wear soil away.</li>
+              <li><span>&#11088;</span> Explain how wind and water wear soil away, and what holds soil grains together.</li>
               <li><span>&#11088;</span> Explain how plants protect the ground.</li>
               <li><span>&#11088;</span> Explain what caused the Dust Bowl, and how farmers protect soil today.</li>
-              <li><span>&#11088;</span> Use code to calculate how much soil plants save.</li>
+              <li><span>&#11088;</span> Use code to calculate how much soil plants save, and simulate years of drought with a loop.</li>
             </ul>
             <p class="step-copy">This mission mixes <strong>biology</strong>, <strong>physics</strong>, <strong>Earth science</strong>, <strong>history</strong> and <strong>coding</strong>.</p>
             <div class="callout callout-gold">
@@ -488,6 +488,35 @@
           <p class="model-readout" id="wind-readout" aria-live="polite"></p>
         </div>
 
+        <div class="text-box">
+          <p class="step-copy">So how does the wind actually move soil? It depends on the size of the grain.</p>
+        </div>
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Wind rolls big sand grains along the ground">
+<rect x="0" y="0" width="560" height="230" fill="#e6f1f8"/><rect x="0" y="170" width="560" height="60" fill="#c9a06a"/><g class="anim-gust"><path d="M20,40 q22,-10 45,0 t45,0" fill="none" stroke="#7a8a99" stroke-width="4" stroke-linecap="round"/><polygon points="118,40 106,33 106,47" fill="#7a8a99"/><path d="M20,62 q22,-10 45,0 t45,0" fill="none" stroke="#7a8a99" stroke-width="4" stroke-linecap="round"/><polygon points="118,62 106,55 106,69" fill="#7a8a99"/></g><g class="anim-drift"><circle cx="150" cy="152" r="18" fill="#e8c993" stroke="#b08a4f" stroke-width="2.5"/><path d="M144,140 a14,14 0 0,1 14,10" fill="none" stroke="#b08a4f" stroke-width="2"/><path d="M126,146 l-22,0 M126,156 l-30,0" stroke="#7a8a99" stroke-width="2.5" stroke-linecap="round"/></g><g class="anim-drift"><circle cx="260" cy="152" r="18" fill="#e8c993" stroke="#b08a4f" stroke-width="2.5"/><path d="M254,140 a14,14 0 0,1 14,10" fill="none" stroke="#b08a4f" stroke-width="2"/><path d="M236,146 l-22,0 M236,156 l-30,0" stroke="#7a8a99" stroke-width="2.5" stroke-linecap="round"/></g><g class="anim-drift"><circle cx="370" cy="152" r="18" fill="#e8c993" stroke="#b08a4f" stroke-width="2.5"/><path d="M364,140 a14,14 0 0,1 14,10" fill="none" stroke="#b08a4f" stroke-width="2"/><path d="M346,146 l-22,0 M346,156 l-30,0" stroke="#7a8a99" stroke-width="2.5" stroke-linecap="round"/></g><text x="400" y="60" text-anchor="middle" font-size="18" fill="#8f6a3c" font-family="'Baloo 2', sans-serif" font-weight="800">big grains roll</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>The <strong>biggest</strong> grains are too heavy to lift. The wind just <strong>rolls</strong> them along the ground.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Medium grains bounce along, and each landing knocks more grains loose">
+<rect x="0" y="0" width="560" height="230" fill="#e6f1f8"/><rect x="0" y="170" width="560" height="60" fill="#c9a06a"/><g class="anim-gust"><path d="M20,30 q20,-10 40,0 t40,0" fill="none" stroke="#7a8a99" stroke-width="4" stroke-linecap="round"/><polygon points="108,30 96,23 96,37" fill="#7a8a99"/><path d="M20,52 q20,-10 40,0 t40,0" fill="none" stroke="#7a8a99" stroke-width="4" stroke-linecap="round"/><polygon points="108,52 96,45 96,59" fill="#7a8a99"/></g><path d="M40,166 Q95,80 150,166" fill="none" stroke="#8f6a3c" stroke-width="2" stroke-dasharray="5 5"/><path d="M150,166 Q205,80 260,166" fill="none" stroke="#8f6a3c" stroke-width="2" stroke-dasharray="5 5"/><path d="M260,166 Q315,80 370,166" fill="none" stroke="#8f6a3c" stroke-width="2" stroke-dasharray="5 5"/><path d="M370,166 Q425,80 480,166" fill="none" stroke="#8f6a3c" stroke-width="2" stroke-dasharray="5 5"/><g fill="#c9a06a" stroke="#8f6a3c" stroke-width="1.2"><circle cx="150" cy="162" r="6"/><circle cx="160" cy="150" r="5"/><circle cx="141" cy="146" r="4"/></g><path d="M150,170 l-8,-12 M150,170 l8,-12 M150,170 l0,-14" stroke="#c1552a" stroke-width="2" stroke-linecap="round"/><g fill="#c9a06a" stroke="#8f6a3c" stroke-width="1.2"><circle cx="260" cy="162" r="6"/><circle cx="270" cy="150" r="5"/><circle cx="251" cy="146" r="4"/></g><path d="M260,170 l-8,-12 M260,170 l8,-12 M260,170 l0,-14" stroke="#c1552a" stroke-width="2" stroke-linecap="round"/><g fill="#c9a06a" stroke="#8f6a3c" stroke-width="1.2"><circle cx="370" cy="162" r="6"/><circle cx="380" cy="150" r="5"/><circle cx="361" cy="146" r="4"/></g><path d="M370,170 l-8,-12 M370,170 l8,-12 M370,170 l0,-14" stroke="#c1552a" stroke-width="2" stroke-linecap="round"/><g fill="#c9a06a" stroke="#8f6a3c" stroke-width="1.2"><circle cx="480" cy="162" r="6"/><circle cx="490" cy="150" r="5"/><circle cx="471" cy="146" r="4"/></g><path d="M480,170 l-8,-12 M480,170 l8,-12 M480,170 l0,-14" stroke="#c1552a" stroke-width="2" stroke-linecap="round"/><g class="anim-bob"><circle cx="95" cy="118" r="8" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1.5"/></g><text x="440" y="40" text-anchor="middle" font-size="18" fill="#8f6a3c" font-family="'Baloo 2', sans-serif" font-weight="800">medium grains bounce</text><text x="330" y="210" text-anchor="middle" font-size="14" fill="#a3471f" font-family="'Baloo 2', sans-serif" font-weight="800">each landing knocks more grains loose</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>Medium grains get lifted a little and <strong>bounce</strong>. Each time one lands, it knocks more grains loose, like a chain reaction. That's how a breeze can grow into a dust storm.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The tiniest bits of soil float high on the wind, all the way to faraway cities">
+<rect x="0" y="0" width="560" height="230" fill="#e6f1f8"/><rect x="0" y="180" width="560" height="50" fill="#a77d4a"/><g class="anim-gust"><path d="M20,120 q20,-10 40,0 t40,0" fill="none" stroke="#7a8a99" stroke-width="4" stroke-linecap="round"/><polygon points="108,120 96,113 96,127" fill="#7a8a99"/><path d="M20,142 q20,-10 40,0 t40,0" fill="none" stroke="#7a8a99" stroke-width="4" stroke-linecap="round"/><polygon points="108,142 96,135 96,149" fill="#7a8a99"/></g><g class="anim-drift"><circle cx="60" cy="30" r="2.6" fill="#8a6a4a"/><circle cx="97" cy="53" r="2.6" fill="#8a6a4a"/><circle cx="134" cy="76" r="2.6" fill="#8a6a4a"/><circle cx="171" cy="99" r="2.6" fill="#8a6a4a"/><circle cx="208" cy="32" r="2.6" fill="#8a6a4a"/><circle cx="245" cy="55" r="2.6" fill="#8a6a4a"/><circle cx="282" cy="78" r="2.6" fill="#8a6a4a"/><circle cx="319" cy="101" r="2.6" fill="#8a6a4a"/><circle cx="356" cy="34" r="2.6" fill="#8a6a4a"/><circle cx="393" cy="57" r="2.6" fill="#8a6a4a"/><circle cx="430" cy="80" r="2.6" fill="#8a6a4a"/><circle cx="87" cy="103" r="2.6" fill="#8a6a4a"/><circle cx="124" cy="36" r="2.6" fill="#8a6a4a"/><circle cx="161" cy="59" r="2.6" fill="#8a6a4a"/><circle cx="198" cy="82" r="2.6" fill="#8a6a4a"/><circle cx="235" cy="105" r="2.6" fill="#8a6a4a"/><circle cx="272" cy="38" r="2.6" fill="#8a6a4a"/><circle cx="309" cy="61" r="2.6" fill="#8a6a4a"/><circle cx="346" cy="84" r="2.6" fill="#8a6a4a"/><circle cx="383" cy="107" r="2.6" fill="#8a6a4a"/><circle cx="420" cy="40" r="2.6" fill="#8a6a4a"/><circle cx="77" cy="63" r="2.6" fill="#8a6a4a"/><circle cx="114" cy="86" r="2.6" fill="#8a6a4a"/><circle cx="151" cy="109" r="2.6" fill="#8a6a4a"/><circle cx="188" cy="42" r="2.6" fill="#8a6a4a"/><circle cx="225" cy="65" r="2.6" fill="#8a6a4a"/><circle cx="262" cy="88" r="2.6" fill="#8a6a4a"/><circle cx="299" cy="111" r="2.6" fill="#8a6a4a"/><circle cx="336" cy="44" r="2.6" fill="#8a6a4a"/><circle cx="373" cy="67" r="2.6" fill="#8a6a4a"/><circle cx="410" cy="90" r="2.6" fill="#8a6a4a"/><circle cx="67" cy="113" r="2.6" fill="#8a6a4a"/><circle cx="104" cy="46" r="2.6" fill="#8a6a4a"/><circle cx="141" cy="69" r="2.6" fill="#8a6a4a"/><circle cx="178" cy="92" r="2.6" fill="#8a6a4a"/><circle cx="215" cy="115" r="2.6" fill="#8a6a4a"/><circle cx="252" cy="48" r="2.6" fill="#8a6a4a"/><circle cx="289" cy="71" r="2.6" fill="#8a6a4a"/><circle cx="326" cy="94" r="2.6" fill="#8a6a4a"/><circle cx="363" cy="117" r="2.6" fill="#8a6a4a"/></g><rect x="430" y="110" width="22" height="70" fill="#9DB8D3" stroke="#4f6f8f" stroke-width="1.5"/><rect x="456" y="80" width="22" height="100" fill="#9DB8D3" stroke="#4f6f8f" stroke-width="1.5"/><rect x="486" y="124" width="22" height="56" fill="#9DB8D3" stroke="#4f6f8f" stroke-width="1.5"/><rect x="510" y="94" width="22" height="86" fill="#9DB8D3" stroke="#4f6f8f" stroke-width="1.5"/><rect x="532" y="116" width="22" height="64" fill="#9DB8D3" stroke="#4f6f8f" stroke-width="1.5"/><text x="200" y="210" text-anchor="middle" font-size="17" fill="#f3ead8" font-family="'Baloo 2', sans-serif" font-weight="800">the tiniest bits float far away</text><text x="484" y="206" text-anchor="middle" font-size="14" fill="#f3ead8" font-family="'Baloo 2', sans-serif" font-weight="800">faraway city</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>The <strong>tiniest</strong> bits are tossed up high and <strong>float</strong> on the wind. In 1934, dust from the Great Plains fell on cities as far away as Chicago and New York!</p>
+          </div>
+        </div>
         <div class="question-block">
           <p class="step-copy">Which would usually have the <strong>biggest</strong> risk of wind erosion?</p>
           <div class="choice-grid" data-mode="reveal" data-explain="Dry, bare soil has nothing holding it down, so strong winds can push it away. That&rsquo;s exactly what happened in the Dust Bowl.">
@@ -569,6 +598,94 @@
       <section class="step-card" data-step="7">
         <div class="step-header">
           <span class="step-number">Step 7</span>
+          <h2>&#128300; Zoom in: what holds soil together?</h2>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">You know that roots, water and organic matter help hold soil in place. But <strong>how</strong>? Let's zoom in to the size of a single grain.</p>
+        </div>
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Zoomed in on dry, bare soil: grains sit side by side and the wind pushes one away">
+<rect x="0" y="0" width="560" height="230" fill="#faf6ee"/><defs><clipPath id="zc-dry"><circle cx="280" cy="115" r="98"/></clipPath></defs><circle cx="280" cy="115" r="98" fill="#f3ead8" stroke="#c1552a" stroke-width="4"/><g clip-path="url(#zc-dry)"><circle cx="222" cy="82" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="280" cy="76" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="338" cy="82" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="214" cy="140" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="272" cy="136" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="250" cy="190" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="310" cy="192" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><g class="anim-drift"><circle cx="368" cy="128" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><path d="M336,120 l-14,0 M336,136 l-18,0" stroke="#7a8a99" stroke-width="3" stroke-linecap="round"/></g></g><g class=""><path d="M40,100 q22,-10 45,0 t45,0" fill="none" stroke="#7a8a99" stroke-width="4" stroke-linecap="round"/><polygon points="138,100 126,93 126,107" fill="#7a8a99"/><path d="M40,122 q22,-10 45,0 t45,0" fill="none" stroke="#7a8a99" stroke-width="4" stroke-linecap="round"/><polygon points="138,122 126,115 126,129" fill="#7a8a99"/></g><text x="470" y="70" text-anchor="middle" font-size="16" fill="#8f6a3c" font-family="'Baloo 2', sans-serif" font-weight="800">dry grains</text><text x="470" y="90" text-anchor="middle" font-size="14" fill="#5e4630" font-family="'Baloo 2', sans-serif" font-weight="800">just sit side</text><text x="470" y="108" text-anchor="middle" font-size="14" fill="#5e4630" font-family="'Baloo 2', sans-serif" font-weight="800">by side</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>Zoom way in on <strong>dry, bare soil</strong>. The grains just sit side by side. Nothing ties them together, so a puff of wind can push them apart.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Zoomed in on damp soil: tiny bridges of water connect the grains">
+<rect x="0" y="0" width="560" height="230" fill="#faf6ee"/><defs><clipPath id="zc-wet"><circle cx="280" cy="115" r="98"/></clipPath></defs><circle cx="280" cy="115" r="98" fill="#f3ead8" stroke="#c1552a" stroke-width="4"/><g clip-path="url(#zc-wet)"><path d="M239.3,93.3 Q251.6,85.0 265.4,90.6 L262.7,64.7 Q250.4,73.0 236.6,67.4 Z" fill="#8cc8ec" opacity="0.9"/><path d="M294.6,90.6 Q308.4,85.0 320.7,93.3 L323.4,67.4 Q309.6,73.0 297.3,64.7 Z" fill="#8cc8ec" opacity="0.9"/><path d="M230.9,151.9 Q243.4,144.0 256.9,150.1 L255.1,124.1 Q242.6,132.0 229.1,125.9 Z" fill="#8cc8ec" opacity="0.9"/><path d="M286.6,150.6 Q300.4,145.0 312.7,153.3 L315.4,127.4 Q301.6,133.0 289.3,124.7 Z" fill="#8cc8ec" opacity="0.9"/><path d="M206.9,96.1 Q212.1,110.2 203.3,122.4 L229.1,125.9 Q223.9,111.8 232.7,99.6 Z" fill="#8cc8ec" opacity="0.9"/><path d="M265.0,90.1 Q270.1,105.2 261.2,118.4 L287.0,121.9 Q281.9,106.8 290.8,93.6 Z" fill="#8cc8ec" opacity="0.9"/><path d="M323.0,96.1 Q328.1,111.2 319.2,124.4 L345.0,127.9 Q339.9,112.8 348.8,99.6 Z" fill="#8cc8ec" opacity="0.9"/><path d="M212.8,160.6 Q227.1,168.5 230.1,184.6 L251.2,169.4 Q236.9,161.5 233.9,145.4 Z" fill="#8cc8ec" opacity="0.9"/><path d="M270.2,156.5 Q286.0,167.4 290.3,186.1 L311.8,171.5 Q296.0,160.6 291.7,141.9 Z" fill="#8cc8ec" opacity="0.9"/><path d="M265.6,203.5 Q279.8,197.0 293.6,204.5 L294.4,178.5 Q280.2,185.0 266.4,177.5 Z" fill="#8cc8ec" opacity="0.9"/><path d="M253.9,145.9 Q255.4,160.7 244.0,170.3 L268.1,180.1 Q266.6,165.3 278.0,155.7 Z" fill="#8cc8ec" opacity="0.9"/><path d="M312.0,152.0 Q314.4,164.8 303.9,172.3 L328.0,182.0 Q325.6,169.2 336.1,161.7 Z" fill="#8cc8ec" opacity="0.9"/><circle cx="222" cy="82" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="280" cy="76" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="338" cy="82" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="214" cy="140" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="272" cy="136" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="330" cy="142" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="250" cy="190" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="310" cy="192" r="24" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/></g><line x1="248" y1="111" x2="120" y2="70" stroke="#2c5580" stroke-width="2"/><text x="84" y="58" text-anchor="middle" font-size="16" fill="#2c5580" font-family="'Baloo 2', sans-serif" font-weight="800">water bridges</text><text x="470" y="70" text-anchor="middle" font-size="15" fill="#2c5580" font-family="'Baloo 2', sans-serif" font-weight="800">water pulls</text><text x="470" y="90" text-anchor="middle" font-size="15" fill="#2c5580" font-family="'Baloo 2', sans-serif" font-weight="800">the grains</text><text x="470" y="110" text-anchor="middle" font-size="15" fill="#2c5580" font-family="'Baloo 2', sans-serif" font-weight="800">together</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>Add a little water and it forms tiny <strong>bridges</strong> between the grains. Remember <strong>cohesion</strong> from Mission 5? Water pulls on itself and clings to the grains, tugging them together. That's why damp sand makes a sandcastle and dry sand doesn't.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Zoomed in on healthy soil: a root, fungi threads and sticky glue hold grains in a crumb">
+<rect x="0" y="0" width="560" height="230" fill="#faf6ee"/><defs><clipPath id="zc-crumb"><circle cx="280" cy="115" r="98"/></clipPath></defs><circle cx="280" cy="115" r="98" fill="#f3ead8" stroke="#c1552a" stroke-width="4"/><g clip-path="url(#zc-crumb)"><path d="M180,20 C240,80 250,120 290,230" fill="none" stroke="#e9d8a6" stroke-width="12" stroke-linecap="round"/><circle cx="250" cy="92" r="19" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="286" cy="84" r="19" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="318" cy="100" r="19" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="236" cy="128" r="19" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="272" cy="122" r="19" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="308" cy="134" r="19" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="256" cy="158" r="19" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="292" cy="160" r="19" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="330" cy="128" r="19" fill="#e8c993" stroke="#b08a4f" stroke-width="2"/><circle cx="268" cy="104" r="5" fill="#f6c453" opacity="0.95"/><circle cx="300" cy="112" r="5" fill="#f6c453" opacity="0.95"/><circle cx="254" cy="142" r="5" fill="#f6c453" opacity="0.95"/><circle cx="288" cy="142" r="5" fill="#f6c453" opacity="0.95"/><circle cx="318" cy="116" r="5" fill="#f6c453" opacity="0.95"/><circle cx="276" cy="172" r="5" fill="#f6c453" opacity="0.95"/><path d="M190,170 C230,150 250,180 290,150 S350,110 380,120 M200,80 C240,110 290,60 360,100" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="1 0"/></g><line x1="196" y1="44" x2="110" y2="40" stroke="#7a5738" stroke-width="2"/><text x="70" y="46" text-anchor="middle" font-size="16" fill="#7a5738" font-family="'Baloo 2', sans-serif" font-weight="800">root</text><line x1="362" y1="106" x2="430" y2="80" stroke="#5e6b5a" stroke-width="2"/><text x="482" y="76" text-anchor="middle" font-size="15" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">fungi threads</text><line x1="318" y1="116" x2="430" y2="150" stroke="#c1801e" stroke-width="2"/><text x="480" y="156" text-anchor="middle" font-size="15" fill="#c1801e" font-family="'Baloo 2', sans-serif" font-weight="800">sticky glue</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>Living things do even better. Roots and fungi threads wrap around grains, and fungi and bacteria ooze a sticky <strong>glue</strong>. Together they build <strong>crumbs</strong> that hold tight.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A tractor plows dry soil under a hot sun, and loose grains blow away">
+<rect x="0" y="0" width="560" height="230" fill="#f6e4b8"/><g class="anim-glow"><circle cx="70" cy="56" r="30" fill="#f2a33a"/></g><rect x="0" y="170" width="560" height="60" fill="#c9a06a"/><g class="anim-tug"><use href="#art-tractor" x="120" y="100" width="130" height="74"/></g><g class="anim-drift"><circle cx="300" cy="90" r="3" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="341" cy="119" r="4" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="382" cy="148" r="5" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="423" cy="107" r="3" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="464" cy="136" r="4" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="505" cy="95" r="5" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="306" cy="124" r="3" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="347" cy="153" r="4" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="388" cy="112" r="5" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="429" cy="141" r="3" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="470" cy="100" r="4" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="511" cy="129" r="5" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="312" cy="158" r="3" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="353" cy="117" r="4" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="394" cy="146" r="5" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="435" cy="105" r="3" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="476" cy="134" r="4" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="517" cy="93" r="5" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="318" cy="122" r="3" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="359" cy="151" r="4" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="400" cy="110" r="5" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/><circle cx="441" cy="139" r="3" fill="#c9a06a" stroke="#8f6a3c" stroke-width="1"/></g><g class="anim-gust"><path d="M300,40 q22,-10 45,0 t45,0" fill="none" stroke="#7a8a99" stroke-width="4" stroke-linecap="round"/><polygon points="398,40 386,33 386,47" fill="#7a8a99"/><path d="M300,62 q22,-10 45,0 t45,0" fill="none" stroke="#7a8a99" stroke-width="4" stroke-linecap="round"/><polygon points="398,62 386,55 386,69" fill="#7a8a99"/></g><text x="180" y="214" text-anchor="middle" font-size="15" fill="#8f6a3c" font-family="'Baloo 2', sans-serif" font-weight="800">plowing breaks up the crumbs</text><text x="430" y="200" text-anchor="middle" font-size="15" fill="#a3471f" font-family="'Baloo 2', sans-serif" font-weight="800">drought dries the bridges</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">4</span>In the Dust Bowl, <strong>drought</strong> dried up the water bridges, and years of <strong>plowing</strong> broke up the crumbs and the roots that built them. What was left was loose dust.</p>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-art"><svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="10" fill="#f3ead8"/><g fill="#e8c993" stroke="#b08a4f" stroke-width="1.5"><circle cx="38" cy="40" r="13"/><circle cx="62" cy="38" r="12"/><circle cx="34" cy="64" r="12"/><circle cx="58" cy="62" r="13"/></g><circle cx="48" cy="50" r="4" fill="#f6c453"/><path d="M18,30 C40,50 60,20 84,56" fill="none" stroke="#ffffff" stroke-width="2"/></svg></div>
+          <div class="vocab-body">
+            <span class="vocab-word">Aggregate</span>
+            <span class="vocab-say">say it: AG-rih-gut</span>
+            <p>A crumb of soil: lots of tiny grains stuck together by water, roots, fungi and sticky glue.</p>
+          </div>
+        </div>
+        <div class="text-box">
+          <p class="step-copy">Soil scientists check how strong soil crumbs are with a <strong>slake test</strong>. They gently drop a dry crumb into water and watch what happens.</p>
+        </div>
+
+        <div class="model-box" id="slake-model">
+          <p class="step-copy" style="text-align: center;"><strong>&#127899;&#65039; Try it:</strong> drop a crumb from each field into water.</p>
+          <svg viewBox="0 0 440 190" role="img" aria-label="Two jars of water. A crumb from a grassland field and a crumb from a plowed field are dropped in. The plowed crumb falls apart" id="slake-svg"></svg>
+          <div class="model-controls">
+            <button class="model-toggle" type="button" id="slake-drop">&#128167; Drop them in</button>
+            <button class="model-toggle" type="button" id="slake-reset">&#8635; Start over</button>
+          </div>
+          <p class="model-readout" id="slake-readout" aria-live="polite"></p>
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-body">
+            <h3>Try it for real</h3>
+            <p>Find two dry clumps of soil: one from under grass and one from a bare path or garden bed. Gently set each one into a clear glass of water. Which one holds together longer?</p>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <p class="step-copy">Why does the crumb from the grassland hold together in water?</p>
+          <div class="choice-grid" data-mode="reveal" data-explain="Living things build and glue the crumbs. Plowing breaks them apart, so the plowed crumb falls to pieces.">
+            <button class="choice-btn" type="button" data-correct="true">Roots, fungi and their sticky glue hold its grains together<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">Its grains are made of a heavier kind of rock<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">It was dropped in more gently<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+
+        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span></button>
+      </section>
+
+      <section class="step-card" data-step="8">
+        <div class="step-header">
+          <span class="step-number">Step 8</span>
           <h2>&#128220; Back to the Dust Bowl</h2>
         </div>
 
@@ -617,6 +734,17 @@
           </div>
         </div>
 
+        <div class="text-box">
+          <p class="step-copy">Once it started, erosion <strong>fed itself</strong>. The wind blows away the <strong>topsoil</strong> first. That's the top layer, where most of the organic matter, food for plants and living things are.</p>
+        </div>
+        <div class="concept-visual">
+          <svg viewBox="0 0 560 230" role="img" aria-label="A cycle: bare, dry ground leads to wind stripping the topsoil, which leaves poorer soil, so fewer plants grow, which leaves more bare ground"><rect x="0" y="0" width="560" height="230" fill="#faf6ee"/><defs><marker id="cyc-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#c1552a"/></marker></defs><path d="M378,42 Q440,48 452,88" fill="none" stroke="#c1552a" stroke-width="3" marker-end="url(#cyc-arrow)"/><path d="M452,142 Q440,184 378,190" fill="none" stroke="#c1552a" stroke-width="3" marker-end="url(#cyc-arrow)"/><path d="M182,190 Q120,184 108,142" fill="none" stroke="#c1552a" stroke-width="3" marker-end="url(#cyc-arrow)"/><path d="M108,88 Q120,48 182,42" fill="none" stroke="#c1552a" stroke-width="3" marker-end="url(#cyc-arrow)"/><rect x="185" y="18" width="190" height="44" rx="14" fill="#ffffff" stroke="#a77d4a" stroke-width="3"/><text x="280" y="46" text-anchor="middle" font-size="16" fill="#a77d4a" font-family="'Baloo 2', sans-serif" font-weight="800">Bare, dry ground</text><rect x="357" y="93" width="190" height="44" rx="14" fill="#ffffff" stroke="#7a8a99" stroke-width="3"/><text x="452" y="121" text-anchor="middle" font-size="16" fill="#7a8a99" font-family="'Baloo 2', sans-serif" font-weight="800">Wind strips topsoil</text><rect x="185" y="168" width="190" height="44" rx="14" fill="#ffffff" stroke="#8f6a3c" stroke-width="3"/><text x="280" y="196" text-anchor="middle" font-size="16" fill="#8f6a3c" font-family="'Baloo 2', sans-serif" font-weight="800">Poorer soil is left</text><rect x="13" y="93" width="190" height="44" rx="14" fill="#ffffff" stroke="#5a9a5c" stroke-width="3"/><text x="108" y="121" text-anchor="middle" font-size="16" fill="#5a9a5c" font-family="'Baloo 2', sans-serif" font-weight="800">Fewer plants grow</text><text x="280" y="112" text-anchor="middle" font-size="15" fill="#a3471f" font-family="'Baloo 2', sans-serif" font-weight="800">and around</text><text x="280" y="132" text-anchor="middle" font-size="15" fill="#a3471f" font-family="'Baloo 2', sans-serif" font-weight="800">it goes&hellip;</text></svg>
+        </div>
+        <div class="text-box">
+          <p class="step-copy">Topsoil is very slow to make: it can take nature <strong>hundreds of years</strong> to build about an inch of it. During the Dust Bowl, some fields lost inches of topsoil in just a few years.</p>
+        </div>
+
+
         <div class="sequence-block">
           <p class="step-copy"><strong>Put it in order:</strong> from grassland to dust storm.</p>
           <div class="sequence-builder" data-answer='["&#127806; Native grasses hold the soil","&#128668; Farmers plow up the grassland","&#9728;&#65039; A long drought dries the soil","&#129344; Crops die and the ground is left bare","&#127786;&#65039; Strong winds blow the soil away"]'>
@@ -632,9 +760,9 @@
         </span></button>
       </section>
 
-      <section class="step-card" data-step="8">
+      <section class="step-card" data-step="9">
         <div class="step-header">
-          <span class="step-number">Step 8</span>
+          <span class="step-number">Step 9</span>
           <h2>&#128668; Protecting soil today</h2>
         </div>
 
@@ -694,9 +822,9 @@
         </span></button>
       </section>
 
-      <section class="step-card" data-step="9">
+      <section class="step-card" data-step="10">
         <div class="step-header">
-          <span class="step-number">Step 9</span>
+          <span class="step-number">Step 10</span>
           <h2>&#128187; Code it: how much soil can plants save?</h2>
         </div>
 
@@ -764,9 +892,9 @@ grass_soil_loss = 5</code>
         </span></button>
       </section>
 
-      <section class="step-card" data-step="10">
+      <section class="step-card" data-step="11">
         <div class="step-header">
-          <span class="step-number">Step 10</span>
+          <span class="step-number">Step 11</span>
           <h2>&#127919; Run it, then change it</h2>
         </div>
 
@@ -843,9 +971,142 @@ print("Erosion reduction:", percent_reduction, "%")</textarea>
         </span></button>
       </section>
 
-      <section class="step-card" data-step="11">
+      <section class="step-card" data-step="12">
         <div class="step-header">
-          <span class="step-number">Step 11</span>
+          <span class="step-number">Step 12</span>
+          <h2>&#128257; Code it, part 2: simulate a drought</h2>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">Your first program compared two trays once. Scientists also use code to <strong>simulate</strong> what happens over many years. This program follows a bare field for 8 years: 3 normal years, then a drought.</p>
+        </div>
+
+        <div class="code-console">
+          <div class="code-toolbar">
+            <div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div>
+          </div>
+          <pre class="code-static" data-code-static>topsoil = 30
+normal_loss = 1
+drought_loss = 5
+
+year = 0
+for i in range(8):
+    year = year + 1
+    if year >= 4:
+        topsoil = topsoil - drought_loss
+    else:
+        topsoil = topsoil - normal_loss
+    print("Year", year, "topsoil:", topsoil, "cm")</pre>
+        </div>
+
+        <div class="code-walk-item">
+          <code class="code-inline">for i in range(8):</code>
+          <p>A <strong>loop</strong>: run the indented lines below it <strong>8 times</strong>, once for each year.</p>
+        </div>
+
+        <div class="code-walk-item">
+          <code class="code-inline">year = year + 1</code>
+          <p>Count the years: 1, 2, 3&hellip;</p>
+        </div>
+
+        <div class="code-walk-item">
+          <code class="code-inline">if year >= 4:
+    topsoil = topsoil - drought_loss
+else:
+    topsoil = topsoil - normal_loss</code>
+          <p>From year 4 on, it's a drought, so more soil blows away. Otherwise, only a little is lost. Each year <strong>updates</strong> <code class="code-inline" style="display: inline; padding: 1px 6px;">topsoil</code> by taking the loss away.</p>
+        </div>
+
+        <div class="question-block">
+          <p class="step-copy"><strong>Predict:</strong> how much topsoil will be left after year 8?</p>
+          <div class="choice-grid" data-mode="ack" data-message="Lock it in, then run the code to check.">
+            <button class="choice-btn" type="button">22 cm</button>
+            <button class="choice-btn" type="button">2 cm</button>
+            <button class="choice-btn" type="button">0 cm</button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+
+        <div class="code-console" id="sim-console">
+          <div class="code-toolbar">
+            <div class="code-toolbar-left">
+              <span>Python console</span>
+              <span class="lang-pill">Python</span>
+            </div>
+            <button id="sim-run-btn" class="console-btn" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#1B2A20" stroke="none"><polygon points="6 4 20 12 6 20"></polygon></svg>
+              Run
+            </button>
+          </div>
+          <div class="code-editor-shell">
+            <div class="line-numbers"></div>
+            <div class="code-editor-wrapper">
+              <textarea id="sim-code" class="mission-code-input" spellcheck="false">topsoil = 30
+normal_loss = 1
+drought_loss = 5
+
+year = 0
+for i in range(8):
+    year = year + 1
+    if year >= 4:
+        topsoil = topsoil - drought_loss
+    else:
+        topsoil = topsoil - normal_loss
+    print("Year", year, "topsoil:", topsoil, "cm")</textarea>
+              <pre class="code-highlight" aria-hidden="true"></pre>
+            </div>
+          </div>
+          <pre class="code-output">Output will appear here.</pre>
+        </div>
+
+        <div class="model-box" id="sim-scene">
+          <p class="step-copy" style="text-align: center;"><strong>&#128250; Your simulation, as a graph.</strong> Each bar is how much topsoil is left at the end of a year.</p>
+          <svg viewBox="0 0 440 190" role="img" aria-label="A bar graph of topsoil left at the end of each year of the simulation" id="sim-svg"></svg>
+          <p class="model-readout" id="sim-readout" aria-live="polite">Press Run to draw the graph.</p>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy"><strong>Now experiment.</strong> Change a number, press <strong>Run</strong>, and watch the graph.</p>
+        </div>
+
+        <div class="question-block">
+          <p class="step-copy"><strong>Try it:</strong> the farmer planted cover crops, so even in the drought only 2 cm blow away each year. Change <code class="code-inline" style="display: inline; padding: 1px 6px;">drought_loss</code> to 2 and run it. How much topsoil is left after year 8?</p>
+          <div class="choice-grid" data-mode="reveal" data-explain="3 normal years lose 3 cm, and 5 drought years lose 10 cm. 30 &minus; 13 = 17 cm. Cover crops saved 15 cm of topsoil!">
+            <button class="choice-btn" type="button" data-correct="true">17 cm<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">2 cm<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">28 cm<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+        <div class="question-block">
+          <p class="step-copy"><strong>Try it:</strong> set <code class="code-inline" style="display: inline; padding: 1px 6px;">drought_loss</code> back to 5, and make the drought start in year <strong>2</strong> instead of 4. What does the program say for year 8?</p>
+          <div class="choice-grid" data-mode="reveal" data-explain="The program says &minus;6 cm, but you can&rsquo;t have less than no soil! The topsoil is actually all gone by year 7. Computer models are only as smart as their rules, so scientists always check whether the answers make sense.">
+            <button class="choice-btn" type="button" data-correct="true">&minus;6 cm<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">0 cm<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">12 cm<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+
+        <div class="callout callout-gold">
+          <div class="callout-icon" data-mascot="curious" data-mascot-size="42" style="width: 48px; height: 54px; overflow: visible;"></div>
+          <div class="callout-body">
+            <h3>A made-up model</h3>
+            <p>These numbers are invented for practice. Real scientists build much bigger simulations, with weather, soil types and crops, to see which farming choices protect soil best.</p>
+          </div>
+        </div>
+
+        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span></button>
+      </section>
+
+      <section class="step-card" data-step="13">
+        <div class="step-header">
+          <span class="step-number">Step 13</span>
           <h2>&#128270; Final challenge</h2>
         </div>
 
@@ -856,7 +1117,7 @@ print("Erosion reduction:", percent_reduction, "%")</textarea>
 <rect x="0" y="0" width="560" height="60" fill="#e6f1f8"/><rect x="0" y="60" width="560" height="170" fill="#8a5a33"/><use href="#art-grass" x="0" y="40" width="30" height="24"/><use href="#art-grass" x="18" y="40" width="30" height="24"/><use href="#art-grass" x="36" y="40" width="30" height="24"/><use href="#art-grass" x="54" y="40" width="30" height="24"/><use href="#art-grass" x="72" y="40" width="30" height="24"/><use href="#art-grass" x="90" y="40" width="30" height="24"/><use href="#art-grass" x="108" y="40" width="30" height="24"/><use href="#art-grass" x="126" y="40" width="30" height="24"/><use href="#art-grass" x="144" y="40" width="30" height="24"/><use href="#art-grass" x="162" y="40" width="30" height="24"/><use href="#art-grass" x="180" y="40" width="30" height="24"/><use href="#art-grass" x="198" y="40" width="30" height="24"/><use href="#art-grass" x="216" y="40" width="30" height="24"/><use href="#art-grass" x="234" y="40" width="30" height="24"/><use href="#art-grass" x="252" y="40" width="30" height="24"/><use href="#art-grass" x="270" y="40" width="30" height="24"/><use href="#art-grass" x="288" y="40" width="30" height="24"/><use href="#art-grass" x="306" y="40" width="30" height="24"/><use href="#art-grass" x="324" y="40" width="30" height="24"/><use href="#art-grass" x="342" y="40" width="30" height="24"/><use href="#art-grass" x="360" y="40" width="30" height="24"/><use href="#art-grass" x="378" y="40" width="30" height="24"/><use href="#art-grass" x="396" y="40" width="30" height="24"/><use href="#art-grass" x="414" y="40" width="30" height="24"/><use href="#art-grass" x="432" y="40" width="30" height="24"/><use href="#art-grass" x="450" y="40" width="30" height="24"/><use href="#art-grass" x="468" y="40" width="30" height="24"/><use href="#art-grass" x="486" y="40" width="30" height="24"/><use href="#art-grass" x="504" y="40" width="30" height="24"/><use href="#art-grass" x="522" y="40" width="30" height="24"/><use href="#art-grass" x="540" y="40" width="30" height="24"/><use href="#art-grass" x="558" y="40" width="30" height="24"/><path d="M14,62 q-6,48 2,84 q6,36 -4,120 M14,104 q8,24 14,54 M14,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M48,62 q-6,48 2,84 q6,36 -4,120 M48,104 q8,24 14,54 M48,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M82,62 q-6,48 2,84 q6,36 -4,120 M82,104 q8,24 14,54 M82,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M116,62 q-6,48 2,84 q6,36 -4,120 M116,104 q8,24 14,54 M116,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M150,62 q-6,48 2,84 q6,36 -4,120 M150,104 q8,24 14,54 M150,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M184,62 q-6,48 2,84 q6,36 -4,120 M184,104 q8,24 14,54 M184,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M218,62 q-6,48 2,84 q6,36 -4,120 M218,104 q8,24 14,54 M218,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M252,62 q-6,48 2,84 q6,36 -4,120 M252,104 q8,24 14,54 M252,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M286,62 q-6,48 2,84 q6,36 -4,120 M286,104 q8,24 14,54 M286,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M320,62 q-6,48 2,84 q6,36 -4,120 M320,104 q8,24 14,54 M320,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M354,62 q-6,48 2,84 q6,36 -4,120 M354,104 q8,24 14,54 M354,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M388,62 q-6,48 2,84 q6,36 -4,120 M388,104 q8,24 14,54 M388,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M422,62 q-6,48 2,84 q6,36 -4,120 M422,104 q8,24 14,54 M422,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M456,62 q-6,48 2,84 q6,36 -4,120 M456,104 q8,24 14,54 M456,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M490,62 q-6,48 2,84 q6,36 -4,120 M490,104 q8,24 14,54 M490,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M524,62 q-6,48 2,84 q6,36 -4,120 M524,104 q8,24 14,54 M524,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/><path d="M558,62 q-6,48 2,84 q6,36 -4,120 M558,104 q8,24 14,54 M558,128 q-10,24 -16,48" fill="none" stroke="#e9d8a6" stroke-width="2.2" stroke-linecap="round"/>
               </svg>
             </div>
-            <p class="story-caption"><span class="story-num">1</span><strong>Roots</strong> hold soil together, and leaves slow down wind and rain.</p>
+            <p class="story-caption"><span class="story-num">1</span><strong>Roots</strong>, fungi and water hold soil grains together in crumbs, and leaves slow down wind and rain.</p>
           </div>
           <div class="story-panel">
             <div class="story-art">
@@ -892,9 +1153,12 @@ print("Erosion reduction:", percent_reduction, "%")</textarea>
             <li><span class="icon">&#129704;</span> <span><strong>Soil</strong> &mdash; a living mix of rock bits, rotting plants, water, air and living things.</span></li>
             <li><span class="icon">&#9898;</span> <span><strong>Sand, silt and clay</strong> &mdash; the three sizes of rock bits in soil, from biggest to smallest.</span></li>
             <li><span class="icon">&#127788;&#65039;</span> <span><strong>Erosion</strong> &mdash; when soil and rock are worn away and carried somewhere else.</span></li>
+            <li><span class="icon">&#129704;</span> <span><strong>Aggregate</strong> &mdash; a crumb of soil: tiny grains stuck together by water, roots, fungi and sticky glue.</span></li>
+            <li><span class="icon">&#11015;&#65039;</span> <span><strong>Topsoil</strong> &mdash; the top layer of soil, richest in organic matter and living things. It takes hundreds of years to form.</span></li>
             <li><span class="icon">&#127793;</span> <span><strong>Cover crop</strong> &mdash; a crop planted to keep the soil covered between main crops.</span></li>
             <li><span class="icon">&#127794;</span> <span><strong>Windbreak</strong> &mdash; a row of trees planted to slow the wind.</span></li>
             <li><span class="icon">&#128207;</span> <span><strong>Percent</strong> &mdash; a fraction out of 100. Multiply a fraction by 100 to get a percent.</span></li>
+            <li><span class="icon">&#128257;</span> <span><strong>Loop / simulation</strong> &mdash; code that repeats steps, like one year at a time, to model how something changes.</span></li>
           </ul>
         </details>
 
