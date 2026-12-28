@@ -671,6 +671,15 @@
         }
         return terms.slice(1).reduce((sum, value, k) => (ops[k] === '+' ? sum + value : sum - value), terms[0]);
       }
+      /* Two tiny string helpers: name.count("A") and len(name). */
+      const countMatch = trimmed.match(/^(\w+)\.count\(\s*["']([^"']*)["']\s*\)$/);
+      if (countMatch) {
+        const text = String(vars[countMatch[1]] ?? '');
+        const needle = countMatch[2];
+        return needle ? text.split(needle).length - 1 : text.length + 1;
+      }
+      const lenMatch = trimmed.match(/^len\(\s*(\w+)\s*\)$/);
+      if (lenMatch) return String(vars[lenMatch[1]] ?? '').length;
       if (Object.prototype.hasOwnProperty.call(vars, trimmed)) return vars[trimmed];
       return trimmed;
     }

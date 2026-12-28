@@ -2838,3 +2838,25 @@ body {
   position: relative;
   z-index: 2;
 }
+
+/* Subject tags on the missions page */
+.hm-card-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hm-card-subjects .subj {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1.5px solid currentColor;
+  background: #FFFFFF;
+}
+
+.subj-biology { color: #2F8F4E; }
+.subj-chemistry { color: #7C4DDB; }
+.subj-physics { color: #2B7BC9; }
+.subj-earth { color: #9A6A2F; }
+.subj-history { color: #C2410C; }

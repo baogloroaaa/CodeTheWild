@@ -1,45 +1,10 @@
-/* Mission 6 only: the lab steps and the soil-protection cards. */
+/* Mission 6 only: the observation list. */
 
-.lab-steps {
+.m8-list {
   margin: 0;
   padding-left: 22px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  line-height: 1.55;
-}
-
-.practice-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 12px;
-}
-
-.practice-card {
-  background: #ffffff;
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
   gap: 6px;
-}
-
-.practice-card svg {
-  width: 100%;
-  max-width: 150px;
-  height: auto;
-  margin: 0 auto;
-}
-
-.practice-card h3 {
-  margin: 0;
-  font-size: 16px;
-}
-
-.practice-card p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--muted);
+  line-height: 1.55;
 }

@@ -1,54 +1,17 @@
-/* Mission 7 only: the observation list, the refractive index cards and the "refraction in real life" cards. */
+/* Mission 7 only: the lab steps and the soil-protection cards. */
 
-.m7-list {
+.lab-steps {
   margin: 0;
   padding-left: 22px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   line-height: 1.55;
-}
-
-.ri-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-}
-
-.ri-card {
-  background: #ffffff;
-  border: 1.5px solid var(--border);
-  border-top: 6px solid var(--ri);
-  border-radius: 16px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  text-align: center;
-}
-
-.ri-name {
-  font-weight: 800;
-  font-size: 15px;
-}
-
-.ri-num {
-  font-family: "Baloo 2", sans-serif;
-  font-weight: 800;
-  font-size: 32px;
-  line-height: 1.1;
-  color: var(--ri);
-}
-
-.ri-note {
-  font-size: 13px;
-  color: var(--muted);
 }
 
 .practice-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 12px;
 }
 

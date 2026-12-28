@@ -1,10 +1,9 @@
-/* Mission 6: could plants have helped prevent the Dust Bowl?
+/* Mission 6: can you see DNA without a microscope?
    Loads BEFORE mission-engine.js (at the end of the page, so the HTML already exists).
-   1. window.MISSION_CHALLENGES: the coding challenges (Step 11).
-   2. Models: virtual runoff trays (Step 3), sand / silt / clay sizes (Step 4),
-      wind vs. soil tug-of-war (Step 5), protect-your-field planner (Step 9),
-      slake test (Step 7), "Your code, as a picture" (Step 11),
-      and the drought simulation graph (Step 12). */
+   1. window.MISSION_CHALLENGES: the coding challenges (Step 10).
+   2. Models: the strawberry bag (Step 3), filter + alcohol cup (Step 4),
+      salt and alcohol vs. DNA's charges (Step 6), build the other side of the ladder (Step 7),
+      and "Your code, as a picture" (Step 10). */
 
 const MODEL_CODE = document.getElementById('mission-code').value;
 
@@ -14,45 +13,42 @@ function runModel(code) {
 function runOutput(code) {
   try { return window.CTW_runPython(code).output; } catch (error) { return ''; }
 }
-const near = (a, b) => typeof a === 'number' && Math.abs(a - b) < 1e-6;
+const countOf = (s, b) => String(s).split(b).length - 1;
 
 window.MISSION_CHALLENGES = [
   {
-    title: 'Challenge 1 of 3: Test another method',
-    prompt: 'A different way of protecting the soil let 10 grams wash away instead of 5. Change grass_soil_loss to 10. Predict first: will the erosion reduction go up or down?',
-    hint: 'Find the line "grass_soil_loss = 5" and change 5 to 10.',
-    solution: MODEL_CODE.replace('grass_soil_loss = 5', 'grass_soil_loss = 10'),
+    title: 'Challenge 1 of 3: A new sequence',
+    prompt: 'Change the sequence to dna = "GGGCCGTA". Before you run it, predict: which base will there be the most of?',
+    hint: 'Change the first line to: dna = "GGGCCGTA" (keep the quotes!)',
+    solution: MODEL_CODE.replace('dna = "ATGCCGTA"', 'dna = "GGGCCGTA"'),
     validate(code) {
       const v = runModel(code);
-      return v.bare_soil_loss === 20 && v.grass_soil_loss === 10 && near(v.percent_reduction, 50);
+      return v.dna === 'GGGCCGTA' && v.guanine === 4 && v.cytosine === 2;
     },
-    successMessage: 'Only 50% now: this method saved less soil than the grass did. Press Run to see the cups.',
+    successMessage: 'G wins with 4! Press Run to see the bars change.',
   },
   {
-    title: 'Challenge 2 of 3: Be an environmental scientist',
-    prompt: 'A great conservation method would cut erosion by 90%. What value of grass_soil_loss gives a 90% reduction? Try numbers until the program prints 90.',
-    hint: '90% of 20 grams is saved, so only 10% is lost. What is 10% of 20? Try a small number for grass_soil_loss.',
-    solution: MODEL_CODE.replace('grass_soil_loss = 5', 'grass_soil_loss = 2'),
+    title: 'Challenge 2 of 3: Write your own DNA',
+    prompt: 'Make up your own DNA sequence that is at least 12 letters long, using only A, T, G and C. Predict the counts, then run it. Do the four counts add up to the length of your sequence?',
+    hint: 'Change the first line to something like: dna = "ATTGCAGGCTAC" (only the letters A, T, G and C, inside quotes).',
+    solution: MODEL_CODE.replace('dna = "ATGCCGTA"', 'dna = "ATTGCAGGCTACGT"'),
     validate(code) {
       const v = runModel(code);
-      return v.bare_soil_loss === 20 && near(v.percent_reduction, 90);
+      if (typeof v.dna !== 'string' || !/^[ATGC]{12,}$/.test(v.dna)) return false;
+      return v.adenine === countOf(v.dna, 'A') && v.thymine === countOf(v.dna, 'T') && v.guanine === countOf(v.dna, 'G') && v.cytosine === countOf(v.dna, 'C');
     },
-    successMessage: 'Only 2 grams lost: that\'s a 90% reduction. Press Run and look how clean the grassy cup is!',
+    successMessage: 'Your own DNA! The four counts always add up to the length, because every letter is one of the four bases.',
   },
   {
-    title: 'Challenge 3 of 3 (bonus): Grade the method',
-    prompt: 'Make the program judge the method. At the bottom, add an if / else: if percent_reduction is 75 or more, print "Great at protecting soil!" Otherwise, print "Try another method."',
-    hint: 'Add these lines at the bottom. Indent the print lines with 4 spaces:\nif percent_reduction >= 75:\n    print("Great at protecting soil!")\nelse:\n    print("Try another method.")',
-    solution: `${MODEL_CODE}\n\nif percent_reduction >= 75:\n    print("Great at protecting soil!")\nelse:\n    print("Try another method.")`,
+    title: 'Challenge 3 of 3 (bonus): Count G and C together',
+    prompt: 'Scientists often count the G and C bases together. At the bottom, make a variable called gc that adds guanine and cytosine, then print it.',
+    hint: 'Add these two lines at the bottom:\ngc = guanine + cytosine\nprint("G + C:", gc)',
+    solution: `${MODEL_CODE}\n\ngc = guanine + cytosine\nprint("G + C:", gc)`,
     validate(code) {
-      if (!/^\s*if\s+.*percent_reduction.*:\s*$/m.test(code) || !/^\s*else\s*:\s*$/m.test(code)) return false;
-      // The message must depend on the numbers: a great method and a weak one should print different things.
-      const last = (loss) => runOutput(code.replace(/^(\s*grass_soil_loss\s*=\s*).*$/m, `$1${loss}`)).trim().split('\n').pop();
-      const good = last(1);
-      const weak = last(15);
-      return Boolean(good) && good !== weak;
+      const v = runModel(code);
+      return typeof v.guanine === 'number' && v.gc === v.guanine + v.cytosine && /^\s*print\(.*\bgc\b.*\)\s*$/m.test(code);
     },
-    successMessage: 'Now the program grades each method for you! Try different numbers for grass_soil_loss.',
+    successMessage: 'Nice! This is called GC content. G and C hold on to each other a little more tightly than A and T.',
   },
 ];
 
@@ -61,6 +57,8 @@ window.MISSION_CHALLENGES = [
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SPEED = window.CTW_ANIM_SPEED || 1.25;
   const FONT = "'Baloo 2', sans-serif";
+  const BASE_COL = { A: '#e2703a', T: '#4f8fbf', G: '#3f7a43', C: '#e3a83b' };
+  const PAIR = { A: 'T', T: 'A', G: 'C', C: 'G' };
 
   function el(tag, attrs, parent) {
     const node = document.createElementNS(NS, tag);
@@ -85,416 +83,306 @@ window.MISSION_CHALLENGES = [
     requestAnimationFrame(frame);
   }
   const say = (id, s) => { document.getElementById(id).textContent = s; };
-  function grassTuft(parent, x, y, s) {
-    el('use', { href: '#art-grass', x, y: y - 20 * s, width: 26 * s, height: 22 * s }, parent);
-  }
-  function cup(parent, x, y, w, h) {
-    // a clear cup; returns the y of its bottom so liquid can be drawn inside
-    el('path', { d: `M${x},${y} L${x + w},${y} L${x + w - 6},${y + h} L${x + 6},${y + h} Z`, fill: '#eef6fb', stroke: '#22301F', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, parent);
-    return y + h;
-  }
-  function cupFill(parent, x, y, w, h, frac, color) {
-    // liquid in a cup drawn by cup(): frac 0..1 of its height
-    const top = y + h - h * frac;
-    const inset = (yy) => 6 * ((yy - y) / h);
-    return el('path', { d: `M${x + 2 + inset(top)},${top} L${x + w - 2 - inset(top)},${top} L${x + w - 7},${y + h - 1} L${x + 7},${y + h - 1} Z`, fill: color }, parent);
+  const bg = (svg) => el('rect', { x: 0, y: 0, width: 440, height: 190, fill: '#faf6ee' }, svg);
+  function pulp(parent, cx, cy, rx, ry) {
+    el('ellipse', { cx, cy, rx, ry, fill: '#d6453a', stroke: '#a3321f', 'stroke-width': 2 }, parent);
+    for (let k = 0; k < 14; k += 1) {
+      el('ellipse', { cx: cx + Math.cos(k * 2.4) * rx * 0.7, cy: cy + Math.sin(k * 2.4) * ry * 0.6, rx: 1.6, ry: 2.4, fill: '#f6e4b8' }, parent);
+    }
   }
 
-  /* ---------- Step 3: virtual runoff trays ---------- */
-  const traySvg = document.getElementById('tray-svg');
-  const TRAYS = [
-    { x: 14, grass: false, name: 'Tray A: bare', muddy: '#8a5a33', silt: 0.34, water: 0.62 },
-    { x: 228, grass: true, name: 'Tray B: grass', muddy: '#c7b49a', silt: 0.06, water: 0.46 },
-  ];
-  let trayPoured = false;
-  let trayBusy = false;
-  function drawTrays(t, phase) {
-    traySvg.replaceChildren();
-    el('rect', { x: 0, y: 0, width: 440, height: 190, fill: '#faf6ee' }, traySvg);
-    TRAYS.forEach((tr) => {
-      const x = tr.x;
-      el('polygon', { points: `${x},40 ${x + 150},90 ${x + 150},104 ${x},54`, fill: '#e2d3bd', stroke: '#7a5738', 'stroke-width': 2 }, traySvg);
-      // bare soil loses some of its top after the pour
-      const lost = tr.grass ? 0 : 4 * t;
-      el('polygon', { points: `${x + 3},${43 + lost} ${x + 147},${92 + lost / 2} ${x + 147},${100} ${x + 3},${51}`, fill: '#8a5a33' }, traySvg);
-      if (tr.grass) for (let i = 0; i < 8; i += 1) grassTuft(traySvg, x + 4 + i * 18, 44 + (i * 18) * 50 / 150, 0.8);
-      txt(traySvg, x + 75, 22, tr.name, 14, tr.grass ? '#3f7a43' : '#8f6a3c');
-      // the water running down
-      if (phase === 'pour') {
-        const n = 5;
-        for (let k = 0; k < n; k += 1) {
-          const f = ((t * 3 + k / n) % 1);
-          const wx = x + 10 + f * 140;
-          const wy = 36 + (wx - x) * 50 / 150;
-          el('ellipse', { cx: wx, cy: wy, rx: 7, ry: 3, fill: tr.grass ? '#9fc3e0' : '#9b7653', opacity: 0.9 }, traySvg);
-        }
-      }
-      // the cup at the low end
-      const cx = x + 148, cy = 108, cw = 44, ch = 56;
-      cup(traySvg, cx, cy, cw, ch);
-      if (t > 0) {
-        cupFill(traySvg, cx, cy, cw, ch, tr.water * t, tr.muddy).setAttribute('opacity', 0.85);
-        cupFill(traySvg, cx, cy, cw, ch, tr.silt * t, '#5e4630');
-      }
-      txt(traySvg, cx + cw / 2, 184, 'cup', 12, '#7a8a99');
-    });
+  /* ---------- Step 3: crush and mix in the bag ---------- */
+  const bagSvg = document.getElementById('bag-svg');
+  let bagState = 0;   // 0 whole, 1 crushed, 2 mixed
+  let bagBusy = false;
+  function drawBag(crush, mix) {
+    bagSvg.replaceChildren();
+    bg(bagSvg);
+    el('path', { d: 'M120,28 L320,28 L326,170 Q220,184 114,170 Z', fill: '#eef6fb', stroke: '#7a8a99', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, bagSvg);
+    el('line', { x1: 120, y1: 38, x2: 320, y2: 38, stroke: '#4f8fbf', 'stroke-width': 4 }, bagSvg);
+    if (mix > 0) {
+      const top = 168 - 70 * mix;
+      el('path', { d: `M${116 + (168 - top) * 0.04},${top} L${324 - (168 - top) * 0.04},${top} L326,170 Q220,184 114,170 Z`, fill: '#f6c9c3', opacity: 0.9 }, bagSvg);
+      for (let k = 0; k < 9; k += 1) el('circle', { cx: 135 + k * 21, cy: top + 6 + (k % 3) * 8, r: 3 + (k % 2) * 2, fill: '#ffffff', stroke: '#c8d6e0' }, bagSvg);
+    }
+    if (crush < 1) {
+      [[150, 70], [220, 76]].forEach(([x, y]) => {
+        const h = 70 * (1 - crush * 0.6);
+        el('use', { href: '#art-berry', x, y: y + (70 - h) + 30 * crush, width: 60 * (1 + crush * 0.4), height: h, opacity: 1 - crush * 0.7 }, bagSvg);
+      });
+    }
+    if (crush > 0) pulp(bagSvg, 220, 150, 30 + 60 * crush, 8 + 10 * crush);
+    txt(bagSvg, 220, 20, ['two whole strawberries', 'strawberry mush', 'mush + soapy salt water'][bagState], 14, '#a3471f');
   }
-  function pourTrays() {
-    if (trayBusy) return;
-    if (trayPoured) { say('tray-readout', 'Already poured! Press Start over to try again.'); return; }
-    trayBusy = true;
-    say('tray-readout', 'Pouring the same amount of water on both slopes...');
-    tween(2400, (t) => drawTrays(t, t < 1 ? 'pour' : 'done'), () => {
-      trayBusy = false;
-      trayPoured = true;
-      say('tray-readout', 'Tray A\'s cup is brown and muddy, with a thick layer of soil at the bottom. Tray B\'s cup is much clearer: the grass held most of its soil in place.');
+  function bagIntro() { say('bag-readout', 'Two strawberries in a sealed bag. Press Crush.'); }
+  document.getElementById('bag-crush').addEventListener('click', () => {
+    if (bagBusy) return;
+    if (bagState > 0) { say('bag-readout', 'Already crushed! Now add the soapy salt water.'); return; }
+    bagBusy = true;
+    say('bag-readout', 'Squish, squish, squish...');
+    tween(1800, (t) => drawBag(t, 0), () => {
+      bagState = 1; bagBusy = false; drawBag(1, 0);
+      say('bag-readout', 'Mush! Crushing tore open lots of the tough cell walls. Now add the soapy salt water.');
     });
-  }
-  document.getElementById('tray-pour').addEventListener('click', pourTrays);
-  document.getElementById('tray-reset').addEventListener('click', () => {
-    if (trayBusy) return;
-    trayPoured = false;
-    drawTrays(0, 'still');
-    say('tray-readout', 'Two slopes, the same soil, the same water. Only one has grass. Press Pour water.');
   });
-  drawTrays(0, 'still');
-  say('tray-readout', 'Two slopes, the same soil, the same water. Only one has grass. Press Pour water.');
+  document.getElementById('bag-mix').addEventListener('click', () => {
+    if (bagBusy) return;
+    if (bagState === 0) { say('bag-readout', 'Crush the strawberries first!'); return; }
+    if (bagState === 2) { say('bag-readout', 'Already mixed! Press Start over to try again.'); return; }
+    bagBusy = true;
+    say('bag-readout', 'Pouring in the soapy salt water and gently squishing...');
+    tween(1600, (t) => drawBag(1, t), () => {
+      bagState = 2; bagBusy = false; drawBag(1, 1);
+      say('bag-readout', 'The soap and salt get to work on the cells. Next, filter out the lumps.');
+    });
+  });
+  document.getElementById('bag-reset').addEventListener('click', () => {
+    if (bagBusy) return;
+    bagState = 0; drawBag(0, 0); bagIntro();
+  });
+  drawBag(0, 0);
+  bagIntro();
 
-  /* ---------- Step 4: sand, silt and clay ---------- */
-  const sizeSvg = document.getElementById('size-svg');
-  const SIZES = {
-    sand: { r: 54, x: 100, thing: 'a beach ball', color: '#e8c993', stroke: '#b08a4f',
-      text: 'Sand is the biggest. You can feel the gritty grains. Water and air drain through it fast, and its grains are heavy, so wind needs to blow hard to move them.' },
-    silt: { r: 7, x: 250, thing: 'a marble', color: '#c9a06a', stroke: '#8f6a3c',
-      text: 'Silt is medium-sized and feels smooth, like flour. It\'s light enough that wind and water carry it away easily. Much of the Dust Bowl\'s dust was fine particles like this.' },
-    clay: { r: 1.6, x: 370, thing: 'a grain of salt', color: '#7a5738', stroke: '#5e4630',
-      text: 'Clay is the tiniest. Its flat bits stick together and hold lots of water, so wet clay is sticky. When it dries out, the dust is very fine.' },
-  };
-  let sizePick = 'sand';
-  function drawSizes() {
-    sizeSvg.replaceChildren();
-    txt(sizeSvg, 220, 20, 'If a sand grain were as big as a beach ball...', 14, '#4f6f8f');
-    Object.entries(SIZES).forEach(([key, s]) => {
-      const on = key === sizePick;
-      if (on) el('rect', { x: s.x - 70, y: 30, width: 140, height: 158, rx: 14, fill: '#fff3c4', stroke: '#e2a33a', 'stroke-width': 2 }, sizeSvg);
-      el('circle', { cx: s.x, cy: 92, r: s.r, fill: s.color, stroke: s.stroke, 'stroke-width': s.r > 4 ? 2.5 : 0.8 }, sizeSvg);
-      if (s.r < 10) el('circle', { cx: s.x, cy: 92, r: 18, fill: 'none', stroke: '#c1552a', 'stroke-width': 2, 'stroke-dasharray': '4 4' }, sizeSvg);
-      txt(sizeSvg, s.x, 164, key[0].toUpperCase() + key.slice(1), 16, s.stroke);
-      txt(sizeSvg, s.x, 181, `= ${s.thing}`, 13, '#22301F');
-    });
-    say('size-readout', SIZES[sizePick].text);
+  /* ---------- Step 4: filter, pour cold alcohol, lift out the DNA ---------- */
+  const cupSvg = document.getElementById('cup-svg');
+  let cupState = 0;   // 0 mush in filter, 1 filtered, 2 alcohol + DNA, 3 lifted
+  let cupBusy = false;
+  const CUP = { x: 160, w: 120, top: 70, bot: 180 };
+  function strands(parent, t, y) {
+    // white, stringy DNA growing up from where the liquids meet
+    for (let k = 0; k < 6; k += 1) {
+      const x = CUP.x + 22 + k * 15;
+      const h = (16 + (k % 3) * 8) * t;
+      el('path', { d: `M${x},${y} q${-6 + (k % 2) * 12},${-h / 2} 0,${-h}`, fill: 'none', stroke: '#ffffff', 'stroke-width': 5, 'stroke-linecap': 'round' }, parent);
+      el('path', { d: `M${x},${y} q${-6 + (k % 2) * 12},${-h / 2} 0,${-h}`, fill: 'none', stroke: '#c8c8c8', 'stroke-width': 1.5, 'stroke-linecap': 'round' }, parent);
+    }
   }
-  ['sand', 'silt', 'clay'].forEach((key) => {
-    document.getElementById(`size-${key}`).addEventListener('click', () => {
-      sizePick = key;
-      ['sand', 'silt', 'clay'].forEach((k) => document.getElementById(`size-${k}`).setAttribute('aria-pressed', String(k === key)));
-      drawSizes();
-    });
+  function drawCup(filterT, pourT, liftT) {
+    cupSvg.replaceChildren();
+    bg(cupSvg);
+    const liquidTop = CUP.bot - 50 * filterT;
+    if (filterT > 0) el('rect', { x: CUP.x + 3, y: liquidTop, width: CUP.w - 6, height: Math.max(0, CUP.bot - liquidTop - 2), fill: '#f3b4ae' }, cupSvg);
+    if (pourT > 0) {
+      const alcTop = liquidTop - 40 * pourT;
+      el('rect', { x: CUP.x + 3, y: alcTop, width: CUP.w - 6, height: liquidTop - alcTop, fill: '#ffffff' }, cupSvg);
+      el('line', { x1: CUP.x + 3, y1: alcTop, x2: CUP.x + CUP.w - 3, y2: alcTop, stroke: '#9db8d3', 'stroke-width': 2 }, cupSvg);
+      if (liftT < 1) strands(cupSvg, Math.max(0, (pourT - 0.3) / 0.7) * (1 - liftT), liquidTop);
+      txt(cupSvg, 300, alcTop + 16, 'cold alcohol', 12, '#4f6f8f', 'start');
+    }
+    if (filterT > 0) txt(cupSvg, 300, CUP.bot - 16, 'strawberry liquid', 12, '#c1552a', 'start');
+    el('path', { d: `M${CUP.x},${CUP.top} L${CUP.x + 4},${CUP.bot} L${CUP.x + CUP.w - 4},${CUP.bot} L${CUP.x + CUP.w},${CUP.top}`, fill: 'none', stroke: '#22301F', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, cupSvg);
+    if (pourT === 0) {
+      // the coffee filter (a cone) sitting in the cup, with mush in it
+      el('path', { d: 'M140,14 Q220,4 300,14 L232,92 L208,92 Z', fill: '#fbf3e3', stroke: '#c9a06a', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, cupSvg);
+      pulp(cupSvg, 220, 28 + 22 * filterT, 52 - 16 * filterT, 9);
+      if (filterT > 0 && filterT < 1) [0, 1, 2].forEach((k) => {
+        const f = (filterT * 4 + k / 3) % 1;
+        el('ellipse', { cx: 220, cy: 96 + f * (liquidTop - 96), rx: 3, ry: 4.5, fill: '#e07f76' }, cupSvg);
+      });
+      txt(cupSvg, 340, 30, 'coffee filter', 12, '#a98b4f', 'start');
+    }
+    if (liftT > 0) {
+      // the stirrer lifts a white glob out of the cup
+      const y = 120 - 90 * liftT;
+      el('line', { x1: 250 + 60 * liftT, y1: y - 70, x2: 222, y2: y, stroke: '#c9a06a', 'stroke-width': 6, 'stroke-linecap': 'round' }, cupSvg);
+      el('path', { d: `M210,${y} q6,14 14,2 q8,16 14,-2 q4,-14 -10,-10 q-12,-6 -18,10 Z`, fill: '#ffffff', stroke: '#bdbdbd', 'stroke-width': 2 }, cupSvg);
+      if (liftT === 1) txt(cupSvg, 160, y + 6, 'DNA!', 18, '#c1552a', 'end');
+    } else if (pourT === 1) {
+      txt(cupSvg, CUP.x - 8, 112, 'DNA!', 18, '#c1552a', 'end');
+      el('line', { x1: CUP.x - 4, y1: 108, x2: CUP.x + 20, y2: 118, stroke: '#c1552a', 'stroke-width': 2 }, cupSvg);
+    }
+  }
+  function cupIntro() { say('cup-readout', 'The strawberry mush is sitting in a coffee filter over a clear cup. Press Filter.'); }
+  function cupStep(need, ms, frame, after, busyMsg) {
+    if (cupBusy) return;
+    if (cupState < need) { say('cup-readout', ['Press Filter first!', 'Pour in the cold alcohol first!', ''][cupState]); return; }
+    if (cupState > need) { say('cup-readout', 'Already done! Press Start over to try again.'); return; }
+    cupBusy = true;
+    say('cup-readout', busyMsg);
+    tween(ms, frame, () => { cupBusy = false; cupState = need + 1; after(); });
+  }
+  document.getElementById('cup-filter').addEventListener('click', () => cupStep(0, 2200, (t) => drawCup(t, 0, 0), () => {
+    drawCup(1, 0, 0);
+    say('cup-readout', 'The lumps stay in the filter. The pink liquid that drips through has the DNA in it, but it\'s dissolved, so you can\'t see it yet.');
+  }, 'Drip, drip...'));
+  document.getElementById('cup-pour').addEventListener('click', () => cupStep(1, 2600, (t) => drawCup(1, t, 0), () => {
+    drawCup(1, 1, 0);
+    say('cup-readout', 'Look where the two liquids meet! White, cloudy strings appear and float up into the alcohol. That\'s DNA!');
+  }, 'Slowly pouring the cold alcohol down the side of the cup...'));
+  document.getElementById('cup-lift').addEventListener('click', () => cupStep(2, 1800, (t) => drawCup(1, 1, t), () => {
+    drawCup(1, 1, 1);
+    say('cup-readout', 'Twirl the stirrer and lift: the DNA comes out as a slimy, stringy glob. You can see it with your own eyes!');
+  }, 'Twirling the stirrer...'));
+  document.getElementById('cup-reset').addEventListener('click', () => {
+    if (cupBusy) return;
+    cupState = 0; drawCup(0, 0, 0); cupIntro();
   });
-  drawSizes();
+  drawCup(0, 0, 0);
+  cupIntro();
 
-  /* ---------- Step 5: wind vs. soil tug-of-war ---------- */
-  const windSvg = document.getElementById('wind-svg');
-  const slider = document.getElementById('wind-slider');
-  const soil = { wet: false, grass: false };
-  const GROUND_Y = 132;
-  let grains = [];
-  let loop = null;
-  let blown = 0;
-  function holdStrength() { return 2 + (soil.wet ? 3 : 0) + (soil.grass ? 5 : 0); }
-  function resetGrains() {
-    grains = [];
-    for (let i = 0; i < 46; i += 1) grains.push({ x: 20 + i * 9 + (i % 3), y: GROUND_Y - 2 - (i % 2) * 3, vx: 0, vy: 0, flying: false, r: 2.6 + (i % 3) * 0.7 });
-  }
-  function drawWind() {
-    windSvg.replaceChildren();
-    const push = Number(slider.value);
-    el('rect', { x: 0, y: 0, width: 440, height: 190, fill: push > holdStrength() ? '#e9dcc6' : '#e6f1f8' }, windSvg);
-    el('rect', { x: 0, y: GROUND_Y, width: 440, height: 190 - GROUND_Y, fill: soil.wet ? '#6e4a2a' : '#c9a06a' }, windSvg);
-    if (soil.grass) {
-      for (let x = 0; x < 440; x += 16) grassTuft(windSvg, x, GROUND_Y + 2, 0.9);
-      for (let x = 10; x < 440; x += 40) el('path', { d: `M${x},${GROUND_Y + 4} q-6,18 2,30 M${x},${GROUND_Y + 16} q10,8 14,20`, stroke: '#e9d8a6', 'stroke-width': 2, fill: 'none' }, windSvg);
+  /* ---------- Step 6: salt, alcohol, and DNA's negative charges ---------- */
+  const clumpSvg = document.getElementById('clump-svg');
+  const clump = { salt: false, alcohol: false };
+  const STRANDS = [[60, 118], [120, 152], [200, 112], [270, 150], [330, 116]];
+  function drawClump() {
+    clumpSvg.replaceChildren();
+    bg(clumpSvg);
+    const top = 30, bot = 182, waterTop = clump.alcohol ? 96 : top + 8;
+    el('rect', { x: 20, y: waterTop, width: 400, height: bot - waterTop, fill: '#f6d5d0' }, clumpSvg);
+    if (clump.alcohol) {
+      el('rect', { x: 20, y: top + 8, width: 400, height: waterTop - top - 8, fill: '#ffffff' }, clumpSvg);
+      el('line', { x1: 20, y1: waterTop, x2: 420, y2: waterTop, stroke: '#9db8d3', 'stroke-width': 2 }, clumpSvg);
+      txt(clumpSvg, 410, 58, 'alcohol', 12, '#4f6f8f', 'end');
     }
-    grains.forEach((g) => el('circle', { cx: g.x, cy: g.y, r: g.r, fill: soil.wet ? '#5e4630' : '#a77d4a' }, windSvg));
-    // wind arrows: as many as the wind is strong
-    for (let i = 0; i < Math.ceil(push / 2); i += 1) {
-      const y = 34 + i * 18;
-      const len = 40 + push * 9;
-      el('path', { d: `M14,${y} q${len / 4},-8 ${len / 2},0 t${len / 2},0`, fill: 'none', stroke: '#7a8a99', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, windSvg);
-      el('polygon', { points: `${18 + len},${y} ${8 + len},${y - 6} ${8 + len},${y + 6}`, fill: '#7a8a99' }, windSvg);
-    }
-    // the tug-of-war meter
-    const mx = 250, my = 30;
-    txt(windSvg, mx, my, `Wind push: ${push}`, 14, '#4f6f8f', 'start');
-    txt(windSvg, mx, my + 20, `Soil hold: ${holdStrength()}`, 14, '#3f7a43', 'start');
-    txt(windSvg, mx, my + 42, push > holdStrength() ? 'Push wins: soil blows away!' : 'Hold wins: soil stays put.', 14, push > holdStrength() ? '#c1552a' : '#3f7a43', 'start');
-    txt(windSvg, 430, 182, `Soil blown away: ${blown}`, 12, '#22301F', 'end');
-  }
-  function stepWind() {
-    if (windSvg.getClientRects().length === 0) { loop = null; return; }   // step not on screen: pause
-    const push = Number(slider.value);
-    const blowing = push > holdStrength();
-    grains.forEach((g) => {
-      if (!g.flying && blowing && Math.random() < 0.02 * (push - holdStrength())) {
-        g.flying = true;
-        g.vx = 1.2 + push * 0.35 + Math.random();
-        g.vy = -(0.6 + Math.random() * 1.2);
+    txt(clumpSvg, 410, 176, 'water', 12, '#c1552a', 'end');
+    const together = clump.salt && clump.alcohol;
+    if (together) {
+      // the strands bundle into one white clump that floats up into the alcohol
+      for (let k = 0; k < 5; k += 1) el('path', { d: `M${170 + k * 6},${96} q20,${-20 - k * 4} 40,0 t40,0 t20,-10`, fill: 'none', stroke: '#ffffff', 'stroke-width': 6, 'stroke-linecap': 'round' }, clumpSvg);
+      for (let k = 0; k < 5; k += 1) el('path', { d: `M${170 + k * 6},${96} q20,${-20 - k * 4} 40,0 t40,0 t20,-10`, fill: 'none', stroke: '#b8b8b8', 'stroke-width': 1.5 }, clumpSvg);
+      txt(clumpSvg, 230, 44, 'a white clump of DNA you can see!', 14, '#c1552a');
+    } else {
+      STRANDS.forEach(([x, y]) => {
+        const yy = clump.alcohol ? y + 10 : y;
+        el('path', { d: `M${x},${yy} q12,-14 24,0 t24,0 t24,0`, fill: 'none', stroke: '#9a9a9a', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.7 }, clumpSvg);
+        [0, 24, 48].forEach((dx) => {
+          const cx = x + dx + 6, cy = yy - 10;
+          if (clump.salt) {
+            el('circle', { cx, cy, r: 6, fill: '#e3a83b', stroke: '#22301F', 'stroke-width': 1 }, clumpSvg);
+            txt(clumpSvg, cx, cy + 4, '+', 11, '#22301F');
+          } else {
+            el('circle', { cx, cy, r: 6, fill: '#ffffff', stroke: '#c1552a', 'stroke-width': 1.5 }, clumpSvg);
+            txt(clumpSvg, cx, cy + 4, '−', 12, '#c1552a');
+          }
+        });
+      });
+      if (!clump.salt) {
+        // the strands push each other apart
+        [[150, 118], [290, 118]].forEach(([x, y]) => el('path', { d: `M${x - 16},${y} h32 M${x - 10},${y - 5} l-6,5 l6,5 M${x + 10},${y - 5} l6,5 l-6,5`, fill: 'none', stroke: '#c1552a', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, clumpSvg));
       }
-      if (g.flying) {
-        g.x += g.vx * SPEED;
-        g.y += g.vy * SPEED;
-        g.vy += 0.02;
-        if (g.x > 445 || g.y < -5) {
-          blown += 1;
-          g.x = -5 - Math.random() * 40;   // a new grain drifts in from upwind, so the strip never runs out
-          g.y = GROUND_Y - 2;
-          g.flying = false;
-        }
-      }
-    });
-    drawWind();
-    if (grains.some((g) => g.flying) || blowing) loop = requestAnimationFrame(stepWind);
-    else loop = null;
-  }
-  function windChanged() {
-    const push = Number(slider.value);
-    const hold = holdStrength();
-    const what = `${soil.wet ? 'wet' : 'dry'} soil${soil.grass ? ' with grass on it' : ', bare'}`;
-    say('wind-readout', push > hold
-      ? `The wind (${push}) is stronger than what holds this ${what} (${hold}). The soil blows away!`
-      : `This ${what} holds on with a strength of ${hold}. The wind (${push}) isn't strong enough to move it.`);
-    if (reduceMotion) {
-      if (push > hold) grains.forEach((g, i) => { if (i % 3 === 0) { g.y = 60 + (i % 5) * 8; g.x = 120 + i * 6; } });
-      else resetGrains();
-      drawWind();
-      return;
     }
-    if (!loop) loop = requestAnimationFrame(stepWind);
+    // a few loose ions from the salt
+    if (clump.salt) {
+      [[40, 170], [180, 172], [380, 160]].forEach(([x, y]) => {
+        el('circle', { cx: x, cy: y, r: 6, fill: '#6fa86f', stroke: '#22301F', 'stroke-width': 1 }, clumpSvg);
+        txt(clumpSvg, x, y + 4, '−', 11, '#ffffff');
+      });
+    }
+    let s;
+    if (!clump.salt && !clump.alcohol) s = 'DNA strands are dissolved in the water, too thin to see. Their negative charges (−) push them away from each other.';
+    else if (clump.salt && !clump.alcohol) s = 'Salt splits into sodium (+) and chloride (−) ions. The positive sodium ions cover DNA\'s negative charges, so the strands stop pushing apart. But the DNA is still dissolved in water.';
+    else if (!clump.salt && clump.alcohol) s = 'The alcohol is there, but without salt, DNA\'s negative charges still push the strands apart. Only a little DNA clumps together.';
+    else s = 'Salt covered the charges, and DNA can\'t stay dissolved in alcohol. The strands come out of the liquid and clump together: you can see them!';
+    say('clump-readout', s);
   }
-  slider.addEventListener('input', windChanged);
-  [['wind-less', -1], ['wind-more', 1]].forEach(([id, d]) => {
-    document.getElementById(id).addEventListener('click', () => {
-      slider.value = Math.min(10, Math.max(0, Number(slider.value) + d));
-      windChanged();
-    });
-  });
-  [['wet', 'soil-wet'], ['grass', 'soil-grass']].forEach(([key, id]) => {
+  [['salt', 'clump-salt'], ['alcohol', 'clump-alcohol']].forEach(([key, id]) => {
     document.getElementById(id).addEventListener('click', (e) => {
-      soil[key] = !soil[key];
-      e.currentTarget.setAttribute('aria-pressed', String(soil[key]));
-      windChanged();
+      clump[key] = !clump[key];
+      e.currentTarget.setAttribute('aria-pressed', String(clump[key]));
+      drawClump();
     });
   });
-  resetGrains();
-  drawWind();
-  windChanged();
+  drawClump();
 
-  /* ---------- Step 8: protect your field ---------- */
-  const farmSvg = document.getElementById('farm-svg');
-  const PRACTICES = { cover: 6, notill: 4, season: 3, trees: 4 };   // grams of soil each one saves (made-up numbers)
-  const farm = { cover: false, notill: false, season: false, trees: false };
-  function drawFarm() {
-    farmSvg.replaceChildren();
-    const loss = 20 - Object.keys(farm).reduce((sum, k) => sum + (farm[k] ? PRACTICES[k] : 0), 0);
-    const dusty = loss / 20;
-    el('rect', { x: 0, y: 0, width: 440, height: 190, fill: dusty > 0.5 ? '#d9c3a0' : '#e6f1f8' }, farmSvg);
-    el('rect', { x: 0, y: 120, width: 440, height: 70, fill: farm.cover || farm.season ? '#7a5a33' : '#b48a58' }, farmSvg);
-    if (!farm.notill) for (let y = 128; y < 190; y += 10) el('line', { x1: 0, y1: y, x2: 440, y2: y, stroke: '#8f6a3c', 'stroke-width': 2 }, farmSvg);
-    else for (let x = 8; x < 440; x += 12) el('path', { d: `M${x},${126 + (x % 3) * 18} l-3,-8 M${x + 4},${126 + (x % 3) * 18} l3,-7`, stroke: '#d8c08a', 'stroke-width': 2 }, farmSvg);
-    if (farm.cover) for (let x = 60; x < 440; x += 22) grassTuft(farmSvg, x, 124, 0.9);
-    if (farm.season) for (let x = 70; x < 440; x += 34) grassTuft(farmSvg, x, 150, 0.7);
-    if (farm.trees) for (let i = 0; i < 3; i += 1) el('use', { href: '#art-tree', x: 2 + i * 18, y: 50, width: 40, height: 72 }, farmSvg);
-    // wind and the dust it lifts
-    const g = el('g', { class: 'anim-drift' }, farmSvg);
-    const clouds = Math.round(dusty * 6);
-    for (let i = 0; i < clouds; i += 1) {
-      const cx = 120 + i * 50, cy = 96 - (i % 2) * 26;
-      [[0, 0, 20], [18, -8, 22], [36, 0, 18]].forEach(([dx, dy, r]) => el('circle', { cx: cx + dx, cy: cy + dy, r: r * (0.6 + dusty * 0.6), fill: '#8a6a4a', opacity: 0.75 }, g));
-    }
-    const windLen = farm.trees ? 40 : 90;
-    [36, 58].forEach((y) => {
-      el('path', { d: `M${farm.trees ? 70 : 10},${y} q${windLen / 4},-8 ${windLen / 2},0 t${windLen / 2},0`, fill: 'none', stroke: '#7a8a99', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, farmSvg);
+  /* ---------- Step 7: build the other side of the ladder ---------- */
+  const pairSvg = document.getElementById('pair-svg');
+  const TOP = 'ATGCCGTA';
+  let built = '';
+  function drawPair(glowWrong) {
+    pairSvg.replaceChildren();
+    bg(pairSvg);
+    const x0 = 44, w = 44, yTop = 44, yMid = 96, yBot = 148;
+    el('line', { x1: x0 - 6, y1: yTop - 10, x2: x0 + w * TOP.length + 6, y2: yTop - 10, stroke: '#22301F', 'stroke-width': 6, 'stroke-linecap': 'round' }, pairSvg);
+    el('line', { x1: x0 - 6, y1: yBot + 10, x2: x0 + w * TOP.length + 6, y2: yBot + 10, stroke: '#22301F', 'stroke-width': 6, 'stroke-linecap': 'round' }, pairSvg);
+    TOP.split('').forEach((b, i) => {
+      const x = x0 + w * i + w / 2;
+      el('rect', { x: x - 13, y: yTop - 6, width: 26, height: yMid - yTop + 4, rx: 5, fill: BASE_COL[b] }, pairSvg);
+      txt(pairSvg, x, yTop + 22, b, 18, '#ffffff');
+      if (i < built.length) {
+        el('rect', { x: x - 13, y: yMid + 2, width: 26, height: yBot - yMid + 4, rx: 5, fill: BASE_COL[built[i]] }, pairSvg);
+        txt(pairSvg, x, yBot - 10, built[i], 18, '#ffffff');
+      } else {
+        el('rect', { x: x - 13, y: yMid + 2, width: 26, height: yBot - yMid + 4, rx: 5, fill: '#ffffff', stroke: i === built.length ? (glowWrong ? '#c1552a' : '#e3a83b') : '#d8d0c2', 'stroke-width': i === built.length ? 3.5 : 2, 'stroke-dasharray': '5 4' }, pairSvg);
+        if (i === built.length) txt(pairSvg, x, yBot - 10, '?', 18, glowWrong ? '#c1552a' : '#c1801e');
+      }
     });
-    // the dust meter
-    el('rect', { x: 290, y: 12, width: 140, height: 16, rx: 8, fill: '#ffffff', stroke: '#b9b1a3' }, farmSvg);
-    el('rect', { x: 290, y: 12, width: Math.max(8, 140 * dusty), height: 16, rx: 8, fill: '#a77d4a' }, farmSvg);
-    txt(farmSvg, 360, 44, `Soil lost: ${loss} of 20 grams`, 13, '#22301F');
-    const saved = Math.round(((20 - loss) / 20) * 100);
-    say('farm-readout', loss === 20
-      ? 'A bare, plowed field in strong wind: it loses all 20 grams of soil in our made-up test. Turn on some protections!'
-      : `Now the field loses ${loss} of 20 grams: that's ${saved}% less erosion.${loss <= 5 ? ' Your field is well protected!' : ''}`);
+    txt(pairSvg, 220, 184, built.length === TOP.length ? 'Done! Every base has its partner.' : 'A pairs with T  ·  G pairs with C', 13, '#5e6b5a');
   }
-  Object.keys(farm).forEach((key) => {
-    document.getElementById(`farm-${key}`).addEventListener('click', (e) => {
-      farm[key] = !farm[key];
-      e.currentTarget.setAttribute('aria-pressed', String(farm[key]));
-      drawFarm();
+  ['A', 'T', 'G', 'C'].forEach((b) => {
+    document.getElementById(`pair-${b}`).addEventListener('click', () => {
+      if (built.length === TOP.length) { say('pair-readout', 'All done! Press Start over to build it again.'); return; }
+      const want = PAIR[TOP[built.length]];
+      if (b === want) {
+        built += b;
+        drawPair(false);
+        say('pair-readout', built.length === TOP.length
+          ? `You built the other side: ${built}. A always pairs with T, and G always pairs with C!`
+          : `Yes! ${TOP[built.length - 1]} pairs with ${b}. Next one...`);
+      } else {
+        drawPair(true);
+        say('pair-readout', `Not quite. ${b} doesn't pair with ${TOP[built.length]}. Remember: A pairs with T, and G pairs with C.`);
+      }
     });
   });
-  drawFarm();
+  document.getElementById('pair-reset').addEventListener('click', () => {
+    built = '';
+    drawPair(false);
+    say('pair-readout', 'The glowing spot needs a partner for the base above it. Tap A, T, G or C.');
+  });
+  drawPair(false);
+  say('pair-readout', 'The glowing spot needs a partner for the base above it. Tap A, T, G or C.');
 
-  /* ---------- Step 11: your code, as a picture ---------- */
+  /* ---------- Step 10: your code, as a picture ---------- */
   const runSvg = document.getElementById('run-svg');
   const runScene = document.getElementById('run-scene');
-  function drawRun(v) {
+  function drawRun(dna, counts) {
     runSvg.replaceChildren();
-    el('rect', { x: 0, y: 0, width: 440, height: 190, fill: '#faf6ee' }, runSvg);
-    if (!v) {
-      txt(runSvg, 220, 100, 'Press Run to see the soil from each tray', 15, '#7a8a99');
+    bg(runSvg);
+    if (!dna) {
+      txt(runSvg, 220, 100, 'Press Run to draw your DNA', 15, '#7a8a99');
       return;
     }
-    const top = Math.max(20, v.bare_soil_loss, v.grass_soil_loss);
-    [[40, v.bare_soil_loss, 'Bare tray', '#8f6a3c'], [150, v.grass_soil_loss, 'Grassy tray', '#3f7a43']].forEach(([x, grams, name, col]) => {
-      cup(runSvg, x, 40, 70, 100);
-      if (grams > 0) cupFill(runSvg, x, 40, 70, 100, Math.min(1, grams / top) * 0.92, '#6e4a2a');
-      txt(runSvg, x + 35, 30, `${grams} g`, 15, '#22301F');
-      txt(runSvg, x + 35, 162, name, 13, col);
+    // the sequence, as colored blocks
+    const shown = dna.slice(0, 24);
+    const per = 12, step = 30;
+    shown.split('').forEach((b, i) => {
+      const row = Math.floor(i / per), inRow = Math.min(per, shown.length - row * per);
+      const x = 220 - (inRow * step) / 2 + (i % per) * step + 2, y = 8 + row * 32;
+      el('rect', { x, y, width: 26, height: 28, rx: 5, fill: BASE_COL[b] || '#bdbdbd' }, runSvg);
+      txt(runSvg, x + 13, y + 20, b, 15, '#ffffff');
     });
-    // percent bar
-    const pct = Math.max(0, Math.min(100, v.percent_reduction));
-    txt(runSvg, 340, 50, 'Erosion prevented', 14, '#22301F');
-    el('rect', { x: 300, y: 60, width: 80, height: 100, rx: 8, fill: '#ffffff', stroke: '#b9b1a3', 'stroke-width': 2 }, runSvg);
-    el('rect', { x: 300, y: 60 + 100 - pct, width: 80, height: pct, rx: 8, fill: '#6fa86f' }, runSvg);
-    txt(runSvg, 340, 178, `${Math.round(v.percent_reduction * 100) / 100}%`, 18, '#3f7a43');
+    if (dna.length > 24) txt(runSvg, 432, 66, '…', 18, '#5e6b5a', 'end');
+    // a bar for each base
+    const max = Math.max(1, ...Object.values(counts));
+    ['A', 'T', 'G', 'C'].forEach((b, i) => {
+      const x = 90 + i * 72, base = 168, h = (counts[b] / max) * 84;
+      el('rect', { x, y: base - h, width: 46, height: Math.max(h, 1), rx: 6, fill: BASE_COL[b] }, runSvg);
+      txt(runSvg, x + 23, base - h - 5, String(counts[b]), 14, '#22301F');
+      txt(runSvg, x + 23, base + 16, b, 14, BASE_COL[b]);
+    });
+    el('line', { x1: 80, y1: 168, x2: 370, y2: 168, stroke: '#7a5738', 'stroke-width': 2 }, runSvg);
   }
   drawRun(null);
   document.getElementById('run-code-btn').addEventListener('click', () => {
-    const v = runModel(document.getElementById('mission-code').value);
+    const code = document.getElementById('mission-code').value;
+    const v = runModel(code);
     const readout = document.getElementById('run-readout');
-    if (typeof v.bare_soil_loss !== 'number' || typeof v.grass_soil_loss !== 'number' || typeof v.percent_reduction !== 'number') {
-      readout.textContent = 'The picture needs numbers in bare_soil_loss, grass_soil_loss and percent_reduction. Check those lines.';
+    if (typeof v.dna !== 'string' || !v.dna.length) {
+      readout.textContent = 'The picture needs a DNA string, like dna = "ATGCCGTA". Check the first line.';
       return;
     }
-    drawRun(v);
-    const pct = Math.round(v.percent_reduction * 100) / 100;
-    readout.textContent = pct >= 75
-      ? `The grassy tray lost ${v.grass_soil_loss} g instead of ${v.bare_soil_loss} g: ${pct}% less erosion. Great protection!`
-      : `The grassy tray lost ${v.grass_soil_loss} g instead of ${v.bare_soil_loss} g: ${pct}% less erosion.`;
+    const counts = { A: countOf(v.dna, 'A'), T: countOf(v.dna, 'T'), G: countOf(v.dna, 'G'), C: countOf(v.dna, 'C') };
+    drawRun(v.dna, counts);
+    const other = v.dna.length - counts.A - counts.T - counts.G - counts.C;
+    const max = Math.max(counts.A, counts.T, counts.G, counts.C);
+    const top = ['A', 'T', 'G', 'C'].filter((b) => counts[b] === max);
+    let s = top.length > 1 ? `It's a tie! ${top.join(', ')} each appear ${max} times.` : `The most common base is ${top[0]}, with ${max}.`;
+    s += ` The sequence is ${v.dna.length} letters long.`;
+    if (other > 0) s += ` (${other} letter${other > 1 ? 's are' : ' is'} not A, T, G or C. Real DNA only uses those four!)`;
+    readout.textContent = s;
     runScene.classList.remove('is-updated');
     void runScene.offsetWidth; // restart the little "updated" flash
     runScene.classList.add('is-updated');
   });
-  /* ---------- Step 7: slake test (drop two dry crumbs into water) ---------- */
-  const slakeSvg = document.getElementById('slake-svg');
-  // A crumb is a little cluster of grains (fixed offsets so it looks the same every time).
-  const CRUMB = [[0, 0, 6], [-9, -4, 5], [8, -6, 5.5], [-5, 8, 5], [7, 7, 5], [-13, 5, 4], [13, 1, 4], [0, -11, 4.5], [-6, -12, 3.5], [10, -13, 3.5], [3, 13, 4], [-11, -9, 3.5], [14, -5, 3]];
-  const JARS = [
-    { x: 40, name: 'Grassland crumb', col: '#3f7a43', breaks: false },
-    { x: 250, name: 'Plowed crumb', col: '#8f6a3c', breaks: true },
-  ];
-  let slakeDone = false;
-  let slakeBusy = false;
-  function drawSlake(t) {
-    slakeSvg.replaceChildren();
-    el('rect', { x: 0, y: 0, width: 440, height: 190, fill: '#faf6ee' }, slakeSvg);
-    JARS.forEach((j) => {
-      const w = 150, top = 58, bottom = 162;
-      // water, then cloudiness from loose grains
-      el('rect', { x: j.x, y: top + 10, width: w, height: bottom - top - 10, fill: '#cfe8f7' }, slakeSvg);
-      const fallT = Math.min(1, t / 0.3);
-      const breakT = Math.max(0, (t - 0.3) / 0.7);
-      if (j.breaks && breakT > 0) el('rect', { x: j.x, y: top + 10, width: w, height: bottom - top - 10, fill: '#a77d4a', opacity: 0.35 * breakT }, slakeSvg);
-      const cx = j.x + w / 2;
-      const cy = 30 + fallT * (bottom - 16 - 30);
-      CRUMB.forEach(([dx, dy, r], i) => {
-        let gx = cx + dx, gy = cy + dy;
-        if (j.breaks && breakT > 0) {
-          // grains drift apart and settle across the bottom
-          const tx = j.x + 14 + ((i * 47) % (w - 28));
-          const ty = bottom - 3 - (i % 3) * 4;
-          gx += (tx - gx) * breakT;
-          gy += (ty - gy) * breakT;
-        }
-        el('circle', { cx: gx, cy: gy, r, fill: '#a77d4a', stroke: '#5e4630', 'stroke-width': 1 }, slakeSvg);
-      });
-      if (!j.breaks) {
-        // roots and glue keep the crumb together
-        el('path', { d: `M${cx - 14},${cy - 6} C${cx - 4},${cy + 6} ${cx + 4},${cy - 10} ${cx + 15},${cy + 2}`, fill: 'none', stroke: '#e9d8a6', 'stroke-width': 2 }, slakeSvg);
-        el('path', { d: `M${cx - 10},${cy + 10} C${cx},${cy} ${cx + 6},${cy + 14} ${cx + 13},${cy + 6}`, fill: 'none', stroke: '#ffffff', 'stroke-width': 1.5 }, slakeSvg);
-      }
-      // the jar
-      el('path', { d: `M${j.x},${top} L${j.x},${bottom} Q${j.x},${bottom + 8} ${j.x + 10},${bottom + 8} L${j.x + w - 10},${bottom + 8} Q${j.x + w},${bottom + 8} ${j.x + w},${bottom} L${j.x + w},${top}`, fill: 'none', stroke: '#22301F', 'stroke-width': 2.5 }, slakeSvg);
-      txt(slakeSvg, cx, 186, j.name, 14, j.col);
-    });
-  }
-  function slakeIntro() {
-    say('slake-readout', 'Two dry crumbs: one from grassland that was never plowed, and one from a plowed field. Press Drop them in.');
-  }
-  document.getElementById('slake-drop').addEventListener('click', () => {
-    if (slakeBusy) return;
-    if (slakeDone) { say('slake-readout', 'Already dropped! Press Start over to try again.'); return; }
-    slakeBusy = true;
-    say('slake-readout', 'Splash! Watch the two crumbs...');
-    tween(3200, drawSlake, () => {
-      slakeBusy = false;
-      slakeDone = true;
-      say('slake-readout', 'The grassland crumb held together: roots, fungi threads and glue kept its grains stuck. The plowed crumb fell apart and clouded the water. Loose grains like these are easy for wind and water to carry away.');
-    });
-  });
-  document.getElementById('slake-reset').addEventListener('click', () => {
-    if (slakeBusy) return;
-    slakeDone = false;
-    drawSlake(0);
-    slakeIntro();
-  });
-  drawSlake(0);
-  slakeIntro();
-
-  /* ---------- Step 12: the drought simulation, as a bar graph ---------- */
-  const simSvg = document.getElementById('sim-svg');
-  const simScene = document.getElementById('sim-scene');
-  function drawSim(rows, start) {
-    simSvg.replaceChildren();
-    el('rect', { x: 0, y: 0, width: 440, height: 190, fill: '#faf6ee' }, simSvg);
-    if (!rows) {
-      txt(simSvg, 220, 100, 'Press Run to draw the graph', 15, '#7a8a99');
-      return;
-    }
-    const base = 158, maxH = 118;
-    const top = Math.max(start, ...rows.map((r) => r.soil), 1);
-    el('line', { x1: 30, y1: base, x2: 430, y2: base, stroke: '#7a5738', 'stroke-width': 2 }, simSvg);
-    const n = rows.length;
-    const slot = 400 / n;
-    const bw = Math.min(36, slot * 0.7);
-    rows.forEach((r, i) => {
-      const cx = 30 + slot * (i + 0.5);
-      const h = Math.max(0, r.soil) / top * maxH;
-      if (h > 0) {
-        el('rect', { x: cx - bw / 2, y: base - h, width: bw, height: h, rx: 4, fill: '#8a5a33' }, simSvg);
-        el('rect', { x: cx - bw / 2, y: base - h, width: bw, height: Math.min(6, h), rx: 3, fill: '#6fa86f' }, simSvg);
-      }
-      txt(simSvg, cx, base - h - 6, `${r.soil}`, 13, r.soil <= 0 ? '#c1552a' : '#22301F');
-      txt(simSvg, cx, base + 16, `${r.year}`, 12, '#5e6b5a');
-    });
-    txt(simSvg, 230, 186, 'Year', 13, '#5e6b5a');
-    txt(simSvg, 30, 16, 'Topsoil left (cm)', 13, '#5e4630', 'start');
-  }
-  drawSim(null);
-  document.getElementById('sim-run-btn').addEventListener('click', () => {
-    const code = document.getElementById('sim-code').value;
-    const out = runOutput(code);
-    const startMatch = code.match(/^\s*topsoil\s*=\s*(-?\d+(?:\.\d+)?)\s*$/m);
-    const start = startMatch ? Number(startMatch[1]) : 30;
-    const rows = out.split('\n').map((line) => {
-      const nums = line.match(/-?\d+(?:\.\d+)?/g);
-      return nums && nums.length >= 2 ? { year: Number(nums[0]), soil: Number(nums[nums.length - 1]) } : null;
-    }).filter(Boolean).slice(0, 12);
-    const readout = document.getElementById('sim-readout');
-    if (!rows.length) {
-      drawSim(null);
-      readout.textContent = 'The graph needs printed lines like "Year 1 topsoil: 29 cm". Check the print line.';
-      return;
-    }
-    drawSim(rows, start);
-    const last = rows[rows.length - 1];
-    const goneAt = rows.find((r) => r.soil <= 0);
-    if (goneAt) {
-      readout.textContent = `The topsoil runs out in year ${goneAt.year}. (A negative number means the model forgot that soil can't go below zero!)`;
-    } else {
-      readout.textContent = `After ${rows.length} years, ${last.soil} cm of topsoil is left out of ${start} cm.`;
-    }
-    simScene.classList.remove('is-updated');
-    void simScene.offsetWidth;
-    simScene.classList.add('is-updated');
-  });
+  void runOutput;
 })();

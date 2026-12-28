@@ -1,0 +1,82 @@
+/* Mission 8 only: the observation list, the refractive index cards and the "refraction in real life" cards. */
+
+.m7-list {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.55;
+}
+
+.ri-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.ri-card {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-top: 6px solid var(--ri);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.ri-name {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.ri-num {
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1.1;
+  color: var(--ri);
+}
+
+.ri-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.practice-card {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.practice-card svg {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.practice-card h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.practice-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
