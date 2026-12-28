@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mission 3 | Why Do We Shiver?</title>
     <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
-    <link rel="stylesheet" href="../../style.css?v=20261227d" />
-    <link rel="stylesheet" href="../../assets/animations.css?v=20261227d" /> <!-- animations: delete this line + the script below to turn off -->
+    <link rel="stylesheet" href="../../style.css?v=20261227e" />
+    <link rel="stylesheet" href="../../assets/animations.css?v=20261227e" /> <!-- animations: delete this line + the script below to turn off -->
   </head>
   <body>
     <div class="site-header">
@@ -48,21 +48,41 @@
       <span class="page-mascot-bubble" id="page-mascot-bubble"></span>
     </div>
 
-    <svg class="side-decor side-decor-left" viewBox="0 0 130 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M55,20 C118,150 12,280 78,410 C142,540 8,670 70,800 C110,880 30,950 55,990" fill="none" stroke="var(--muted-soft)" stroke-width="4" stroke-dasharray="1 16" stroke-linecap="round" opacity="0.8"/>
-      <ellipse cx="55" cy="20" rx="11" ry="24" fill="var(--gold)" opacity="0.75" transform="rotate(-20 55 20)"/>
-      <ellipse cx="55" cy="20" rx="11" ry="24" fill="var(--primary)" opacity="0.55" transform="rotate(30 55 20)"/>
-      <ellipse cx="70" cy="500" rx="10" ry="20" fill="var(--primary)" opacity="0.5" transform="rotate(10 70 500)"/>
-      <ellipse cx="55" cy="990" rx="11" ry="24" fill="var(--primary)" opacity="0.6" transform="rotate(-15 55 990)"/>
-      <ellipse cx="55" cy="990" rx="11" ry="24" fill="var(--gold)" opacity="0.75" transform="rotate(35 55 990)"/>
+    <svg class="side-decor side-decor-left" viewBox="0 0 130 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M55,20 C118,150 12,280 78,410 C142,540 8,670 70,800 C110,880 30,950 55,990" fill="none" stroke="#DCE6D8" stroke-width="2.5" stroke-linecap="round"/>
+      <g transform="translate(69.2 59.0) rotate(25.9) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(75.7 129.2) rotate(142.2) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(67.9 199.4) rotate(48.9) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(57.7 269.6) rotate(146.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(57.1 339.8) rotate(33.4) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(91.7 449.0) rotate(127.7) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(93.8 519.2) rotate(47.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(79.0 589.4) rotate(155.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(60.9 659.6) rotate(52.2) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(53.3 729.8) rotate(138.1) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(78.6 823.7) rotate(26.8) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(80.3 864.4) rotate(147.5) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(70.9 902.1) rotate(58.9) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(58.3 936.1) rotate(160.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(50.4 965.6) rotate(46.3) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
     </svg>
-    <svg class="side-decor side-decor-right" viewBox="0 0 130 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M55,20 C118,150 12,280 78,410 C142,540 8,670 70,800 C110,880 30,950 55,990" fill="none" stroke="var(--muted-soft)" stroke-width="4" stroke-dasharray="1 16" stroke-linecap="round" opacity="0.8"/>
-      <ellipse cx="55" cy="20" rx="11" ry="24" fill="var(--gold)" opacity="0.75" transform="rotate(-20 55 20)"/>
-      <ellipse cx="55" cy="20" rx="11" ry="24" fill="var(--primary)" opacity="0.55" transform="rotate(30 55 20)"/>
-      <ellipse cx="70" cy="500" rx="10" ry="20" fill="var(--primary)" opacity="0.5" transform="rotate(10 70 500)"/>
-      <ellipse cx="55" cy="990" rx="11" ry="24" fill="var(--primary)" opacity="0.6" transform="rotate(-15 55 990)"/>
-      <ellipse cx="55" cy="990" rx="11" ry="24" fill="var(--gold)" opacity="0.75" transform="rotate(35 55 990)"/>
+    <svg class="side-decor side-decor-right" viewBox="0 0 130 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M55,20 C118,150 12,280 78,410 C142,540 8,670 70,800 C110,880 30,950 55,990" fill="none" stroke="#DCE6D8" stroke-width="2.5" stroke-linecap="round"/>
+      <g transform="translate(69.2 59.0) rotate(25.9) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(75.7 129.2) rotate(142.2) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(67.9 199.4) rotate(48.9) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(57.7 269.6) rotate(146.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(57.1 339.8) rotate(33.4) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(91.7 449.0) rotate(127.7) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(93.8 519.2) rotate(47.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(79.0 589.4) rotate(155.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(60.9 659.6) rotate(52.2) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(53.3 729.8) rotate(138.1) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(78.6 823.7) rotate(26.8) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(80.3 864.4) rotate(147.5) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(70.9 902.1) rotate(58.9) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(58.3 936.1) rotate(160.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(50.4 965.6) rotate(46.3) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
     </svg>
 
 
@@ -2026,9 +2046,9 @@ else:
       <a href="../../credits.html">Copyright &amp; credits</a>
     </footer>
 
-    <script src="mission.js?v=20261227d"></script>
-    <script src="../../assets/mascot.js?v=20261227d"></script>
-    <script src="../../assets/mission-engine.js?v=20261227d"></script>
-    <script src="../../assets/animations.js?v=20261227d"></script>
+    <script src="mission.js?v=20261227e"></script>
+    <script src="../../assets/mascot.js?v=20261227e"></script>
+    <script src="../../assets/mission-engine.js?v=20261227e"></script>
+    <script src="../../assets/animations.js?v=20261227e"></script>
   </body>
 </html>

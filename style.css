@@ -2723,3 +2723,118 @@ body.home-page {
 .home-page .site-footer a {
   color: #F0563C;
 }
+
+/* ---------- Mission pages (bright, to match the home page) ---------- */
+
+body {
+  background: #FFFDF7;
+}
+
+.site-tab.is-active {
+  background: #16324F;
+  color: #ffffff;
+}
+
+.site-tab:hover {
+  color: #F0563C;
+  background: transparent;
+}
+
+.site-tab.is-active:hover {
+  color: #ffffff;
+  background: #16324F;
+}
+
+.site-footer a {
+  color: #F0563C;
+}
+
+@media (min-width: 1300px) {
+  .side-decor {
+    opacity: 1;
+    top: 0;
+    height: 100vh;
+  }
+}
+
+
+.hero {
+  background: linear-gradient(180deg, #8ED3FF 0%, #C4EBFF 55%, #E6F7FF 100%);
+  padding-bottom: clamp(80px, 9vw, 104px);
+  border-radius: 32px;
+}
+
+/* rolling hills along the bottom of the header */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 90px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0,70 C240,10 420,110 720,60 C1000,15 1200,95 1440,50 L1440,120 L0,120 Z' fill='%238FD97A'/%3E%3Cpath d='M0,95 C300,55 520,120 820,88 C1100,60 1260,110 1440,85 L1440,120 L0,120 Z' fill='%235CC461'/%3E%3C/svg%3E") no-repeat bottom / 100% 100%;
+  pointer-events: none;
+}
+
+/* the glow becomes a sun */
+.hero-glow {
+  top: 24px;
+  right: 3%;
+  width: 60px;
+  height: 60px;
+  background: #FFD23F;
+  box-shadow: 0 0 0 12px rgba(255, 210, 63, 0.28), 0 0 0 26px rgba(255, 210, 63, 0.14);
+}
+
+.hero-content {
+  z-index: 1;
+}
+
+.eyebrow {
+  border: none;
+  background: #ffffff;
+  color: #F0563C;
+  box-shadow: 0 4px 12px rgba(22, 50, 79, 0.08);
+}
+
+.hero h1 {
+  color: #16324F;
+}
+
+.hero-text {
+  color: #2B4A66;
+}
+
+.hero-meta {
+  color: #16324F;
+}
+
+.hero-meta span,
+.hero-badges span {
+  background: rgba(255, 255, 255, 0.75);
+  color: #16324F;
+}
+
+.hero-badges svg {
+  stroke: #F0563C;
+}
+
+.progress-card {
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(22, 50, 79, 0.12);
+}
+
+@media (max-width: 720px) {
+  .hero-glow {
+    top: 14px;
+    right: 14px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* keep the header (logo, Exit button) in front of the side vines */
+.site-header {
+  position: relative;
+  z-index: 2;
+}

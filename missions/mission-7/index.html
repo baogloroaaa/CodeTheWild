@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mission 7 | Why does a straw look bent in water?</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+    <link rel="stylesheet" href="../../style.css?v=20261227e" />
+    <link rel="stylesheet" href="../../assets/animations.css?v=20261227e" />
+    <link rel="stylesheet" href="mission.css?v=20261227e" />
+  </head>
+  <body>
+    <div class="site-header">
+      <a class="site-brand" href="../../index.html">
+        <span class="site-brand-mark">
+          <svg width="34" height="34" viewBox="0 0 100 100">
+            <g transform="rotate(-56 50 28)"><polygon points="50,10 46,30 54,30" fill="#7A5738"/></g>
+            <g transform="rotate(-28 50 28)"><polygon points="50,8 46,30 54,30" fill="#7A5738"/></g>
+            <polygon points="50,6 46,30 54,30" fill="#7A5738"/>
+            <g transform="rotate(28 50 28)"><polygon points="50,8 46,30 54,30" fill="#7A5738"/></g>
+            <g transform="rotate(56 50 28)"><polygon points="50,10 46,30 54,30" fill="#7A5738"/></g>
+            <ellipse cx="32" cy="32" rx="8" ry="9" fill="#9C7350"/>
+            <ellipse cx="68" cy="32" rx="8" ry="9" fill="#9C7350"/>
+            <ellipse cx="32" cy="33" rx="4" ry="4.5" fill="#E8D2B0"/>
+            <ellipse cx="68" cy="33" rx="4" ry="4.5" fill="#E8D2B0"/>
+            <circle cx="50" cy="58" r="34" fill="#9C7350"/>
+            <ellipse cx="50" cy="66" rx="27" ry="22" fill="#E8D2B0"/>
+            <circle cx="33" cy="71" r="5" fill="#E2703A" opacity="0.3"/>
+            <circle cx="41" cy="60" r="4.2" fill="#22301F"/>
+            <circle cx="42.5" cy="58.5" r="1.3" fill="#FFFFFF"/>
+            <circle cx="59" cy="60" r="5.6" fill="#22301F"/>
+            <circle cx="60.8" cy="58.2" r="1.7" fill="#FFFFFF"/>
+            <circle cx="59" cy="60" r="14" fill="none" stroke="#C1552A" stroke-width="4"/>
+            <line x1="68.5" y1="69.5" x2="76" y2="77" stroke="#C1552A" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="50" cy="68" rx="3.4" ry="2.4" fill="#22301F"/>
+            <path d="M44,73 Q50,77 56,73" stroke="#22301F" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="site-brand-name">Code the Wild</span>
+      </a>
+      <a class="btn-exit" href="../../missions.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        Exit mission
+      </a>
+    </div>
+
+    <div class="page-mascot" id="page-mascot">
+      <div data-mascot="idle" data-mascot-size="185" id="page-mascot-figure"></div>
+      <span class="page-mascot-bubble" id="page-mascot-bubble"></span>
+    </div>
+
+    <svg class="side-decor side-decor-left" viewBox="0 0 130 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M55,20 C118,150 12,280 78,410 C142,540 8,670 70,800 C110,880 30,950 55,990" fill="none" stroke="#DCE6D8" stroke-width="2.5" stroke-linecap="round"/>
+      <g transform="translate(69.2 59.0) rotate(25.9) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(75.7 129.2) rotate(142.2) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(67.9 199.4) rotate(48.9) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(57.7 269.6) rotate(146.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(57.1 339.8) rotate(33.4) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(91.7 449.0) rotate(127.7) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(93.8 519.2) rotate(47.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(79.0 589.4) rotate(155.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(60.9 659.6) rotate(52.2) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(53.3 729.8) rotate(138.1) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(78.6 823.7) rotate(26.8) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(80.3 864.4) rotate(147.5) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(70.9 902.1) rotate(58.9) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(58.3 936.1) rotate(160.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(50.4 965.6) rotate(46.3) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+    </svg>
+    <svg class="side-decor side-decor-right" viewBox="0 0 130 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M55,20 C118,150 12,280 78,410 C142,540 8,670 70,800 C110,880 30,950 55,990" fill="none" stroke="#DCE6D8" stroke-width="2.5" stroke-linecap="round"/>
+      <g transform="translate(69.2 59.0) rotate(25.9) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(75.7 129.2) rotate(142.2) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(67.9 199.4) rotate(48.9) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(57.7 269.6) rotate(146.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(57.1 339.8) rotate(33.4) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(91.7 449.0) rotate(127.7) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(93.8 519.2) rotate(47.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(79.0 589.4) rotate(155.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(60.9 659.6) rotate(52.2) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(53.3 729.8) rotate(138.1) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(78.6 823.7) rotate(26.8) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(80.3 864.4) rotate(147.5) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(70.9 902.1) rotate(58.9) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(58.3 936.1) rotate(160.0) scale(1.6)"><path d="M0,0 Q10,-5.6 20,0 Q10,5.6 0,0 Z" fill="#D9E4D4"/><line x1="2" y1="0" x2="16" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+      <g transform="translate(50.4 965.6) rotate(46.3) scale(1.6)"><path d="M0,0 Q7.5,-4.2 15,0 Q7.5,4.2 0,0 Z" fill="#E3EBDF"/><line x1="2" y1="0" x2="12" y2="0" stroke="#FFFDF7" stroke-width="0.8" opacity="0.7"/></g>
+    </svg>
+
+
+
+    <!-- Cartoon art used by the pictures on this page: each drawn once, reused with <use href="#art-..."> -->
+    <svg width="0" height="0" style="position: absolute;" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- A kid, happy -->
+        <symbol id="art-kid" viewBox="0 0 100 170">
+          <rect x="34" y="112" width="13" height="44" rx="5" fill="#5e6b5a"/>
+          <rect x="53" y="112" width="13" height="44" rx="5" fill="#5e6b5a"/>
+          <ellipse cx="38" cy="158" rx="11" ry="6" fill="#22301F"/>
+          <ellipse cx="62" cy="158" rx="11" ry="6" fill="#22301F"/>
+          <path d="M31,76 C19,90 17,102 21,114" stroke="#E8D2B0" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M69,76 C81,90 83,102 79,114" stroke="#E8D2B0" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M28,70 Q50,62 72,70 L70,118 Q50,122 30,118 Z" fill="#9DB8D3" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="38" r="26" fill="#E8D2B0" stroke="#22301F" stroke-width="2.5"/>
+          <path d="M24,36 C24,14 40,8 52,10 C66,10 78,20 76,36 C70,26 60,22 50,24 C40,22 30,28 24,36 Z" fill="#7A5738"/>
+          <circle cx="41" cy="40" r="3" fill="#22301F"/>
+          <circle cx="59" cy="40" r="3" fill="#22301F"/>
+          <circle cx="35" cy="48" r="4" fill="#E2703A" opacity="0.3"/>
+          <circle cx="65" cy="48" r="4" fill="#E2703A" opacity="0.3"/>
+          <path d="M42,51 Q50,57 58,51" stroke="#22301F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </symbol>
+        <!-- An eye -->
+        <symbol id="art-eye" viewBox="0 0 60 36">
+          <path d="M2,18 Q30,-6 58,18 Q30,42 2,18 Z" fill="#ffffff" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="30" cy="18" r="9.5" fill="#4f6f8f"/>
+          <circle cx="30" cy="18" r="4.5" fill="#22301F"/>
+          <circle cx="33" cy="15" r="2" fill="#ffffff"/>
+        </symbol>
+        <!-- A desk lamp -->
+        <symbol id="art-lamp" viewBox="0 0 80 100">
+          <ellipse cx="40" cy="94" rx="26" ry="6" fill="#4f6f8f" stroke="#22301F" stroke-width="2"/>
+          <path d="M40,92 L28,52 L52,22" fill="none" stroke="#4f6f8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <polygon points="40,10 66,14 74,40 52,44" fill="#c1552a" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="64" cy="44" r="7" fill="#f6e4b8"/>
+        </symbol>
+        <!-- A fish -->
+        <symbol id="art-fish" viewBox="0 0 80 44">
+          <path d="M64,22 L78,8 L78,36 Z" fill="#c1552a" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M6,22 C18,4 50,4 64,22 C50,40 18,40 6,22 Z" fill="#e2703a" stroke="#22301F" stroke-width="2.5"/>
+          <path d="M34,12 Q40,22 34,32" fill="none" stroke="#c1552a" stroke-width="2.5"/>
+          <circle cx="18" cy="19" r="3" fill="#22301F"/>
+        </symbol>
+        <!-- A flying bird -->
+        <symbol id="art-bird" viewBox="0 0 100 60">
+          <polygon points="22,32 4,22 8,42" fill="#2c5580" stroke="#22301F" stroke-width="2" stroke-linejoin="round"/>
+          <ellipse cx="44" cy="34" rx="26" ry="12" fill="#4f8fbf" stroke="#22301F" stroke-width="2.5"/>
+          <ellipse cx="48" cy="40" rx="16" ry="5" fill="#e2703a"/>
+          <circle cx="70" cy="28" r="10" fill="#4f8fbf" stroke="#22301F" stroke-width="2.5"/>
+          <polygon points="78,24 98,30 78,31" fill="#e3a83b" stroke="#22301F" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="72" cy="26" r="2.2" fill="#22301F"/>
+          <path d="M30,30 Q42,0 60,28 Z" fill="#2c5580" stroke="#22301F" stroke-width="2" stroke-linejoin="round"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="hero-wrap">
+      <header class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+        <span class="eyebrow">Mission 7 &middot; Science + Coding</span>
+        <h1>Why does a straw look bent in water?</h1>
+        <p class="hero-text">
+          Find out how light travels, why it bends when it enters water, and use code to predict where an underwater object really is.
+        </p>
+
+        <div class="hero-meta">
+          <span>Middle school &ndash; early high school</span>
+          <span>About 45&ndash;55 minutes</span>
+          <span>In person or at home</span>
+        </div>
+
+        <div class="hero-badges">
+          <span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F6E4B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"></path><path d="M12 11c0-4 -3-6-7-6 0 4 3 6 7 6Z"></path><path d="M12 14c0-3.5 2.5-5.5 6-5.5 0 3.5 -2.5 5.5 -6 5.5Z"></path></svg>
+            Science &#9733;&#9733;&#9733;&#9734;&#9734;
+          </span>
+          <span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F6E4B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"></polyline><polyline points="16 7 21 12 16 17"></polyline></svg>
+            Coding &#9733;&#9733;&#9734;&#9734;&#9734;
+          </span>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <span>Mission progress</span>
+            <span id="progress-label">Step 1 of 12</span>
+          </div>
+          <div class="progress-track" id="progress-track">
+            <div class="progress-line"></div>
+            <div class="progress-line-fill" id="progress-line-fill"></div>
+          </div>
+        </div>
+        </div>
+      </header>
+    </div>
+
+    <main class="mission-shell">
+
+      <div class="intro-card" id="mission-intro">
+        <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 14px;">
+            <h2>&#128300; Ready to investigate?</h2>
+            <p class="step-copy">Here's what you'll walk away understanding by the end of this mission:</p>
+            <ul class="learn-list">
+              <li><span>&#11088;</span> Explain what light is and how we see things.</li>
+              <li><span>&#11088;</span> Explain refraction: why light bends when it moves into a new material.</li>
+              <li><span>&#11088;</span> Compare how much air, water and glass slow light down.</li>
+              <li><span>&#11088;</span> Explain why a straw looks bent and a hidden coin can reappear.</li>
+              <li><span>&#11088;</span> Use code to predict how deep an underwater object looks.</li>
+            </ul>
+            <p class="step-copy">This mission mixes <strong>physics</strong>, <strong>biology</strong>, <strong>math</strong> and <strong>coding</strong>.</p>
+            <div class="callout callout-gold">
+              <div class="callout-body">
+                <h3>What you'll need</h3>
+                <p>A clear glass, water, a straw (or a pencil), a cup you can't see through, and a coin. No materials? Every experiment also has an on-screen version.</p>
+              </div>
+            </div>
+          </div>
+          <div data-mascot="idle" data-mascot-size="140" style="flex-shrink: 0;"></div>
+        </div>
+        <button class="btn btn-accent" id="start-mission-btn" type="button" style="align-self: flex-end;">
+          Start Mission <span class="icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </span>
+        </button>
+      </div>
+
+      <section class="step-card" data-step="1">
+        <div class="step-header">
+          <span class="step-number">Step 1</span>
+          <h2>&#129380; A bendy mystery</h2>
+        </div>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A kid lowers a straight straw into a glass of water">
+<rect x="0" y="0" width="560" height="230" fill="#fdf1dc"/><rect x="0" y="200" width="560" height="30" fill="#c9a06a"/><rect x="0" y="200" width="560" height="6" fill="#a77d4a"/><polygon points="253.846,110 356.154,110 352,198 258,198" fill="#cfe8f7" opacity="0.85"/><line x1="253.846" y1="110" x2="356.154" y2="110" stroke="#4f8fbf" stroke-width="2.5"/><path d="M250,70 L256,200 L354,200 L360,70" fill="none" stroke="#6b8fa8" stroke-width="3" stroke-linejoin="round"/><line x1="262" y1="80" x2="265" y2="186" stroke="#ffffff" stroke-width="3" opacity="0.8"/><use href="#art-kid" x="70" y="40" width="96" height="163"/><g class="anim-bob"><line x1="330" y1="8" x2="290" y2="66" stroke="#e2703a" stroke-width="10" stroke-linecap="round"/><line x1="330" y1="8" x2="290" y2="66" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/></g><path d="M370,20 l0,30 M362,42 l8,10 l8,-10" fill="none" stroke="#7a8a99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="470" y="40" text-anchor="middle" font-size="16" fill="#c1552a" font-family="'Baloo 2', sans-serif" font-weight="800">a straight straw</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>Put a <strong>straight straw</strong> into a glass of water.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The straw looks bent, as if it breaks at the water's surface">
+<rect x="0" y="0" width="560" height="230" fill="#fdf1dc"/><rect x="0" y="200" width="560" height="30" fill="#c9a06a"/><rect x="0" y="200" width="560" height="6" fill="#a77d4a"/><polygon points="253.846,110 356.154,110 352,198 258,198" fill="#cfe8f7" opacity="0.85"/><line x1="253.846" y1="110" x2="356.154" y2="110" stroke="#4f8fbf" stroke-width="2.5"/><path d="M250,70 L256,200 L354,200 L360,70" fill="none" stroke="#6b8fa8" stroke-width="3" stroke-linejoin="round"/><line x1="262" y1="80" x2="265" y2="186" stroke="#ffffff" stroke-width="3" opacity="0.8"/><use href="#art-kid" x="70" y="40" width="96" height="163"/><line x1="345" y1="20" x2="318" y2="110" stroke="#e2703a" stroke-width="10" stroke-linecap="round"/><line x1="345" y1="20" x2="318" y2="110" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><line x1="318" y1="110" x2="282" y2="160" stroke="#e2703a" stroke-width="10" stroke-linecap="round"/><line x1="318" y1="110" x2="282" y2="160" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><g class="anim-glow"><circle cx="318" cy="110" r="22" fill="none" stroke="#c1552a" stroke-width="3.5"/></g><line x1="340" y1="104" x2="400" y2="84" stroke="#c1552a" stroke-width="2.5"/><text x="460" y="82" text-anchor="middle" font-size="22" fill="#c1552a" font-family="'Baloo 2', sans-serif" font-weight="800">Bent?!</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>Look from the side. The straw seems to <strong>bend</strong> or <strong>break</strong> right where it enters the water!</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The straw is pulled out of the water and is perfectly straight">
+<rect x="0" y="0" width="560" height="230" fill="#fdf1dc"/><rect x="0" y="200" width="560" height="30" fill="#c9a06a"/><rect x="0" y="200" width="560" height="6" fill="#a77d4a"/><polygon points="253.846,110 356.154,110 352,198 258,198" fill="#cfe8f7" opacity="0.85"/><line x1="253.846" y1="110" x2="356.154" y2="110" stroke="#4f8fbf" stroke-width="2.5"/><path d="M250,70 L256,200 L354,200 L360,70" fill="none" stroke="#6b8fa8" stroke-width="3" stroke-linejoin="round"/><line x1="262" y1="80" x2="265" y2="186" stroke="#ffffff" stroke-width="3" opacity="0.8"/><use href="#art-kid" x="70" y="40" width="96" height="163"/><g class="anim-bob"><line x1="430" y1="20" x2="380" y2="120" stroke="#e2703a" stroke-width="10" stroke-linecap="round"/><line x1="430" y1="20" x2="380" y2="120" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/></g><path d="M452,84 l10,12 l22,-26" fill="none" stroke="#3f7a43" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="470" y="140" text-anchor="middle" font-size="16" fill="#3f7a43" font-family="'Baloo 2', sans-serif" font-weight="800">perfectly straight</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>Pull it out, and it's <strong>perfectly straight</strong> again.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-gold">
+          <div class="callout-icon" data-mascot="curious" data-mascot-size="42" style="width: 48px; height: 54px; overflow: visible;"></div>
+          <div class="callout-body">
+            <h3>Today's mystery</h3>
+            <p><strong>Why does a straight straw look bent in water?</strong></p>
+          </div>
+        </div>
+        <div class="question-block">
+          <p class="step-copy"><strong>What do you think actually changed?</strong></p>
+          <div class="choice-grid" data-mode="ack" data-message="Hold on to that idea. By the end of the mission, you&rsquo;ll know for sure.">
+            <button class="choice-btn" type="button">&#129380; The shape of the straw</button>
+            <button class="choice-btn" type="button">&#128161; The way light travels to your eyes</button>
+            <button class="choice-btn" type="button">&#127761; The strength of gravity inside the water</button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+
+        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span></button>
+      </section>
+
+      <section class="step-card" data-step="2">
+        <div class="step-header">
+          <span class="step-number">Step 2</span>
+          <h2>&#129300; Predict</h2>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">You can look at the glass from <strong>above</strong>, from a <strong>slant</strong>, or from the <strong>side</strong>.</p>
+        </div>
+        <div class="concept-visual">
+          <svg viewBox="0 0 560 230" role="img" aria-label="A glass of water with a straw, and three eyes looking at it from above, from a slant and from the side">
+            <rect x="0" y="0" width="560" height="230" fill="#faf6ee"/><rect x="0" y="204" width="560" height="26" fill="#c9a06a"/><rect x="0" y="204" width="560" height="6" fill="#a77d4a"/><polygon points="243.754,112 346.246,112 342,202 248,202" fill="#cfe8f7" opacity="0.85"/><line x1="243.754" y1="112" x2="346.246" y2="112" stroke="#4f8fbf" stroke-width="2.5"/><path d="M240,74 L246,204 L344,204 L350,74" fill="none" stroke="#6b8fa8" stroke-width="3" stroke-linejoin="round"/><line x1="252" y1="84" x2="255" y2="190" stroke="#ffffff" stroke-width="3" opacity="0.8"/><line x1="330" y1="40" x2="304" y2="112" stroke="#e2703a" stroke-width="10" stroke-linecap="round"/><line x1="330" y1="40" x2="304" y2="112" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><line x1="304" y1="112" x2="272" y2="168" stroke="#e2703a" stroke-width="10" stroke-linecap="round"/><line x1="304" y1="112" x2="272" y2="168" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><use href="#art-eye" x="272" y="10.2" width="46" height="27.6"/><line x1="295" y1="40" x2="295" y2="100" stroke="#7a8a99" stroke-width="2.5" stroke-dasharray="6 6"/><text x="360" y="30" text-anchor="start" font-size="15" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">above</text><use href="#art-eye" x="87" y="36.2" width="46" height="27.6"/><line x1="132" y1="60" x2="250" y2="112" stroke="#7a8a99" stroke-width="2.5" stroke-dasharray="6 6"/><text x="110" y="84" text-anchor="middle" font-size="15" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">slant</text><use href="#art-eye" x="87" y="136.2" width="46" height="27.6"/><line x1="136" y1="150" x2="240" y2="150" stroke="#7a8a99" stroke-width="2.5" stroke-dasharray="6 6"/><text x="110" y="184" text-anchor="middle" font-size="15" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">side</text>
+          </svg>
+        </div>
+        <div class="question-block">
+          <p class="step-copy"><strong>If you change where you look from, will the bend change?</strong></p>
+          <div class="choice-grid" data-mode="ack" data-message="Good. You&rsquo;ll check it in the next step.">
+            <button class="choice-btn" type="button">&#9989; Yes</button>
+            <button class="choice-btn" type="button">&#10060; No</button>
+            <button class="choice-btn" type="button">&#129335; I&rsquo;m not sure</button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+        <div class="question-block">
+          <p class="step-copy"><strong>What if you take all the water out of the glass?</strong></p>
+          <div class="choice-grid" data-mode="ack" data-message="Nice prediction. Let&rsquo;s test both ideas.">
+            <button class="choice-btn" type="button">&#129380; The straw will still look bent</button>
+            <button class="choice-btn" type="button">&#128207; The straw will look straight</button>
+            <button class="choice-btn" type="button">&#129335; I&rsquo;m not sure</button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+
+        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span></button>
+      </section>
+
+      <section class="step-card" data-step="3">
+        <div class="step-header">
+          <span class="step-number">Step 3</span>
+          <h2>&#129514; Investigate: the bent straw</h2>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">Put a straw into a clear glass of water. Look at it from <strong>directly above</strong>, from the <strong>side</strong>, and from a <strong>slant</strong>. As you look, ask yourself:</p>
+        </div>
+        <ul class="m7-list">
+          <li>From which spot does the straw look the most bent?</li>
+          <li>Where exactly does the bend happen?</li>
+          <li>Does the part above the water look different from the part below it?</li>
+          <li>Does the straw look normal again when you take it out?</li>
+        </ul>
+
+        <div class="model-box" id="straw-model">
+          <p class="step-copy" style="text-align: center;"><strong>&#127899;&#65039; No glass handy?</strong> Use this one. Pick where to look from, then take the water out.</p>
+          <svg viewBox="0 0 440 190" role="img" aria-label="A glass of water with a straw. The straw looks different depending on where you look from" id="straw-svg"></svg>
+          <div class="model-controls">
+            <button class="model-toggle" type="button" id="view-side" aria-pressed="true">&#128065;&#65039; From the side</button>
+            <button class="model-toggle" type="button" id="view-slant" aria-pressed="false">&#128065;&#65039; From a slant</button>
+            <button class="model-toggle" type="button" id="view-above" aria-pressed="false">&#128065;&#65039; From above</button>
+          </div>
+          <div class="model-controls">
+            <button class="model-toggle" type="button" id="straw-water" aria-pressed="true">&#128167; Water in</button>
+          </div>
+          <p class="model-readout" id="straw-readout" aria-live="polite"></p>
+        </div>
+
+        <div class="question-block">
+          <p class="step-copy"><strong>Where</strong> does the bend happen?</p>
+          <div class="choice-grid" data-mode="reveal" data-explain="The bend is always right where the straw goes from air into water. That&rsquo;s a big clue!">
+            <button class="choice-btn" type="button" data-correct="true">Right at the water&rsquo;s surface<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">At the bottom of the glass<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">At the top of the straw<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+        <div class="question-block">
+          <p class="step-copy"><strong>From where did the straw look the most bent?</strong></p>
+          <div class="choice-grid" data-mode="ack" data-message="Most people see the biggest bend from a slant. From straight above, it barely bends. Hold on to that clue too.">
+            <button class="choice-btn" type="button">From above</button>
+            <button class="choice-btn" type="button">From the side</button>
+            <button class="choice-btn" type="button">From a slant</button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+
+        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span></button>
+      </section>
+
+      <section class="step-card" data-step="4">
+        <div class="step-header">
+          <span class="step-number">Step 4</span>
+          <h2>&#129689; Investigate: the disappearing coin</h2>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">Here's a second trick. Put a coin at the bottom of a cup you <strong>can't see through</strong>. Move your head back until the edge of the cup <strong>just hides</strong> the coin.</p>
+          <p class="step-copy">Keep your head still. Have someone slowly pour water into the cup (or pour it yourself, very carefully). Watch what happens!</p>
+        </div>
+
+        <div class="model-box" id="coin-model">
+          <p class="step-copy" style="text-align: center;"><strong>&#127899;&#65039; Try it:</strong> the eye can't see the coin. Pour in some water.</p>
+          <svg viewBox="0 0 440 190" role="img" aria-label="A cup cut open so you can see inside, with a coin at the bottom and an eye looking over the rim" id="coin-svg"></svg>
+          <div class="model-controls">
+            <button class="model-toggle" type="button" id="coin-pour">&#128167; Pour water</button>
+            <button class="model-toggle" type="button" id="coin-reset">&#8635; Start over</button>
+          </div>
+          <p class="model-readout" id="coin-readout" aria-live="polite"></p>
+        </div>
+
+        <div class="question-block">
+          <p class="step-copy"><strong>The coin never moved. How can adding water make it appear?</strong></p>
+          <div class="choice-grid" data-mode="ack" data-message="Hmm! Keep your idea. To solve both tricks, we need to know what light is.">
+            <button class="choice-btn" type="button">&#11014;&#65039; The water lifts the coin up</button>
+            <button class="choice-btn" type="button">&#128161; The water changes the path of light coming from the coin</button>
+            <button class="choice-btn" type="button">&#128269; The water makes the coin bigger</button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+
+        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span></button>
+      </section>
+
+      <section class="step-card" data-step="5">
+        <div class="step-header">
+          <span class="step-number">Step 5</span>
+          <h2>&#128161; What is light?</h2>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">To solve the mystery, we need to know how light travels. Let's look, one picture at a time:</p>
+        </div>
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The sun sends light across dark, empty space to Earth">
+<rect x="0" y="0" width="560" height="230" fill="#1d2b3a"/><circle cx="0" cy="0" r="1" fill="#ffffff" opacity="0.8"/><circle cx="97" cy="53" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="194" cy="106" r="2" fill="#ffffff" opacity="0.8"/><circle cx="291" cy="159" r="1" fill="#ffffff" opacity="0.8"/><circle cx="388" cy="212" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="485" cy="35" r="2" fill="#ffffff" opacity="0.8"/><circle cx="22" cy="88" r="1" fill="#ffffff" opacity="0.8"/><circle cx="119" cy="141" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="216" cy="194" r="2" fill="#ffffff" opacity="0.8"/><circle cx="313" cy="17" r="1" fill="#ffffff" opacity="0.8"/><circle cx="410" cy="70" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="507" cy="123" r="2" fill="#ffffff" opacity="0.8"/><circle cx="44" cy="176" r="1" fill="#ffffff" opacity="0.8"/><circle cx="141" cy="229" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="238" cy="52" r="2" fill="#ffffff" opacity="0.8"/><circle cx="335" cy="105" r="1" fill="#ffffff" opacity="0.8"/><circle cx="432" cy="158" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="529" cy="211" r="2" fill="#ffffff" opacity="0.8"/><circle cx="66" cy="34" r="1" fill="#ffffff" opacity="0.8"/><circle cx="163" cy="87" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="260" cy="140" r="2" fill="#ffffff" opacity="0.8"/><circle cx="357" cy="193" r="1" fill="#ffffff" opacity="0.8"/><circle cx="454" cy="16" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="551" cy="69" r="2" fill="#ffffff" opacity="0.8"/><g class="anim-glow"><line x1="70" y1="115" x2="136" y2="115" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/><line x1="70" y1="115" x2="127.158" y2="148" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/><line x1="70" y1="115" x2="103" y2="172.158" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/><line x1="70" y1="115" x2="70" y2="181" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/><line x1="70" y1="115" x2="37" y2="172.158" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/><line x1="70" y1="115" x2="12.8423" y2="148" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/><line x1="70" y1="115" x2="4" y2="115" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/><line x1="70" y1="115" x2="12.8423" y2="82" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/><line x1="70" y1="115" x2="37" y2="57.8423" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/><line x1="70" y1="115" x2="70" y2="49" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/><line x1="70" y1="115" x2="103" y2="57.8423" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/><line x1="70" y1="115" x2="127.158" y2="82" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/></g><circle cx="70" cy="115" r="46" fill="#f6c453"/><polyline class="anim-flow is-fast" points="130,115 133,119.781 136,123.77 139,126.307 142,126.972 145,125.655 148,122.573 151,118.238 154,113.366 157,108.765 160,105.196 163,103.251 166,103.251 169,105.196 172,108.765 175,113.366 178,118.238 181,122.573 184,125.655 187,126.972 190,126.307 193,123.77 196,119.781 199,115 202,110.219 205,106.23 208,103.693 211,103.028 214,104.345 217,107.427 220,111.762 223,116.634 226,121.235 229,124.804 232,126.749 235,126.749 238,124.804 241,121.235 244,116.634 247,111.762 250,107.427 253,104.345 256,103.028 259,103.693 262,106.23 265,110.219 268,115 271,119.781 274,123.77 277,126.307 280,126.972 283,125.655 286,122.573 289,118.238 292,113.366 295,108.765 298,105.196 301,103.251 304,103.251 307,105.196 310,108.765 313,113.366 316,118.238 319,122.573 322,125.655 325,126.972 328,126.307 331,123.77 334,119.781 337,115 340,110.219 343,106.23 346,103.693 349,103.028 352,104.345 355,107.427 358,111.762 361,116.634 364,121.235 367,124.804 370,126.749 373,126.749 376,124.804 379,121.235 382,116.634 385,111.762 388,107.427 391,104.345 394,103.028 397,103.693 400,106.23 403,110.219 406,115 409,119.781 412,123.77 415,126.307 418,126.972 421,125.655 424,122.573 427,118.238 430,113.366 433,108.765 436,105.196 439,103.251 442,103.251 445,105.196 448,108.765" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><circle cx="490" cy="115" r="36" fill="#4f8fbf"/><path d="M470,96 q14,6 8,20 q-10,8 2,22 M500,86 q10,16 22,10 M496,130 q12,-4 18,8" fill="none" stroke="#6fa86f" stroke-width="7" stroke-linecap="round"/><text x="290" y="70" text-anchor="middle" font-size="16" fill="#9db8d3" font-family="'Baloo 2', sans-serif" font-weight="800">empty space</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span><strong>Light</strong> is energy that travels as <strong>waves</strong>. It also comes in tiny packets called <strong>photons</strong> (remember Mission 4?).</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="In space, a flashlight beam still crosses, but a speaker makes no sound">
+<rect x="0" y="0" width="560" height="230" fill="#1d2b3a"/><circle cx="0" cy="0" r="1" fill="#ffffff" opacity="0.8"/><circle cx="97" cy="53" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="194" cy="106" r="2" fill="#ffffff" opacity="0.8"/><circle cx="291" cy="159" r="1" fill="#ffffff" opacity="0.8"/><circle cx="388" cy="212" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="485" cy="35" r="2" fill="#ffffff" opacity="0.8"/><circle cx="22" cy="88" r="1" fill="#ffffff" opacity="0.8"/><circle cx="119" cy="141" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="216" cy="194" r="2" fill="#ffffff" opacity="0.8"/><circle cx="313" cy="17" r="1" fill="#ffffff" opacity="0.8"/><circle cx="410" cy="70" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="507" cy="123" r="2" fill="#ffffff" opacity="0.8"/><circle cx="44" cy="176" r="1" fill="#ffffff" opacity="0.8"/><circle cx="141" cy="229" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="238" cy="52" r="2" fill="#ffffff" opacity="0.8"/><circle cx="335" cy="105" r="1" fill="#ffffff" opacity="0.8"/><circle cx="432" cy="158" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="529" cy="211" r="2" fill="#ffffff" opacity="0.8"/><circle cx="66" cy="34" r="1" fill="#ffffff" opacity="0.8"/><circle cx="163" cy="87" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="260" cy="140" r="2" fill="#ffffff" opacity="0.8"/><circle cx="357" cy="193" r="1" fill="#ffffff" opacity="0.8"/><circle cx="454" cy="16" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="551" cy="69" r="2" fill="#ffffff" opacity="0.8"/><rect x="40" y="40" width="70" height="40" rx="8" fill="#9b9b9b" stroke="#22301F" stroke-width="2.5"/><polygon points="110,46 130,34 130,86 110,74" fill="#7a7a7a" stroke="#22301F" stroke-width="2.5" stroke-linejoin="round"/><g class="anim-glow"><polygon points="130,40 520,14 520,106 130,80" fill="#f6c453" opacity="0.75"/></g><text x="330" y="128" text-anchor="middle" font-size="16" fill="#f6c453" font-family="'Baloo 2', sans-serif" font-weight="800">light gets through</text><rect x="50" y="150" width="56" height="60" rx="8" fill="#5e6b5a" stroke="#22301F" stroke-width="2.5"/><circle cx="78" cy="180" r="18" fill="#3a3a3a" stroke="#22301F" stroke-width="2"/><circle cx="78" cy="180" r="7" fill="#9b9b9b"/><text x="160" y="196" font-size="38" fill="#9db8d3">&#9835;</text><path d="M150,166 L196,206 M196,166 L150,206" stroke="#e0533d" stroke-width="5" stroke-linecap="round"/><text x="330" y="192" text-anchor="middle" font-size="16" fill="#e0533d" font-family="'Baloo 2', sans-serif" font-weight="800">sound can&apos;t</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>Sound needs air or water to travel. Light doesn't: it can cross <strong>empty space</strong>. That's how sunlight reaches us.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A dot of light zooms around Earth more than seven times in one second">
+<rect x="0" y="0" width="560" height="230" fill="#1d2b3a"/><circle cx="0" cy="0" r="1" fill="#ffffff" opacity="0.8"/><circle cx="97" cy="53" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="194" cy="106" r="2" fill="#ffffff" opacity="0.8"/><circle cx="291" cy="159" r="1" fill="#ffffff" opacity="0.8"/><circle cx="388" cy="212" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="485" cy="35" r="2" fill="#ffffff" opacity="0.8"/><circle cx="22" cy="88" r="1" fill="#ffffff" opacity="0.8"/><circle cx="119" cy="141" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="216" cy="194" r="2" fill="#ffffff" opacity="0.8"/><circle cx="313" cy="17" r="1" fill="#ffffff" opacity="0.8"/><circle cx="410" cy="70" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="507" cy="123" r="2" fill="#ffffff" opacity="0.8"/><circle cx="44" cy="176" r="1" fill="#ffffff" opacity="0.8"/><circle cx="141" cy="229" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="238" cy="52" r="2" fill="#ffffff" opacity="0.8"/><circle cx="335" cy="105" r="1" fill="#ffffff" opacity="0.8"/><circle cx="432" cy="158" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="529" cy="211" r="2" fill="#ffffff" opacity="0.8"/><circle cx="66" cy="34" r="1" fill="#ffffff" opacity="0.8"/><circle cx="163" cy="87" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="260" cy="140" r="2" fill="#ffffff" opacity="0.8"/><circle cx="357" cy="193" r="1" fill="#ffffff" opacity="0.8"/><circle cx="454" cy="16" r="1.5" fill="#ffffff" opacity="0.8"/><circle cx="551" cy="69" r="2" fill="#ffffff" opacity="0.8"/><circle cx="280" cy="125" r="52" fill="#4f8fbf"/><path d="M252,96 q20,8 12,30 q-14,10 4,30 M296,80 q14,22 32,14 M292,150 q18,-6 26,12" fill="none" stroke="#6fa86f" stroke-width="9" stroke-linecap="round"/><ellipse cx="280" cy="125" rx="92" ry="92" fill="none" stroke="#9db8d3" stroke-width="2" stroke-dasharray="5 7"/><g class="anim-cycle" style="transform-origin: 280px 125px;"><circle cx="280" cy="33" r="9" fill="#f6c453"/><circle cx="262" cy="35" r="5" fill="#f6c453" opacity="0.5"/></g><text x="470" y="100" text-anchor="middle" font-size="18" fill="#f6c453" font-family="'Baloo 2', sans-serif" font-weight="800">300,000 km</text><text x="470" y="124" text-anchor="middle" font-size="16" fill="#f6e4b8" font-family="'Baloo 2', sans-serif" font-weight="800">every second!</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>In empty space, light is the fastest thing there is: about <strong>300,000 kilometers every second</strong>. That's 7&frac12; trips around Earth!</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Light waves bunch up and slow down when they enter water">
+<rect x="0" y="0" width="280" height="230" fill="#e6f1f8"/><rect x="280" y="0" width="280" height="230" fill="#9fc3e0"/><polyline class="anim-flow is-fast" points="20,125 23,129.944 26,134.405 29,137.944 32,140.217 35,141 38,140.217 41,137.944 44,134.405 47,129.944 50,125 53,120.056 56,115.595 59,112.056 62,109.783 65,109 68,109.783 71,112.056 74,115.595 77,120.056 80,125 83,129.944 86,134.405 89,137.944 92,140.217 95,141 98,140.217 101,137.944 104,134.405 107,129.944 110,125 113,120.056 116,115.595 119,112.056 122,109.783 125,109 128,109.783 131,112.056 134,115.595 137,120.056 140,125 143,129.944 146,134.405 149,137.944 152,140.217 155,141 158,140.217 161,137.944 164,134.405 167,129.944 170,125 173,120.056 176,115.595 179,112.056 182,109.783 185,109 188,109.783 191,112.056 194,115.595 197,120.056 200,125 203,129.944 206,134.405 209,137.944 212,140.217 215,141 218,140.217 221,137.944 224,134.405 227,129.944 230,125 233,120.056 236,115.595 239,112.056 242,109.783 245,109 248,109.783 251,112.056 254,115.595 257,120.056 260,125 263,129.944 266,134.405 269,137.944 272,140.217 275,141 278,140.217" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><polyline class="anim-flow is-fast" points="280,125 283,131.508 286,136.89 289,140.217 292,140.912 295,138.856 298,134.405 301,128.327 304,121.673 307,115.595 310,111.144 313,109.088 316,109.783 319,113.11 322,118.492 325,125 328,131.508 331,136.89 334,140.217 337,140.912 340,138.856 343,134.405 346,128.327 349,121.673 352,115.595 355,111.144 358,109.088 361,109.783 364,113.11 367,118.492 370,125 373,131.508 376,136.89 379,140.217 382,140.912 385,138.856 388,134.405 391,128.327 394,121.673 397,115.595 400,111.144 403,109.088 406,109.783 409,113.11 412,118.492 415,125 418,131.508 421,136.89 424,140.217 427,140.912 430,138.856 433,134.405 436,128.327 439,121.673 442,115.595 445,111.144 448,109.088 451,109.783 454,113.11 457,118.492 460,125 463,131.508 466,136.89 469,140.217 472,140.912 475,138.856 478,134.405 481,128.327 484,121.673 487,115.595 490,111.144 493,109.088 496,109.783 499,113.11 502,118.492 505,125 508,131.508 511,136.89 514,140.217 517,140.912 520,138.856 523,134.405 526,128.327 529,121.673 532,115.595 535,111.144 538,109.088" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><text x="140" y="40" text-anchor="middle" font-size="18" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">air: fast</text><text x="420" y="40" text-anchor="middle" font-size="18" fill="#2c5580" font-family="'Baloo 2', sans-serif" font-weight="800">water: slower</text><circle cx="300" cy="60" r="4" fill="#ffffff" opacity="0.8"/><circle cx="361" cy="97" r="4" fill="#ffffff" opacity="0.8"/><circle cx="422" cy="134" r="4" fill="#ffffff" opacity="0.8"/><circle cx="483" cy="171" r="4" fill="#ffffff" opacity="0.8"/><circle cx="304" cy="208" r="4" fill="#ffffff" opacity="0.8"/><circle cx="365" cy="95" r="4" fill="#ffffff" opacity="0.8"/><circle cx="426" cy="132" r="4" fill="#ffffff" opacity="0.8"/><circle cx="487" cy="169" r="4" fill="#ffffff" opacity="0.8"/><circle cx="308" cy="206" r="4" fill="#ffffff" opacity="0.8"/><circle cx="369" cy="93" r="4" fill="#ffffff" opacity="0.8"/><circle cx="430" cy="130" r="4" fill="#ffffff" opacity="0.8"/><circle cx="491" cy="167" r="4" fill="#ffffff" opacity="0.8"/>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">4</span>When light goes through <strong>water</strong> or <strong>glass</strong>, it <strong>slows down</strong>. The material's tiny particles get in its way.</p>
+          </div>
+        </div>
+        <div class="mini-card">
+          <p><strong>Quick check:</strong> Which one can travel through <strong>empty space</strong>?</p>
+          <div class="question-block">
+          <div class="choice-grid compact" data-mode="reveal" data-explain="Light doesn&rsquo;t need anything to travel through. Sound does, so space is silent.">
+            <button class="choice-btn" type="button" data-correct="true">Light<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">Sound<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">Both of them<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+          </div>
+        </div>
+
+        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span></button>
+      </section>
+
+      <section class="step-card" data-step="6">
+        <div class="step-header">
+          <span class="step-number">Step 6</span>
+          <h2>&#128064; How do we see things?</h2>
+        </div>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A lamp shines light onto a straw">
+<rect x="0" y="0" width="560" height="230" fill="#fdf1dc"/><rect x="0" y="200" width="560" height="30" fill="#c9a06a"/><rect x="0" y="200" width="560" height="6" fill="#a77d4a"/><use href="#art-lamp" x="20" y="16" width="90" height="112"/><rect x="226" y="92" width="10" height="100" rx="4" fill="#e2703a"/><rect x="226" y="92" width="10" height="100" rx="4" fill="none" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><path d="M196,120 L202,200 L260,200 L266,120" fill="none" stroke="#6b8fa8" stroke-width="3" stroke-linejoin="round"/><line x1="208" y1="130" x2="211" y2="186" stroke="#ffffff" stroke-width="3" opacity="0.8"/><use href="#art-eye" x="445" y="89" width="70" height="42"/><path class="anim-flow" d="M96,60 L226,108" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="175.943,89.5174 158.87,88.9554 162.602,78.8497" fill="#f2a33a"/><path class="anim-flow" d="M96,66 L226,150" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="175.059,117.084 158.521,112.811 164.367,103.763" fill="#f2a33a"/><text x="330" y="36" text-anchor="middle" font-size="15" fill="#a3471f" font-family="'Baloo 2', sans-serif" font-weight="800">1. light hits the straw</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>Light from a lamp (or the sun) <strong>hits</strong> the straw.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Light bounces off the straw in all directions">
+<rect x="0" y="0" width="560" height="230" fill="#fdf1dc"/><rect x="0" y="200" width="560" height="30" fill="#c9a06a"/><rect x="0" y="200" width="560" height="6" fill="#a77d4a"/><use href="#art-lamp" x="20" y="16" width="90" height="112"/><rect x="226" y="92" width="10" height="100" rx="4" fill="#e2703a"/><rect x="226" y="92" width="10" height="100" rx="4" fill="none" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><path d="M196,120 L202,200 L260,200 L266,120" fill="none" stroke="#6b8fa8" stroke-width="3" stroke-linejoin="round"/><line x1="208" y1="130" x2="211" y2="186" stroke="#ffffff" stroke-width="3" opacity="0.8"/><use href="#art-eye" x="445" y="89" width="70" height="42"/><path class="anim-flow" d="M225.717,123.814 L182.873,98.0389" fill="none" stroke="#f2a33a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="194.441,104.998 211.108,108.739 205.555,117.97" fill="#f2a33a"/><path class="anim-flow" d="M235.65,118.005 L234.19,68.0264" fill="none" stroke="#f2a33a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="234.584,81.5207 240.441,97.5668 229.673,97.8813" fill="#f2a33a"/><path class="anim-flow" d="M243.459,120.6 L274.54,81.4337" fill="none" stroke="#f2a33a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="266.148,92.0086 260.291,108.055 251.852,101.358" fill="#f2a33a"/><path class="anim-flow" d="M247.464,126.454 L295.231,111.678" fill="none" stroke="#f2a33a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="282.334,115.667 268.439,125.603 265.256,115.312" fill="#f2a33a"/><path class="anim-flow" d="M247.464,133.546 L295.231,148.322" fill="none" stroke="#f2a33a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="282.334,144.333 265.256,144.688 268.439,134.397" fill="#f2a33a"/><path class="anim-flow" d="M224.349,132.871 L175.801,144.833" fill="none" stroke="#f2a33a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="188.909,141.604 203.359,132.495 205.937,142.955" fill="#f2a33a"/><text x="380" y="36" text-anchor="middle" font-size="15" fill="#a3471f" font-family="'Baloo 2', sans-serif" font-weight="800">2. it bounces off everywhere</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>Some of that light <strong>bounces off</strong> the straw in every direction.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Some of the bounced light travels straight into an eye">
+<rect x="0" y="0" width="560" height="230" fill="#fdf1dc"/><rect x="0" y="200" width="560" height="30" fill="#c9a06a"/><rect x="0" y="200" width="560" height="6" fill="#a77d4a"/><use href="#art-lamp" x="20" y="16" width="90" height="112"/><rect x="226" y="92" width="10" height="100" rx="4" fill="#e2703a"/><rect x="226" y="92" width="10" height="100" rx="4" fill="none" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><path d="M196,120 L202,200 L260,200 L266,120" fill="none" stroke="#6b8fa8" stroke-width="3" stroke-linejoin="round"/><line x1="208" y1="130" x2="211" y2="186" stroke="#ffffff" stroke-width="3" opacity="0.8"/><use href="#art-eye" x="445" y="89" width="70" height="42"/><path class="anim-flow" d="M242,120 L448,110" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="364.289,114.064 348.359,120.23 347.837,109.47" fill="#f2a33a"/><text x="345" y="90" text-anchor="middle" font-size="15" fill="#a3471f" font-family="'Baloo 2', sans-serif" font-weight="800">3. into your eye</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>A little of it travels <strong>into your eye</strong>.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The brain builds a picture, assuming the light came in a straight line">
+<rect x="0" y="0" width="560" height="230" fill="#fdf1dc"/><rect x="0" y="200" width="560" height="30" fill="#c9a06a"/><rect x="0" y="200" width="560" height="6" fill="#a77d4a"/><rect x="226" y="92" width="10" height="100" rx="4" fill="#e2703a"/><rect x="226" y="92" width="10" height="100" rx="4" fill="none" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><path d="M196,120 L202,200 L260,200 L266,120" fill="none" stroke="#6b8fa8" stroke-width="3" stroke-linejoin="round"/><line x1="208" y1="130" x2="211" y2="186" stroke="#ffffff" stroke-width="3" opacity="0.8"/><use href="#art-eye" x="445" y="89" width="70" height="42"/><path class="anim-flow" d="M242,120 L448,110" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="364.289,114.064 348.359,120.23 347.837,109.47" fill="#f2a33a"/><path d="M512,104 q20,-4 24,-30" fill="none" stroke="#c1552a" stroke-width="3"/><ellipse cx="500" cy="50" rx="40" ry="28" fill="#f4b6c2" stroke="#22301F" stroke-width="2.5"/><path d="M472,46 q10,-14 20,0 t20,0 M480,60 q10,-10 20,0 t16,0" fill="none" stroke="#c46a7f" stroke-width="2.5"/><text x="436" y="40" text-anchor="middle" font-size="15" fill="#c46a7f" font-family="'Baloo 2', sans-serif" font-weight="800">brain</text><text x="330" y="160" text-anchor="middle" font-size="15" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">&#8592; came in a straight line</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">4</span>Your <strong>brain</strong> turns it into a picture. It always assumes the light came to you in a <strong>straight line</strong>.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-gold">
+          <div class="callout-icon" data-mascot="curious" data-mascot-size="42" style="width: 48px; height: 54px; overflow: visible;"></div>
+          <div class="callout-body">
+            <h3>A clue</h3>
+            <p>Your brain thinks light <strong>always</strong> travels in a straight line. What if the light changes direction on its way to your eye?</p>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <p><strong>Quick check:</strong> You can see a book on your desk because&hellip;</p>
+          <div class="question-block">
+          <div class="choice-grid compact" data-mode="reveal" data-explain="Your eyes catch light. Light bounces off the book and travels into them.">
+            <button class="choice-btn" type="button" data-correct="true">light bounces off the book and into your eyes<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">your eyes send out beams that hit the book<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">the book makes its own light<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+          </div>
+        </div>
+
+        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span></button>
+      </section>
+
+      <section class="step-card" data-step="7">
+        <div class="step-header">
+          <span class="step-number">Step 7</span>
+          <h2>&#128256; Discover: light can bend</h2>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">Light travels in straight lines&hellip; until it moves into a material where its speed changes. Here's a way to picture why it turns:</p>
+        </div>
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Seen from above: a toy car rolls at a slant across a smooth floor toward a carpet">
+<rect x="0" y="0" width="560" height="95" fill="#efe6d6"/><line x1="0" y1="25" x2="560" y2="25" stroke="#e2d6c1" stroke-width="2"/><line x1="0" y1="50" x2="560" y2="50" stroke="#e2d6c1" stroke-width="2"/><line x1="0" y1="75" x2="560" y2="75" stroke="#e2d6c1" stroke-width="2"/><rect x="0" y="95" width="560" height="135" fill="#9db8d3"/><circle cx="10" cy="105" r="2" fill="#86a3c2"/><circle cx="10" cy="123" r="2" fill="#86a3c2"/><circle cx="10" cy="141" r="2" fill="#86a3c2"/><circle cx="10" cy="159" r="2" fill="#86a3c2"/><circle cx="10" cy="177" r="2" fill="#86a3c2"/><circle cx="10" cy="195" r="2" fill="#86a3c2"/><circle cx="10" cy="213" r="2" fill="#86a3c2"/><circle cx="30" cy="105" r="2" fill="#86a3c2"/><circle cx="30" cy="123" r="2" fill="#86a3c2"/><circle cx="30" cy="141" r="2" fill="#86a3c2"/><circle cx="30" cy="159" r="2" fill="#86a3c2"/><circle cx="30" cy="177" r="2" fill="#86a3c2"/><circle cx="30" cy="195" r="2" fill="#86a3c2"/><circle cx="30" cy="213" r="2" fill="#86a3c2"/><circle cx="50" cy="105" r="2" fill="#86a3c2"/><circle cx="50" cy="123" r="2" fill="#86a3c2"/><circle cx="50" cy="141" r="2" fill="#86a3c2"/><circle cx="50" cy="159" r="2" fill="#86a3c2"/><circle cx="50" cy="177" r="2" fill="#86a3c2"/><circle cx="50" cy="195" r="2" fill="#86a3c2"/><circle cx="50" cy="213" r="2" fill="#86a3c2"/><circle cx="70" cy="105" r="2" fill="#86a3c2"/><circle cx="70" cy="123" r="2" fill="#86a3c2"/><circle cx="70" cy="141" r="2" fill="#86a3c2"/><circle cx="70" cy="159" r="2" fill="#86a3c2"/><circle cx="70" cy="177" r="2" fill="#86a3c2"/><circle cx="70" cy="195" r="2" fill="#86a3c2"/><circle cx="70" cy="213" r="2" fill="#86a3c2"/><circle cx="90" cy="105" r="2" fill="#86a3c2"/><circle cx="90" cy="123" r="2" fill="#86a3c2"/><circle cx="90" cy="141" r="2" fill="#86a3c2"/><circle cx="90" cy="159" r="2" fill="#86a3c2"/><circle cx="90" cy="177" r="2" fill="#86a3c2"/><circle cx="90" cy="195" r="2" fill="#86a3c2"/><circle cx="90" cy="213" r="2" fill="#86a3c2"/><circle cx="110" cy="105" r="2" fill="#86a3c2"/><circle cx="110" cy="123" r="2" fill="#86a3c2"/><circle cx="110" cy="141" r="2" fill="#86a3c2"/><circle cx="110" cy="159" r="2" fill="#86a3c2"/><circle cx="110" cy="177" r="2" fill="#86a3c2"/><circle cx="110" cy="195" r="2" fill="#86a3c2"/><circle cx="110" cy="213" r="2" fill="#86a3c2"/><circle cx="130" cy="105" r="2" fill="#86a3c2"/><circle cx="130" cy="123" r="2" fill="#86a3c2"/><circle cx="130" cy="141" r="2" fill="#86a3c2"/><circle cx="130" cy="159" r="2" fill="#86a3c2"/><circle cx="130" cy="177" r="2" fill="#86a3c2"/><circle cx="130" cy="195" r="2" fill="#86a3c2"/><circle cx="130" cy="213" r="2" fill="#86a3c2"/><circle cx="150" cy="105" r="2" fill="#86a3c2"/><circle cx="150" cy="123" r="2" fill="#86a3c2"/><circle cx="150" cy="141" r="2" fill="#86a3c2"/><circle cx="150" cy="159" r="2" fill="#86a3c2"/><circle cx="150" cy="177" r="2" fill="#86a3c2"/><circle cx="150" cy="195" r="2" fill="#86a3c2"/><circle cx="150" cy="213" r="2" fill="#86a3c2"/><circle cx="170" cy="105" r="2" fill="#86a3c2"/><circle cx="170" cy="123" r="2" fill="#86a3c2"/><circle cx="170" cy="141" r="2" fill="#86a3c2"/><circle cx="170" cy="159" r="2" fill="#86a3c2"/><circle cx="170" cy="177" r="2" fill="#86a3c2"/><circle cx="170" cy="195" r="2" fill="#86a3c2"/><circle cx="170" cy="213" r="2" fill="#86a3c2"/><circle cx="190" cy="105" r="2" fill="#86a3c2"/><circle cx="190" cy="123" r="2" fill="#86a3c2"/><circle cx="190" cy="141" r="2" fill="#86a3c2"/><circle cx="190" cy="159" r="2" fill="#86a3c2"/><circle cx="190" cy="177" r="2" fill="#86a3c2"/><circle cx="190" cy="195" r="2" fill="#86a3c2"/><circle cx="190" cy="213" r="2" fill="#86a3c2"/><circle cx="210" cy="105" r="2" fill="#86a3c2"/><circle cx="210" cy="123" r="2" fill="#86a3c2"/><circle cx="210" cy="141" r="2" fill="#86a3c2"/><circle cx="210" cy="159" r="2" fill="#86a3c2"/><circle cx="210" cy="177" r="2" fill="#86a3c2"/><circle cx="210" cy="195" r="2" fill="#86a3c2"/><circle cx="210" cy="213" r="2" fill="#86a3c2"/><circle cx="230" cy="105" r="2" fill="#86a3c2"/><circle cx="230" cy="123" r="2" fill="#86a3c2"/><circle cx="230" cy="141" r="2" fill="#86a3c2"/><circle cx="230" cy="159" r="2" fill="#86a3c2"/><circle cx="230" cy="177" r="2" fill="#86a3c2"/><circle cx="230" cy="195" r="2" fill="#86a3c2"/><circle cx="230" cy="213" r="2" fill="#86a3c2"/><circle cx="250" cy="105" r="2" fill="#86a3c2"/><circle cx="250" cy="123" r="2" fill="#86a3c2"/><circle cx="250" cy="141" r="2" fill="#86a3c2"/><circle cx="250" cy="159" r="2" fill="#86a3c2"/><circle cx="250" cy="177" r="2" fill="#86a3c2"/><circle cx="250" cy="195" r="2" fill="#86a3c2"/><circle cx="250" cy="213" r="2" fill="#86a3c2"/><circle cx="270" cy="105" r="2" fill="#86a3c2"/><circle cx="270" cy="123" r="2" fill="#86a3c2"/><circle cx="270" cy="141" r="2" fill="#86a3c2"/><circle cx="270" cy="159" r="2" fill="#86a3c2"/><circle cx="270" cy="177" r="2" fill="#86a3c2"/><circle cx="270" cy="195" r="2" fill="#86a3c2"/><circle cx="270" cy="213" r="2" fill="#86a3c2"/><circle cx="290" cy="105" r="2" fill="#86a3c2"/><circle cx="290" cy="123" r="2" fill="#86a3c2"/><circle cx="290" cy="141" r="2" fill="#86a3c2"/><circle cx="290" cy="159" r="2" fill="#86a3c2"/><circle cx="290" cy="177" r="2" fill="#86a3c2"/><circle cx="290" cy="195" r="2" fill="#86a3c2"/><circle cx="290" cy="213" r="2" fill="#86a3c2"/><circle cx="310" cy="105" r="2" fill="#86a3c2"/><circle cx="310" cy="123" r="2" fill="#86a3c2"/><circle cx="310" cy="141" r="2" fill="#86a3c2"/><circle cx="310" cy="159" r="2" fill="#86a3c2"/><circle cx="310" cy="177" r="2" fill="#86a3c2"/><circle cx="310" cy="195" r="2" fill="#86a3c2"/><circle cx="310" cy="213" r="2" fill="#86a3c2"/><circle cx="330" cy="105" r="2" fill="#86a3c2"/><circle cx="330" cy="123" r="2" fill="#86a3c2"/><circle cx="330" cy="141" r="2" fill="#86a3c2"/><circle cx="330" cy="159" r="2" fill="#86a3c2"/><circle cx="330" cy="177" r="2" fill="#86a3c2"/><circle cx="330" cy="195" r="2" fill="#86a3c2"/><circle cx="330" cy="213" r="2" fill="#86a3c2"/><circle cx="350" cy="105" r="2" fill="#86a3c2"/><circle cx="350" cy="123" r="2" fill="#86a3c2"/><circle cx="350" cy="141" r="2" fill="#86a3c2"/><circle cx="350" cy="159" r="2" fill="#86a3c2"/><circle cx="350" cy="177" r="2" fill="#86a3c2"/><circle cx="350" cy="195" r="2" fill="#86a3c2"/><circle cx="350" cy="213" r="2" fill="#86a3c2"/><circle cx="370" cy="105" r="2" fill="#86a3c2"/><circle cx="370" cy="123" r="2" fill="#86a3c2"/><circle cx="370" cy="141" r="2" fill="#86a3c2"/><circle cx="370" cy="159" r="2" fill="#86a3c2"/><circle cx="370" cy="177" r="2" fill="#86a3c2"/><circle cx="370" cy="195" r="2" fill="#86a3c2"/><circle cx="370" cy="213" r="2" fill="#86a3c2"/><circle cx="390" cy="105" r="2" fill="#86a3c2"/><circle cx="390" cy="123" r="2" fill="#86a3c2"/><circle cx="390" cy="141" r="2" fill="#86a3c2"/><circle cx="390" cy="159" r="2" fill="#86a3c2"/><circle cx="390" cy="177" r="2" fill="#86a3c2"/><circle cx="390" cy="195" r="2" fill="#86a3c2"/><circle cx="390" cy="213" r="2" fill="#86a3c2"/><circle cx="410" cy="105" r="2" fill="#86a3c2"/><circle cx="410" cy="123" r="2" fill="#86a3c2"/><circle cx="410" cy="141" r="2" fill="#86a3c2"/><circle cx="410" cy="159" r="2" fill="#86a3c2"/><circle cx="410" cy="177" r="2" fill="#86a3c2"/><circle cx="410" cy="195" r="2" fill="#86a3c2"/><circle cx="410" cy="213" r="2" fill="#86a3c2"/><circle cx="430" cy="105" r="2" fill="#86a3c2"/><circle cx="430" cy="123" r="2" fill="#86a3c2"/><circle cx="430" cy="141" r="2" fill="#86a3c2"/><circle cx="430" cy="159" r="2" fill="#86a3c2"/><circle cx="430" cy="177" r="2" fill="#86a3c2"/><circle cx="430" cy="195" r="2" fill="#86a3c2"/><circle cx="430" cy="213" r="2" fill="#86a3c2"/><circle cx="450" cy="105" r="2" fill="#86a3c2"/><circle cx="450" cy="123" r="2" fill="#86a3c2"/><circle cx="450" cy="141" r="2" fill="#86a3c2"/><circle cx="450" cy="159" r="2" fill="#86a3c2"/><circle cx="450" cy="177" r="2" fill="#86a3c2"/><circle cx="450" cy="195" r="2" fill="#86a3c2"/><circle cx="450" cy="213" r="2" fill="#86a3c2"/><circle cx="470" cy="105" r="2" fill="#86a3c2"/><circle cx="470" cy="123" r="2" fill="#86a3c2"/><circle cx="470" cy="141" r="2" fill="#86a3c2"/><circle cx="470" cy="159" r="2" fill="#86a3c2"/><circle cx="470" cy="177" r="2" fill="#86a3c2"/><circle cx="470" cy="195" r="2" fill="#86a3c2"/><circle cx="470" cy="213" r="2" fill="#86a3c2"/><circle cx="490" cy="105" r="2" fill="#86a3c2"/><circle cx="490" cy="123" r="2" fill="#86a3c2"/><circle cx="490" cy="141" r="2" fill="#86a3c2"/><circle cx="490" cy="159" r="2" fill="#86a3c2"/><circle cx="490" cy="177" r="2" fill="#86a3c2"/><circle cx="490" cy="195" r="2" fill="#86a3c2"/><circle cx="490" cy="213" r="2" fill="#86a3c2"/><circle cx="510" cy="105" r="2" fill="#86a3c2"/><circle cx="510" cy="123" r="2" fill="#86a3c2"/><circle cx="510" cy="141" r="2" fill="#86a3c2"/><circle cx="510" cy="159" r="2" fill="#86a3c2"/><circle cx="510" cy="177" r="2" fill="#86a3c2"/><circle cx="510" cy="195" r="2" fill="#86a3c2"/><circle cx="510" cy="213" r="2" fill="#86a3c2"/><circle cx="530" cy="105" r="2" fill="#86a3c2"/><circle cx="530" cy="123" r="2" fill="#86a3c2"/><circle cx="530" cy="141" r="2" fill="#86a3c2"/><circle cx="530" cy="159" r="2" fill="#86a3c2"/><circle cx="530" cy="177" r="2" fill="#86a3c2"/><circle cx="530" cy="195" r="2" fill="#86a3c2"/><circle cx="530" cy="213" r="2" fill="#86a3c2"/><circle cx="550" cy="105" r="2" fill="#86a3c2"/><circle cx="550" cy="123" r="2" fill="#86a3c2"/><circle cx="550" cy="141" r="2" fill="#86a3c2"/><circle cx="550" cy="159" r="2" fill="#86a3c2"/><circle cx="550" cy="177" r="2" fill="#86a3c2"/><circle cx="550" cy="195" r="2" fill="#86a3c2"/><circle cx="550" cy="213" r="2" fill="#86a3c2"/><line x1="0" y1="95" x2="560" y2="95" stroke="#6f8fb3" stroke-width="3"/><text x="470" y="30" text-anchor="middle" font-size="16" fill="#7a5738" font-family="'Baloo 2', sans-serif" font-weight="800">smooth floor</text><text x="470" y="48" text-anchor="middle" font-size="13" fill="#7a5738" font-family="'Baloo 2', sans-serif" font-weight="800">rolls fast</text><text x="470" y="208" text-anchor="middle" font-size="16" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">carpet</text><text x="470" y="224" text-anchor="middle" font-size="13" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">rolls slowly</text><line x1="60" y1="-30" x2="112" y2="22" fill="none" stroke="#a98b6a" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><g transform="translate(130 40) rotate(45)"><rect x="-22" y="-20.5" width="14" height="7" rx="2" fill="#22301F"/><rect x="8" y="-20.5" width="14" height="7" rx="2" fill="#22301F"/><rect x="-22" y="13.5" width="14" height="7" rx="2" fill="#22301F"/><rect x="8" y="13.5" width="14" height="7" rx="2" fill="#22301F"/><rect x="-30" y="-15" width="60" height="30" rx="10" fill="#e2703a" stroke="#22301F" stroke-width="2.5"/><rect x="2" y="-11" width="12" height="22" rx="4" fill="#cfe8f7" stroke="#22301F" stroke-width="1.5"/><rect x="-20" y="-11" width="16" height="22" rx="4" fill="#c1552a"/></g><line x1="164" y1="74" x2="181.757" y2="91.7574" stroke="#22301F" stroke-width="3.5" stroke-linecap="round"/><polygon points="186,96 174.485,92.6215 182.622,84.4854" fill="#22301F"/><text x="300" y="30" text-anchor="middle" font-size="13" fill="#7a8a99" font-family="'Baloo 2', sans-serif" font-weight="800">seen from above</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>Picture a toy car, seen from above, rolling at a <strong>slant</strong> across a smooth floor toward a carpet.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="One front wheel reaches the carpet first and slows down, so the car starts to turn">
+<rect x="0" y="0" width="560" height="95" fill="#efe6d6"/><line x1="0" y1="25" x2="560" y2="25" stroke="#e2d6c1" stroke-width="2"/><line x1="0" y1="50" x2="560" y2="50" stroke="#e2d6c1" stroke-width="2"/><line x1="0" y1="75" x2="560" y2="75" stroke="#e2d6c1" stroke-width="2"/><rect x="0" y="95" width="560" height="135" fill="#9db8d3"/><circle cx="10" cy="105" r="2" fill="#86a3c2"/><circle cx="10" cy="123" r="2" fill="#86a3c2"/><circle cx="10" cy="141" r="2" fill="#86a3c2"/><circle cx="10" cy="159" r="2" fill="#86a3c2"/><circle cx="10" cy="177" r="2" fill="#86a3c2"/><circle cx="10" cy="195" r="2" fill="#86a3c2"/><circle cx="10" cy="213" r="2" fill="#86a3c2"/><circle cx="30" cy="105" r="2" fill="#86a3c2"/><circle cx="30" cy="123" r="2" fill="#86a3c2"/><circle cx="30" cy="141" r="2" fill="#86a3c2"/><circle cx="30" cy="159" r="2" fill="#86a3c2"/><circle cx="30" cy="177" r="2" fill="#86a3c2"/><circle cx="30" cy="195" r="2" fill="#86a3c2"/><circle cx="30" cy="213" r="2" fill="#86a3c2"/><circle cx="50" cy="105" r="2" fill="#86a3c2"/><circle cx="50" cy="123" r="2" fill="#86a3c2"/><circle cx="50" cy="141" r="2" fill="#86a3c2"/><circle cx="50" cy="159" r="2" fill="#86a3c2"/><circle cx="50" cy="177" r="2" fill="#86a3c2"/><circle cx="50" cy="195" r="2" fill="#86a3c2"/><circle cx="50" cy="213" r="2" fill="#86a3c2"/><circle cx="70" cy="105" r="2" fill="#86a3c2"/><circle cx="70" cy="123" r="2" fill="#86a3c2"/><circle cx="70" cy="141" r="2" fill="#86a3c2"/><circle cx="70" cy="159" r="2" fill="#86a3c2"/><circle cx="70" cy="177" r="2" fill="#86a3c2"/><circle cx="70" cy="195" r="2" fill="#86a3c2"/><circle cx="70" cy="213" r="2" fill="#86a3c2"/><circle cx="90" cy="105" r="2" fill="#86a3c2"/><circle cx="90" cy="123" r="2" fill="#86a3c2"/><circle cx="90" cy="141" r="2" fill="#86a3c2"/><circle cx="90" cy="159" r="2" fill="#86a3c2"/><circle cx="90" cy="177" r="2" fill="#86a3c2"/><circle cx="90" cy="195" r="2" fill="#86a3c2"/><circle cx="90" cy="213" r="2" fill="#86a3c2"/><circle cx="110" cy="105" r="2" fill="#86a3c2"/><circle cx="110" cy="123" r="2" fill="#86a3c2"/><circle cx="110" cy="141" r="2" fill="#86a3c2"/><circle cx="110" cy="159" r="2" fill="#86a3c2"/><circle cx="110" cy="177" r="2" fill="#86a3c2"/><circle cx="110" cy="195" r="2" fill="#86a3c2"/><circle cx="110" cy="213" r="2" fill="#86a3c2"/><circle cx="130" cy="105" r="2" fill="#86a3c2"/><circle cx="130" cy="123" r="2" fill="#86a3c2"/><circle cx="130" cy="141" r="2" fill="#86a3c2"/><circle cx="130" cy="159" r="2" fill="#86a3c2"/><circle cx="130" cy="177" r="2" fill="#86a3c2"/><circle cx="130" cy="195" r="2" fill="#86a3c2"/><circle cx="130" cy="213" r="2" fill="#86a3c2"/><circle cx="150" cy="105" r="2" fill="#86a3c2"/><circle cx="150" cy="123" r="2" fill="#86a3c2"/><circle cx="150" cy="141" r="2" fill="#86a3c2"/><circle cx="150" cy="159" r="2" fill="#86a3c2"/><circle cx="150" cy="177" r="2" fill="#86a3c2"/><circle cx="150" cy="195" r="2" fill="#86a3c2"/><circle cx="150" cy="213" r="2" fill="#86a3c2"/><circle cx="170" cy="105" r="2" fill="#86a3c2"/><circle cx="170" cy="123" r="2" fill="#86a3c2"/><circle cx="170" cy="141" r="2" fill="#86a3c2"/><circle cx="170" cy="159" r="2" fill="#86a3c2"/><circle cx="170" cy="177" r="2" fill="#86a3c2"/><circle cx="170" cy="195" r="2" fill="#86a3c2"/><circle cx="170" cy="213" r="2" fill="#86a3c2"/><circle cx="190" cy="105" r="2" fill="#86a3c2"/><circle cx="190" cy="123" r="2" fill="#86a3c2"/><circle cx="190" cy="141" r="2" fill="#86a3c2"/><circle cx="190" cy="159" r="2" fill="#86a3c2"/><circle cx="190" cy="177" r="2" fill="#86a3c2"/><circle cx="190" cy="195" r="2" fill="#86a3c2"/><circle cx="190" cy="213" r="2" fill="#86a3c2"/><circle cx="210" cy="105" r="2" fill="#86a3c2"/><circle cx="210" cy="123" r="2" fill="#86a3c2"/><circle cx="210" cy="141" r="2" fill="#86a3c2"/><circle cx="210" cy="159" r="2" fill="#86a3c2"/><circle cx="210" cy="177" r="2" fill="#86a3c2"/><circle cx="210" cy="195" r="2" fill="#86a3c2"/><circle cx="210" cy="213" r="2" fill="#86a3c2"/><circle cx="230" cy="105" r="2" fill="#86a3c2"/><circle cx="230" cy="123" r="2" fill="#86a3c2"/><circle cx="230" cy="141" r="2" fill="#86a3c2"/><circle cx="230" cy="159" r="2" fill="#86a3c2"/><circle cx="230" cy="177" r="2" fill="#86a3c2"/><circle cx="230" cy="195" r="2" fill="#86a3c2"/><circle cx="230" cy="213" r="2" fill="#86a3c2"/><circle cx="250" cy="105" r="2" fill="#86a3c2"/><circle cx="250" cy="123" r="2" fill="#86a3c2"/><circle cx="250" cy="141" r="2" fill="#86a3c2"/><circle cx="250" cy="159" r="2" fill="#86a3c2"/><circle cx="250" cy="177" r="2" fill="#86a3c2"/><circle cx="250" cy="195" r="2" fill="#86a3c2"/><circle cx="250" cy="213" r="2" fill="#86a3c2"/><circle cx="270" cy="105" r="2" fill="#86a3c2"/><circle cx="270" cy="123" r="2" fill="#86a3c2"/><circle cx="270" cy="141" r="2" fill="#86a3c2"/><circle cx="270" cy="159" r="2" fill="#86a3c2"/><circle cx="270" cy="177" r="2" fill="#86a3c2"/><circle cx="270" cy="195" r="2" fill="#86a3c2"/><circle cx="270" cy="213" r="2" fill="#86a3c2"/><circle cx="290" cy="105" r="2" fill="#86a3c2"/><circle cx="290" cy="123" r="2" fill="#86a3c2"/><circle cx="290" cy="141" r="2" fill="#86a3c2"/><circle cx="290" cy="159" r="2" fill="#86a3c2"/><circle cx="290" cy="177" r="2" fill="#86a3c2"/><circle cx="290" cy="195" r="2" fill="#86a3c2"/><circle cx="290" cy="213" r="2" fill="#86a3c2"/><circle cx="310" cy="105" r="2" fill="#86a3c2"/><circle cx="310" cy="123" r="2" fill="#86a3c2"/><circle cx="310" cy="141" r="2" fill="#86a3c2"/><circle cx="310" cy="159" r="2" fill="#86a3c2"/><circle cx="310" cy="177" r="2" fill="#86a3c2"/><circle cx="310" cy="195" r="2" fill="#86a3c2"/><circle cx="310" cy="213" r="2" fill="#86a3c2"/><circle cx="330" cy="105" r="2" fill="#86a3c2"/><circle cx="330" cy="123" r="2" fill="#86a3c2"/><circle cx="330" cy="141" r="2" fill="#86a3c2"/><circle cx="330" cy="159" r="2" fill="#86a3c2"/><circle cx="330" cy="177" r="2" fill="#86a3c2"/><circle cx="330" cy="195" r="2" fill="#86a3c2"/><circle cx="330" cy="213" r="2" fill="#86a3c2"/><circle cx="350" cy="105" r="2" fill="#86a3c2"/><circle cx="350" cy="123" r="2" fill="#86a3c2"/><circle cx="350" cy="141" r="2" fill="#86a3c2"/><circle cx="350" cy="159" r="2" fill="#86a3c2"/><circle cx="350" cy="177" r="2" fill="#86a3c2"/><circle cx="350" cy="195" r="2" fill="#86a3c2"/><circle cx="350" cy="213" r="2" fill="#86a3c2"/><circle cx="370" cy="105" r="2" fill="#86a3c2"/><circle cx="370" cy="123" r="2" fill="#86a3c2"/><circle cx="370" cy="141" r="2" fill="#86a3c2"/><circle cx="370" cy="159" r="2" fill="#86a3c2"/><circle cx="370" cy="177" r="2" fill="#86a3c2"/><circle cx="370" cy="195" r="2" fill="#86a3c2"/><circle cx="370" cy="213" r="2" fill="#86a3c2"/><circle cx="390" cy="105" r="2" fill="#86a3c2"/><circle cx="390" cy="123" r="2" fill="#86a3c2"/><circle cx="390" cy="141" r="2" fill="#86a3c2"/><circle cx="390" cy="159" r="2" fill="#86a3c2"/><circle cx="390" cy="177" r="2" fill="#86a3c2"/><circle cx="390" cy="195" r="2" fill="#86a3c2"/><circle cx="390" cy="213" r="2" fill="#86a3c2"/><circle cx="410" cy="105" r="2" fill="#86a3c2"/><circle cx="410" cy="123" r="2" fill="#86a3c2"/><circle cx="410" cy="141" r="2" fill="#86a3c2"/><circle cx="410" cy="159" r="2" fill="#86a3c2"/><circle cx="410" cy="177" r="2" fill="#86a3c2"/><circle cx="410" cy="195" r="2" fill="#86a3c2"/><circle cx="410" cy="213" r="2" fill="#86a3c2"/><circle cx="430" cy="105" r="2" fill="#86a3c2"/><circle cx="430" cy="123" r="2" fill="#86a3c2"/><circle cx="430" cy="141" r="2" fill="#86a3c2"/><circle cx="430" cy="159" r="2" fill="#86a3c2"/><circle cx="430" cy="177" r="2" fill="#86a3c2"/><circle cx="430" cy="195" r="2" fill="#86a3c2"/><circle cx="430" cy="213" r="2" fill="#86a3c2"/><circle cx="450" cy="105" r="2" fill="#86a3c2"/><circle cx="450" cy="123" r="2" fill="#86a3c2"/><circle cx="450" cy="141" r="2" fill="#86a3c2"/><circle cx="450" cy="159" r="2" fill="#86a3c2"/><circle cx="450" cy="177" r="2" fill="#86a3c2"/><circle cx="450" cy="195" r="2" fill="#86a3c2"/><circle cx="450" cy="213" r="2" fill="#86a3c2"/><circle cx="470" cy="105" r="2" fill="#86a3c2"/><circle cx="470" cy="123" r="2" fill="#86a3c2"/><circle cx="470" cy="141" r="2" fill="#86a3c2"/><circle cx="470" cy="159" r="2" fill="#86a3c2"/><circle cx="470" cy="177" r="2" fill="#86a3c2"/><circle cx="470" cy="195" r="2" fill="#86a3c2"/><circle cx="470" cy="213" r="2" fill="#86a3c2"/><circle cx="490" cy="105" r="2" fill="#86a3c2"/><circle cx="490" cy="123" r="2" fill="#86a3c2"/><circle cx="490" cy="141" r="2" fill="#86a3c2"/><circle cx="490" cy="159" r="2" fill="#86a3c2"/><circle cx="490" cy="177" r="2" fill="#86a3c2"/><circle cx="490" cy="195" r="2" fill="#86a3c2"/><circle cx="490" cy="213" r="2" fill="#86a3c2"/><circle cx="510" cy="105" r="2" fill="#86a3c2"/><circle cx="510" cy="123" r="2" fill="#86a3c2"/><circle cx="510" cy="141" r="2" fill="#86a3c2"/><circle cx="510" cy="159" r="2" fill="#86a3c2"/><circle cx="510" cy="177" r="2" fill="#86a3c2"/><circle cx="510" cy="195" r="2" fill="#86a3c2"/><circle cx="510" cy="213" r="2" fill="#86a3c2"/><circle cx="530" cy="105" r="2" fill="#86a3c2"/><circle cx="530" cy="123" r="2" fill="#86a3c2"/><circle cx="530" cy="141" r="2" fill="#86a3c2"/><circle cx="530" cy="159" r="2" fill="#86a3c2"/><circle cx="530" cy="177" r="2" fill="#86a3c2"/><circle cx="530" cy="195" r="2" fill="#86a3c2"/><circle cx="530" cy="213" r="2" fill="#86a3c2"/><circle cx="550" cy="105" r="2" fill="#86a3c2"/><circle cx="550" cy="123" r="2" fill="#86a3c2"/><circle cx="550" cy="141" r="2" fill="#86a3c2"/><circle cx="550" cy="159" r="2" fill="#86a3c2"/><circle cx="550" cy="177" r="2" fill="#86a3c2"/><circle cx="550" cy="195" r="2" fill="#86a3c2"/><circle cx="550" cy="213" r="2" fill="#86a3c2"/><line x1="0" y1="95" x2="560" y2="95" stroke="#6f8fb3" stroke-width="3"/><text x="470" y="30" text-anchor="middle" font-size="16" fill="#7a5738" font-family="'Baloo 2', sans-serif" font-weight="800">smooth floor</text><text x="470" y="48" text-anchor="middle" font-size="13" fill="#7a5738" font-family="'Baloo 2', sans-serif" font-weight="800">rolls fast</text><text x="470" y="208" text-anchor="middle" font-size="16" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">carpet</text><text x="470" y="224" text-anchor="middle" font-size="13" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">rolls slowly</text><line x1="60" y1="-30" x2="160" y2="70" fill="none" stroke="#a98b6a" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><g transform="translate(178 84) rotate(52)"><rect x="-22" y="-20.5" width="14" height="7" rx="2" fill="#22301F"/><rect x="8" y="-20.5" width="14" height="7" rx="2" fill="#22301F"/><rect x="-22" y="13.5" width="14" height="7" rx="2" fill="#22301F"/><rect x="8" y="13.5" width="14" height="7" rx="2" fill="#22301F"/><rect x="-30" y="-15" width="60" height="30" rx="10" fill="#e2703a" stroke="#22301F" stroke-width="2.5"/><rect x="2" y="-11" width="12" height="22" rx="4" fill="#cfe8f7" stroke="#22301F" stroke-width="1.5"/><rect x="-20" y="-11" width="16" height="22" rx="4" fill="#c1552a"/><circle cx="15" cy="17" r="12" fill="none" stroke="#c1552a" stroke-width="3"/></g><line x1="184" y1="114" x2="240" y2="150" stroke="#ffffff" stroke-width="2.5"/><text x="246" y="156" text-anchor="start" font-size="15" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">this wheel slows down first</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>One front wheel reaches the carpet <strong>first</strong> and slows down. The other wheels are still rolling fast&hellip;</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The car's path bends where it meets the carpet. A dashed line shows where it would have gone without turning">
+<rect x="0" y="0" width="560" height="95" fill="#efe6d6"/><line x1="0" y1="25" x2="560" y2="25" stroke="#e2d6c1" stroke-width="2"/><line x1="0" y1="50" x2="560" y2="50" stroke="#e2d6c1" stroke-width="2"/><line x1="0" y1="75" x2="560" y2="75" stroke="#e2d6c1" stroke-width="2"/><rect x="0" y="95" width="560" height="135" fill="#9db8d3"/><circle cx="10" cy="105" r="2" fill="#86a3c2"/><circle cx="10" cy="123" r="2" fill="#86a3c2"/><circle cx="10" cy="141" r="2" fill="#86a3c2"/><circle cx="10" cy="159" r="2" fill="#86a3c2"/><circle cx="10" cy="177" r="2" fill="#86a3c2"/><circle cx="10" cy="195" r="2" fill="#86a3c2"/><circle cx="10" cy="213" r="2" fill="#86a3c2"/><circle cx="30" cy="105" r="2" fill="#86a3c2"/><circle cx="30" cy="123" r="2" fill="#86a3c2"/><circle cx="30" cy="141" r="2" fill="#86a3c2"/><circle cx="30" cy="159" r="2" fill="#86a3c2"/><circle cx="30" cy="177" r="2" fill="#86a3c2"/><circle cx="30" cy="195" r="2" fill="#86a3c2"/><circle cx="30" cy="213" r="2" fill="#86a3c2"/><circle cx="50" cy="105" r="2" fill="#86a3c2"/><circle cx="50" cy="123" r="2" fill="#86a3c2"/><circle cx="50" cy="141" r="2" fill="#86a3c2"/><circle cx="50" cy="159" r="2" fill="#86a3c2"/><circle cx="50" cy="177" r="2" fill="#86a3c2"/><circle cx="50" cy="195" r="2" fill="#86a3c2"/><circle cx="50" cy="213" r="2" fill="#86a3c2"/><circle cx="70" cy="105" r="2" fill="#86a3c2"/><circle cx="70" cy="123" r="2" fill="#86a3c2"/><circle cx="70" cy="141" r="2" fill="#86a3c2"/><circle cx="70" cy="159" r="2" fill="#86a3c2"/><circle cx="70" cy="177" r="2" fill="#86a3c2"/><circle cx="70" cy="195" r="2" fill="#86a3c2"/><circle cx="70" cy="213" r="2" fill="#86a3c2"/><circle cx="90" cy="105" r="2" fill="#86a3c2"/><circle cx="90" cy="123" r="2" fill="#86a3c2"/><circle cx="90" cy="141" r="2" fill="#86a3c2"/><circle cx="90" cy="159" r="2" fill="#86a3c2"/><circle cx="90" cy="177" r="2" fill="#86a3c2"/><circle cx="90" cy="195" r="2" fill="#86a3c2"/><circle cx="90" cy="213" r="2" fill="#86a3c2"/><circle cx="110" cy="105" r="2" fill="#86a3c2"/><circle cx="110" cy="123" r="2" fill="#86a3c2"/><circle cx="110" cy="141" r="2" fill="#86a3c2"/><circle cx="110" cy="159" r="2" fill="#86a3c2"/><circle cx="110" cy="177" r="2" fill="#86a3c2"/><circle cx="110" cy="195" r="2" fill="#86a3c2"/><circle cx="110" cy="213" r="2" fill="#86a3c2"/><circle cx="130" cy="105" r="2" fill="#86a3c2"/><circle cx="130" cy="123" r="2" fill="#86a3c2"/><circle cx="130" cy="141" r="2" fill="#86a3c2"/><circle cx="130" cy="159" r="2" fill="#86a3c2"/><circle cx="130" cy="177" r="2" fill="#86a3c2"/><circle cx="130" cy="195" r="2" fill="#86a3c2"/><circle cx="130" cy="213" r="2" fill="#86a3c2"/><circle cx="150" cy="105" r="2" fill="#86a3c2"/><circle cx="150" cy="123" r="2" fill="#86a3c2"/><circle cx="150" cy="141" r="2" fill="#86a3c2"/><circle cx="150" cy="159" r="2" fill="#86a3c2"/><circle cx="150" cy="177" r="2" fill="#86a3c2"/><circle cx="150" cy="195" r="2" fill="#86a3c2"/><circle cx="150" cy="213" r="2" fill="#86a3c2"/><circle cx="170" cy="105" r="2" fill="#86a3c2"/><circle cx="170" cy="123" r="2" fill="#86a3c2"/><circle cx="170" cy="141" r="2" fill="#86a3c2"/><circle cx="170" cy="159" r="2" fill="#86a3c2"/><circle cx="170" cy="177" r="2" fill="#86a3c2"/><circle cx="170" cy="195" r="2" fill="#86a3c2"/><circle cx="170" cy="213" r="2" fill="#86a3c2"/><circle cx="190" cy="105" r="2" fill="#86a3c2"/><circle cx="190" cy="123" r="2" fill="#86a3c2"/><circle cx="190" cy="141" r="2" fill="#86a3c2"/><circle cx="190" cy="159" r="2" fill="#86a3c2"/><circle cx="190" cy="177" r="2" fill="#86a3c2"/><circle cx="190" cy="195" r="2" fill="#86a3c2"/><circle cx="190" cy="213" r="2" fill="#86a3c2"/><circle cx="210" cy="105" r="2" fill="#86a3c2"/><circle cx="210" cy="123" r="2" fill="#86a3c2"/><circle cx="210" cy="141" r="2" fill="#86a3c2"/><circle cx="210" cy="159" r="2" fill="#86a3c2"/><circle cx="210" cy="177" r="2" fill="#86a3c2"/><circle cx="210" cy="195" r="2" fill="#86a3c2"/><circle cx="210" cy="213" r="2" fill="#86a3c2"/><circle cx="230" cy="105" r="2" fill="#86a3c2"/><circle cx="230" cy="123" r="2" fill="#86a3c2"/><circle cx="230" cy="141" r="2" fill="#86a3c2"/><circle cx="230" cy="159" r="2" fill="#86a3c2"/><circle cx="230" cy="177" r="2" fill="#86a3c2"/><circle cx="230" cy="195" r="2" fill="#86a3c2"/><circle cx="230" cy="213" r="2" fill="#86a3c2"/><circle cx="250" cy="105" r="2" fill="#86a3c2"/><circle cx="250" cy="123" r="2" fill="#86a3c2"/><circle cx="250" cy="141" r="2" fill="#86a3c2"/><circle cx="250" cy="159" r="2" fill="#86a3c2"/><circle cx="250" cy="177" r="2" fill="#86a3c2"/><circle cx="250" cy="195" r="2" fill="#86a3c2"/><circle cx="250" cy="213" r="2" fill="#86a3c2"/><circle cx="270" cy="105" r="2" fill="#86a3c2"/><circle cx="270" cy="123" r="2" fill="#86a3c2"/><circle cx="270" cy="141" r="2" fill="#86a3c2"/><circle cx="270" cy="159" r="2" fill="#86a3c2"/><circle cx="270" cy="177" r="2" fill="#86a3c2"/><circle cx="270" cy="195" r="2" fill="#86a3c2"/><circle cx="270" cy="213" r="2" fill="#86a3c2"/><circle cx="290" cy="105" r="2" fill="#86a3c2"/><circle cx="290" cy="123" r="2" fill="#86a3c2"/><circle cx="290" cy="141" r="2" fill="#86a3c2"/><circle cx="290" cy="159" r="2" fill="#86a3c2"/><circle cx="290" cy="177" r="2" fill="#86a3c2"/><circle cx="290" cy="195" r="2" fill="#86a3c2"/><circle cx="290" cy="213" r="2" fill="#86a3c2"/><circle cx="310" cy="105" r="2" fill="#86a3c2"/><circle cx="310" cy="123" r="2" fill="#86a3c2"/><circle cx="310" cy="141" r="2" fill="#86a3c2"/><circle cx="310" cy="159" r="2" fill="#86a3c2"/><circle cx="310" cy="177" r="2" fill="#86a3c2"/><circle cx="310" cy="195" r="2" fill="#86a3c2"/><circle cx="310" cy="213" r="2" fill="#86a3c2"/><circle cx="330" cy="105" r="2" fill="#86a3c2"/><circle cx="330" cy="123" r="2" fill="#86a3c2"/><circle cx="330" cy="141" r="2" fill="#86a3c2"/><circle cx="330" cy="159" r="2" fill="#86a3c2"/><circle cx="330" cy="177" r="2" fill="#86a3c2"/><circle cx="330" cy="195" r="2" fill="#86a3c2"/><circle cx="330" cy="213" r="2" fill="#86a3c2"/><circle cx="350" cy="105" r="2" fill="#86a3c2"/><circle cx="350" cy="123" r="2" fill="#86a3c2"/><circle cx="350" cy="141" r="2" fill="#86a3c2"/><circle cx="350" cy="159" r="2" fill="#86a3c2"/><circle cx="350" cy="177" r="2" fill="#86a3c2"/><circle cx="350" cy="195" r="2" fill="#86a3c2"/><circle cx="350" cy="213" r="2" fill="#86a3c2"/><circle cx="370" cy="105" r="2" fill="#86a3c2"/><circle cx="370" cy="123" r="2" fill="#86a3c2"/><circle cx="370" cy="141" r="2" fill="#86a3c2"/><circle cx="370" cy="159" r="2" fill="#86a3c2"/><circle cx="370" cy="177" r="2" fill="#86a3c2"/><circle cx="370" cy="195" r="2" fill="#86a3c2"/><circle cx="370" cy="213" r="2" fill="#86a3c2"/><circle cx="390" cy="105" r="2" fill="#86a3c2"/><circle cx="390" cy="123" r="2" fill="#86a3c2"/><circle cx="390" cy="141" r="2" fill="#86a3c2"/><circle cx="390" cy="159" r="2" fill="#86a3c2"/><circle cx="390" cy="177" r="2" fill="#86a3c2"/><circle cx="390" cy="195" r="2" fill="#86a3c2"/><circle cx="390" cy="213" r="2" fill="#86a3c2"/><circle cx="410" cy="105" r="2" fill="#86a3c2"/><circle cx="410" cy="123" r="2" fill="#86a3c2"/><circle cx="410" cy="141" r="2" fill="#86a3c2"/><circle cx="410" cy="159" r="2" fill="#86a3c2"/><circle cx="410" cy="177" r="2" fill="#86a3c2"/><circle cx="410" cy="195" r="2" fill="#86a3c2"/><circle cx="410" cy="213" r="2" fill="#86a3c2"/><circle cx="430" cy="105" r="2" fill="#86a3c2"/><circle cx="430" cy="123" r="2" fill="#86a3c2"/><circle cx="430" cy="141" r="2" fill="#86a3c2"/><circle cx="430" cy="159" r="2" fill="#86a3c2"/><circle cx="430" cy="177" r="2" fill="#86a3c2"/><circle cx="430" cy="195" r="2" fill="#86a3c2"/><circle cx="430" cy="213" r="2" fill="#86a3c2"/><circle cx="450" cy="105" r="2" fill="#86a3c2"/><circle cx="450" cy="123" r="2" fill="#86a3c2"/><circle cx="450" cy="141" r="2" fill="#86a3c2"/><circle cx="450" cy="159" r="2" fill="#86a3c2"/><circle cx="450" cy="177" r="2" fill="#86a3c2"/><circle cx="450" cy="195" r="2" fill="#86a3c2"/><circle cx="450" cy="213" r="2" fill="#86a3c2"/><circle cx="470" cy="105" r="2" fill="#86a3c2"/><circle cx="470" cy="123" r="2" fill="#86a3c2"/><circle cx="470" cy="141" r="2" fill="#86a3c2"/><circle cx="470" cy="159" r="2" fill="#86a3c2"/><circle cx="470" cy="177" r="2" fill="#86a3c2"/><circle cx="470" cy="195" r="2" fill="#86a3c2"/><circle cx="470" cy="213" r="2" fill="#86a3c2"/><circle cx="490" cy="105" r="2" fill="#86a3c2"/><circle cx="490" cy="123" r="2" fill="#86a3c2"/><circle cx="490" cy="141" r="2" fill="#86a3c2"/><circle cx="490" cy="159" r="2" fill="#86a3c2"/><circle cx="490" cy="177" r="2" fill="#86a3c2"/><circle cx="490" cy="195" r="2" fill="#86a3c2"/><circle cx="490" cy="213" r="2" fill="#86a3c2"/><circle cx="510" cy="105" r="2" fill="#86a3c2"/><circle cx="510" cy="123" r="2" fill="#86a3c2"/><circle cx="510" cy="141" r="2" fill="#86a3c2"/><circle cx="510" cy="159" r="2" fill="#86a3c2"/><circle cx="510" cy="177" r="2" fill="#86a3c2"/><circle cx="510" cy="195" r="2" fill="#86a3c2"/><circle cx="510" cy="213" r="2" fill="#86a3c2"/><circle cx="530" cy="105" r="2" fill="#86a3c2"/><circle cx="530" cy="123" r="2" fill="#86a3c2"/><circle cx="530" cy="141" r="2" fill="#86a3c2"/><circle cx="530" cy="159" r="2" fill="#86a3c2"/><circle cx="530" cy="177" r="2" fill="#86a3c2"/><circle cx="530" cy="195" r="2" fill="#86a3c2"/><circle cx="530" cy="213" r="2" fill="#86a3c2"/><circle cx="550" cy="105" r="2" fill="#86a3c2"/><circle cx="550" cy="123" r="2" fill="#86a3c2"/><circle cx="550" cy="141" r="2" fill="#86a3c2"/><circle cx="550" cy="159" r="2" fill="#86a3c2"/><circle cx="550" cy="177" r="2" fill="#86a3c2"/><circle cx="550" cy="195" r="2" fill="#86a3c2"/><circle cx="550" cy="213" r="2" fill="#86a3c2"/><line x1="0" y1="95" x2="560" y2="95" stroke="#6f8fb3" stroke-width="3"/><text x="470" y="30" text-anchor="middle" font-size="16" fill="#7a5738" font-family="'Baloo 2', sans-serif" font-weight="800">smooth floor</text><text x="470" y="48" text-anchor="middle" font-size="13" fill="#7a5738" font-family="'Baloo 2', sans-serif" font-weight="800">rolls fast</text><text x="470" y="208" text-anchor="middle" font-size="16" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">carpet</text><text x="470" y="224" text-anchor="middle" font-size="13" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">rolls slowly</text><line x1="185" y1="95" x2="300" y2="210" stroke="#ffffff" stroke-width="3" stroke-dasharray="7 7"/><text x="306" y="214" text-anchor="start" font-size="14" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">without turning</text><polyline points="60,-30 185,95 212,178" fill="none" stroke="#e3a83b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="185" cy="95" r="9" fill="none" stroke="#c1552a" stroke-width="3"/><g transform="translate(216 190) rotate(72)"><rect x="-22" y="-20.5" width="14" height="7" rx="2" fill="#22301F"/><rect x="8" y="-20.5" width="14" height="7" rx="2" fill="#22301F"/><rect x="-22" y="13.5" width="14" height="7" rx="2" fill="#22301F"/><rect x="8" y="13.5" width="14" height="7" rx="2" fill="#22301F"/><rect x="-30" y="-15" width="60" height="30" rx="10" fill="#e2703a" stroke="#22301F" stroke-width="2.5"/><rect x="2" y="-11" width="12" height="22" rx="4" fill="#cfe8f7" stroke="#22301F" stroke-width="1.5"/><rect x="-20" y="-11" width="16" height="22" rx="4" fill="#c1552a"/></g><text x="100" y="170" text-anchor="middle" font-size="17" fill="#ffffff" font-family="'Baloo 2', sans-serif" font-weight="800">the car turned!</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>&hellip;so the whole car <strong>turns</strong>. Light does the same thing when it goes into water at a slant!</p>
+          </div>
+        </div>
+        <div class="text-box">
+          <p class="step-copy"><strong>So why does slowing down make light turn?</strong> A beam of light is <strong>wide</strong>, like the car. When it hits the water at a slant, one side of the beam gets into the water <strong>first</strong> and slows down. The other side is still in the air, moving fast. That makes the beam <strong>turn</strong>, just like the car!</p>
+        </div>
+        <div class="concept-visual">
+          <svg viewBox="0 0 560 230" role="img" aria-label="A wide beam of light entering water at a slant. The side already in the water slows down while the side still in the air keeps going fast, so the beam turns">
+            <rect x="0" y="0" width="560" height="120" fill="#e6f1f8"/><rect x="0" y="120" width="560" height="110" fill="#9fc3e0"/><polygon points="117.363,6.86292 230.5,120 329.5,120 216.363,6.86292" fill="#f6c453" opacity="0.45"/><polygon points="230.5,120 296.393,225.043 395.393,225.043 329.5,120" fill="#f6c453" opacity="0.45"/><line x1="0" y1="120" x2="560" y2="120" stroke="#4f8fbf" stroke-width="2.5"/><line x1="149.189" y1="38.679" x2="198.679" y2="-10.811" stroke="#e2703a" stroke-width="3" stroke-linecap="round"/><line x1="170.402" y1="59.8922" x2="219.892" y2="10.4022" stroke="#e2703a" stroke-width="3" stroke-linecap="round"/><line x1="191.615" y1="81.1054" x2="241.105" y2="31.6154" stroke="#e2703a" stroke-width="3" stroke-linecap="round"/><line x1="212.829" y1="102.319" x2="262.319" y2="52.8286" stroke="#e2703a" stroke-width="3" stroke-linecap="round"/><line x1="265.677" y1="176.204" x2="336.835" y2="131.566" stroke="#e2703a" stroke-width="3" stroke-linecap="round"/><line x1="277.368" y1="194.84" x2="348.526" y2="150.203" stroke="#e2703a" stroke-width="3" stroke-linecap="round"/><line x1="289.058" y1="213.477" x2="360.217" y2="168.84" stroke="#e2703a" stroke-width="3" stroke-linecap="round"/><polyline points="244.4,142.3 280,120 304.7,95.3" fill="none" stroke="#c1552a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><line x1="306" y1="88" x2="360" y2="62" stroke="#c1552a" stroke-width="2"/><text x="364" y="58" text-anchor="start" font-size="14" fill="#c1552a" font-family="'Baloo 2', sans-serif" font-weight="800">this side is still in the air: fast</text><line x1="240" y1="148" x2="170" y2="168" stroke="#22301F" stroke-width="2"/><text x="40" y="166" text-anchor="start" font-size="14" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">this side is in</text><text x="40" y="184" text-anchor="start" font-size="14" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">the water: slow</text><text x="40" y="30" text-anchor="start" font-size="16" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">air</text><text x="40" y="215" text-anchor="start" font-size="16" fill="#2c5580" font-family="'Baloo 2', sans-serif" font-weight="800">water</text><text x="110" y="70" text-anchor="middle" font-size="14" fill="#a3471f" font-family="'Baloo 2', sans-serif" font-weight="800">light beam</text><line x1="364" y1="24" x2="384" y2="24" stroke="#e2703a" stroke-width="3" stroke-linecap="round"/><text x="390" y="29" text-anchor="start" font-size="13" fill="#5e6b5a" font-family="'Baloo 2', sans-serif" font-weight="800">= the light's waves</text>
+          </svg>
+        </div>
+        <div class="text-box">
+          <p class="step-copy">If light goes in <strong>straight</strong>, both sides reach the water at the same time and slow down together, so it doesn't turn.</p>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-art"><svg viewBox="0 0 100 100"><rect x="0" y="50" width="100" height="50" fill="#cfe8f7"/><line x1="0" y1="50" x2="100" y2="50" stroke="#4f8fbf" stroke-width="2.5"/><line x1="50" y1="6" x2="50" y2="96" stroke="#7a8a99" stroke-width="2" stroke-dasharray="4 4"/><polyline points="14,10 50,50 66,94" fill="none" stroke="#f2a33a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="vocab-body">
+            <span class="vocab-word">Refraction</span>
+            <span class="vocab-say">say it: ree-FRAK-shun</span>
+            <p>When light changes direction as it passes from one material into another, because its speed changes.</p>
+          </div>
+        </div>
+
+        <div class="model-box" id="ray-model">
+          <p class="step-copy" style="text-align: center;"><strong>&#127899;&#65039; Try it:</strong> shine a laser into water and watch the little car ride the beam. Change the angle, then switch to glass.</p>
+          <svg viewBox="0 0 440 190" role="img" aria-label="A laser beam shining from air into water or glass, bending at the surface" id="ray-svg"></svg>
+          <div class="model-controls">
+            <button class="model-toggle" type="button" id="ray-0" aria-pressed="false">Straight in</button>
+            <button class="model-toggle" type="button" id="ray-30" aria-pressed="true">Slanted</button>
+            <button class="model-toggle" type="button" id="ray-60" aria-pressed="false">Very slanted</button>
+          </div>
+          <div class="model-controls">
+            <button class="model-toggle" type="button" id="mat-water" aria-pressed="true">&#128167; Water</button>
+            <button class="model-toggle" type="button" id="mat-glass" aria-pressed="false">&#129695; Glass</button>
+          </div>
+          <p class="model-readout" id="ray-readout" aria-live="polite"></p>
+        </div>
+
+        <div class="question-block">
+          <p class="step-copy"><strong>Quick check:</strong> light goes from air into water <strong>straight in</strong>, not at a slant. What happens?</p>
+          <div class="choice-grid" data-mode="reveal" data-explain="Like a car rolling straight onto the carpet: both front wheels slow down at the same time, so it doesn&rsquo;t turn. Try Straight in on the laser to see it.">
+            <button class="choice-btn" type="button" data-correct="true">It slows down, but its direction stays the same<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">It slows down and always changes direction<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">Nothing changes<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+
+        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span></button>
+      </section>
+
+      <section class="step-card" data-step="8">
+        <div class="step-header">
+          <span class="step-number">Step 8</span>
+          <h2>&#127950;&#65039; Which material slows light the most?</h2>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">Scientists give each material a number that tells how much it <strong>slows light down</strong>.</p>
+        </div>
+        <div class="vocab-card" data-no-audio>
+          <div class="vocab-art"><svg viewBox="0 0 100 100"><rect x="6" y="30" width="28" height="56" rx="4" fill="#e6f1f8" stroke="#7a8a99" stroke-width="2"/><rect x="36" y="30" width="28" height="56" rx="4" fill="#9fc3e0" stroke="#4f8fbf" stroke-width="2"/><rect x="66" y="30" width="28" height="56" rx="4" fill="#bfe3dc" stroke="#3f8f80" stroke-width="2"/><text x="20" y="22" text-anchor="middle" font-size="13" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">1.00</text><text x="50" y="22" text-anchor="middle" font-size="13" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">1.33</text><text x="80" y="22" text-anchor="middle" font-size="13" fill="#22301F" font-family="'Baloo 2', sans-serif" font-weight="800">1.50</text></svg></div>
+          <div class="vocab-body">
+            <span class="vocab-word">Refractive index</span>
+            <span class="vocab-say">say it: ree-FRAK-tiv IN-deks</span>
+            <p>How many times slower light travels in a material than in empty space. The bigger the number, the slower the light.</p>
+          </div>
+        </div>
+
+        <div class="ri-grid">
+          <div class="ri-card" style="--ri: #7a8a99;"><span class="ri-name">&#127788;&#65039; Air</span><span class="ri-num">1.00</span><span class="ri-note">barely slows light</span></div>
+          <div class="ri-card" style="--ri: #2c5580;"><span class="ri-name">&#128167; Water</span><span class="ri-num">1.33</span><span class="ri-note">1.33 times slower</span></div>
+          <div class="ri-card" style="--ri: #3f8f80;"><span class="ri-name">&#129695; Glass</span><span class="ri-num">1.50</span><span class="ri-note">1.5 times slower</span></div>
+        </div>
+
+        <div class="model-box" id="race-model">
+          <p class="step-copy" style="text-align: center;"><strong>&#127899;&#65039; Try it:</strong> race three beams of light through air, water and glass.</p>
+          <svg viewBox="0 0 440 190" role="img" aria-label="Three lanes, air, water and glass, with a pulse of light racing along each" id="race-svg"></svg>
+          <div class="model-controls">
+            <button class="model-toggle" type="button" id="race-go">&#127937; Race!</button>
+            <button class="model-toggle" type="button" id="race-reset">&#8635; Start over</button>
+          </div>
+          <p class="model-readout" id="race-readout" aria-live="polite"></p>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">Light slows down more in glass than in water, so glass <strong>bends</strong> light more too. (You saw that with the laser!)</p>
+        </div>
+        <div class="mini-card">
+          <p><strong>Quick check:</strong> A diamond&rsquo;s refractive index is about <strong>2.42</strong>. Compared with water, light inside a diamond travels&hellip;</p>
+          <div class="question-block">
+          <div class="choice-grid compact" data-mode="reveal" data-explain="2.42 is bigger than 1.33, so light is slower in diamond. That&rsquo;s why diamonds bend light so much and sparkle!">
+            <button class="choice-btn" type="button" data-correct="true">slower<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">faster<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">at the same speed<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+          </div>
+        </div>
+
+        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span></button>
+      </section>
+
+      <section class="step-card" data-step="9">
+        <div class="step-header">
+          <span class="step-number">Step 9</span>
+          <h2>&#129380; Why does the straw look bent?</h2>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">Now put it all together. Watch the light from the bottom of the straw:</p>
+        </div>
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Light leaves the underwater tip of the straw and travels up through the water">
+<rect x="0" y="0" width="560" height="230" fill="#faf6ee"/><rect x="132" y="110" width="388" height="112" fill="#cfe8f7" opacity="0.9"/><line x1="132" y1="110" x2="520" y2="110" stroke="#4f8fbf" stroke-width="2.5"/><path d="M132,30 L132,222 L520,222 L520,30" fill="none" stroke="#6b8fa8" stroke-width="3"/><line x1="430" y1="8" x2="361" y2="110" stroke="#e2703a" stroke-width="10" stroke-linecap="round"/><line x1="430" y1="8" x2="361" y2="110" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><line x1="361" y1="110" x2="300" y2="200" stroke="#e2703a" stroke-width="10" stroke-linecap="round"/><line x1="361" y1="110" x2="300" y2="200" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><use href="#art-eye" x="33" y="33.8" width="54" height="32.4"/><path class="anim-flow" d="M300,200 L212,110" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="245.308,144.065 260.492,151.89 252.79,159.421" fill="#f2a33a"/><text x="390" y="210" text-anchor="middle" font-size="14" fill="#a3471f" font-family="'Baloo 2', sans-serif" font-weight="800">light from the tip</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span>Light bounces off the <strong>underwater tip</strong> of the straw and travels up through the water.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="At the water's surface the light bends, then travels on to the eye">
+<rect x="0" y="0" width="560" height="230" fill="#faf6ee"/><rect x="132" y="110" width="388" height="112" fill="#cfe8f7" opacity="0.9"/><line x1="132" y1="110" x2="520" y2="110" stroke="#4f8fbf" stroke-width="2.5"/><path d="M132,30 L132,222 L520,222 L520,30" fill="none" stroke="#6b8fa8" stroke-width="3"/><line x1="430" y1="8" x2="361" y2="110" stroke="#e2703a" stroke-width="10" stroke-linecap="round"/><line x1="430" y1="8" x2="361" y2="110" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><line x1="361" y1="110" x2="300" y2="200" stroke="#e2703a" stroke-width="10" stroke-linecap="round"/><line x1="361" y1="110" x2="300" y2="200" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><use href="#art-eye" x="33" y="33.8" width="54" height="32.4"/><path class="anim-flow" d="M300,200 L212,110 L82,56" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="132.189,76.8475 149.225,78.0917 145.092,88.0401" fill="#f2a33a"/><line x1="212" y1="70" x2="212" y2="160" stroke="#7a8a99" stroke-width="2.5" stroke-dasharray="6 6"/><g class="anim-glow"><circle cx="212" cy="110" r="16" fill="none" stroke="#c1552a" stroke-width="3"/></g><text x="240" y="72" text-anchor="start" font-size="15" fill="#c1552a" font-family="'Baloo 2', sans-serif" font-weight="800">it bends here!</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>At the surface, it <strong>speeds up</strong> again and <strong>bends</strong>. Then it reaches your eye.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The brain traces the light back in a straight line, so the tip seems higher and the straw looks bent">
+<rect x="0" y="0" width="560" height="230" fill="#faf6ee"/><rect x="132" y="110" width="388" height="112" fill="#cfe8f7" opacity="0.9"/><line x1="132" y1="110" x2="520" y2="110" stroke="#4f8fbf" stroke-width="2.5"/><path d="M132,30 L132,222 L520,222 L520,30" fill="none" stroke="#6b8fa8" stroke-width="3"/><line x1="430" y1="8" x2="361" y2="110" stroke="#e2703a" stroke-width="10" stroke-linecap="round"/><line x1="430" y1="8" x2="361" y2="110" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><line x1="361" y1="110" x2="300" y2="200" stroke="#e2703a" stroke-width="10" stroke-linecap="round" opacity="0.28"/><line x1="361" y1="110" x2="300" y2="145" stroke="#e2703a" stroke-width="10" stroke-linecap="round"/><line x1="361" y1="110" x2="300" y2="145" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><use href="#art-eye" x="33" y="33.8" width="54" height="32.4"/><path class="" d="M300,200 L212,110 L82,56" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="132.189,76.8475 149.225,78.0917 145.092,88.0401" fill="#f2a33a"/><line x1="212" y1="110" x2="296" y2="142" stroke="#c1552a" stroke-width="3" stroke-dasharray="6 6"/><line x1="384" y1="146" x2="310" y2="146" stroke="#c1552a" stroke-width="2"/><line x1="384" y1="198" x2="310" y2="200" stroke="#7a8a99" stroke-width="2"/><text x="390" y="151" text-anchor="start" font-size="14" fill="#c1552a" font-family="'Baloo 2', sans-serif" font-weight="800">tip looks like it's here</text><text x="390" y="203" text-anchor="start" font-size="14" fill="#7a8a99" font-family="'Baloo 2', sans-serif" font-weight="800">tip is really here</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>Your brain traces the light back in a <strong>straight line</strong>. So the tip seems <strong>higher</strong> than it is, and the straw looks bent!</p>
+          </div>
+        </div>
+        <div class="text-box">
+          <p class="step-copy">This also tricks you when you look <strong>down</strong> into water. Things under water look <strong>closer to the surface</strong> than they really are.</p>
+        </div>
+        <div class="vocab-card" data-no-audio>
+          <div class="vocab-art"><svg viewBox="0 0 100 100"><rect x="4" y="34" width="92" height="62" fill="#cfe8f7"/><line x1="4" y1="34" x2="96" y2="34" stroke="#4f8fbf" stroke-width="2.5"/><ellipse cx="50" cy="88" rx="14" ry="4.5" fill="#e3a83b" stroke="#a8761f" stroke-width="1.5"/><ellipse cx="50" cy="64" rx="14" ry="4.5" fill="none" stroke="#c1552a" stroke-width="2" stroke-dasharray="3 3"/><use href="#art-eye" x="36" y="4" width="28" height="17"/></svg></div>
+          <div class="vocab-body">
+            <span class="vocab-word">Apparent depth</span>
+            <p>How deep something under water <strong>looks</strong>. It's usually less than its real depth.</p>
+          </div>
+        </div>
+        <div class="question-block">
+          <p class="step-copy">Now solve the <strong>disappearing coin</strong>. Why could you see it after adding water?</p>
+          <div class="choice-grid" data-mode="reveal" data-explain="The coin stayed put. The light from it bent at the surface and found a new path over the rim to your eye.">
+            <button class="choice-btn" type="button" data-correct="true">Light from the coin bent at the water&rsquo;s surface, over the rim and into your eye<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">The water floated the coin up higher<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">The water made the cup see-through<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+        <div class="text-box">
+          <p class="step-copy">Refraction isn't just a trick. People use it on purpose, with curved pieces of glass or plastic called <strong>lenses</strong>:</p>
+        </div>
+        <div class="practice-grid">
+          <div class="practice-card">
+            <svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="36" cy="42" r="18" fill="#e6f1f8" stroke="#22301F" stroke-width="3"/><circle cx="84" cy="42" r="18" fill="#e6f1f8" stroke="#22301F" stroke-width="3"/><path d="M54,40 q6,-6 12,0 M18,38 L4,30 M102,38 L116,30" fill="none" stroke="#22301F" stroke-width="3" stroke-linecap="round"/></svg>
+            <h3>Eyeglasses</h3>
+            <p>Lenses bend light so it lands in just the right spot in your eye.</p>
+          </div>
+          <div class="practice-card">
+            <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="30" y="66" width="60" height="10" rx="3" fill="#4f6f8f"/><path d="M76,66 L76,30 Q76,18 64,18" fill="none" stroke="#4f6f8f" stroke-width="7" stroke-linecap="round"/><rect x="44" y="6" width="16" height="44" rx="4" fill="#9db8d3" stroke="#22301F" stroke-width="2.5" transform="rotate(-20 52 28)"/><rect x="36" y="54" width="40" height="5" fill="#22301F"/></svg>
+            <h3>Microscopes</h3>
+            <p>Lenses bend light to make tiny things like cells look big.</p>
+          </div>
+          <div class="practice-card">
+            <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="14" y="22" width="92" height="50" rx="8" fill="#4f6f8f" stroke="#22301F" stroke-width="2.5"/><rect x="34" y="14" width="24" height="10" rx="3" fill="#4f6f8f" stroke="#22301F" stroke-width="2"/><circle cx="60" cy="47" r="18" fill="#22301F"/><circle cx="60" cy="47" r="11" fill="#9db8d3"/><circle cx="56" cy="43" r="3" fill="#ffffff"/></svg>
+            <h3>Cameras</h3>
+            <p>A lens bends light to make a sharp picture.</p>
+          </div>
+          <div class="practice-card">
+            <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M2,14 L60,40 M2,40 L60,40 M2,66 L60,40" stroke="#f2a33a" stroke-width="3" stroke-linecap="round"/><use href="#art-eye" x="44" y="16" width="74" height="48"/></svg>
+            <h3>Your own eyes</h3>
+            <p>The clear front of your eye and the lens inside it bend light to make a sharp picture at the back.</p>
+          </div>
+        </div>
+
+        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span></button>
+      </section>
+
+      <section class="step-card" data-step="10">
+        <div class="step-header">
+          <span class="step-number">Step 10</span>
+          <h2>&#128187; Code it: how deep does it look?</h2>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">A coin lies <strong>20 cm</strong> under the water in a pool. Looking straight down, how deep does it <strong>look</strong>? Scientists use a simple rule:</p>
+        </div>
+
+        <div class="callout callout-primary">
+          <div class="callout-body">
+            <h3>The apparent depth rule</h3>
+            <p><strong>apparent depth &asymp; real depth &divide; refractive index</strong></p>
+          </div>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">Let's turn that rule into a program.</p>
+        </div>
+
+        <div class="code-console">
+          <div class="code-toolbar">
+            <div class="code-toolbar-left"><span>Python</span><span class="lang-pill">Python</span></div>
+          </div>
+          <pre class="code-static" data-code-static>actual_depth = 20
+refractive_index = 1.33
+
+apparent_depth = actual_depth / refractive_index
+
+print("Actual depth:", actual_depth, "cm")
+print("Apparent depth:", apparent_depth, "cm")</pre>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy"><strong>Let's read it in small parts.</strong></p>
+        </div>
+
+        <div class="code-walk-item">
+          <code class="code-inline">actual_depth = 20
+refractive_index = 1.33</code>
+          <p><strong>Store</strong> what we know: the coin is really 20 cm deep, and it's in water (1.33).</p>
+        </div>
+
+        <div class="code-walk-item">
+          <code class="code-inline">apparent_depth = actual_depth / refractive_index</code>
+          <p>The <code class="code-inline" style="display: inline; padding: 1px 6px;">/</code> sign means <strong>divide</strong>. This line uses the rule and stores the answer.</p>
+        </div>
+
+        <div class="code-walk-item">
+          <code class="code-inline">print("Apparent depth:", apparent_depth, "cm")</code>
+          <p><strong>Show</strong> the answer on the screen.</p>
+        </div>
+
+        <div class="question-block">
+          <p class="step-copy"><strong>Read the code:</strong> if <code class="code-inline" style="display: inline; padding: 1px 6px;">refractive_index</code> were <strong>1</strong> (just air, no water), what would the apparent depth be?</p>
+          <div class="choice-grid" data-mode="reveal" data-explain="20 &divide; 1 = 20. With no water, light doesn&rsquo;t bend, so the coin looks exactly as deep as it is.">
+            <button class="choice-btn" type="button" data-correct="true">20<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">0<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">1.33<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+        <div class="question-block">
+          <p class="step-copy"><strong>Predict:</strong> in water, how deep will the coin look?</p>
+          <div class="choice-grid" data-mode="ack" data-message="Lock in your guess. You&rsquo;ll run the code on the next step and find out.">
+            <button class="choice-btn" type="button">About 15 cm</button>
+            <button class="choice-btn" type="button">About 20 cm</button>
+            <button class="choice-btn" type="button">About 27 cm</button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+
+        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span></button>
+      </section>
+
+      <section class="step-card" data-step="11">
+        <div class="step-header">
+          <span class="step-number">Step 11</span>
+          <h2>&#127919; Run it, then change it</h2>
+        </div>
+
+        <div class="text-box">
+          <p class="step-copy">Press <strong>Run</strong> to check your prediction. Then look at the picture below the code.</p>
+        </div>
+
+        <div class="code-console">
+          <div class="code-toolbar">
+            <div class="code-toolbar-left">
+              <span>Python console</span>
+              <span class="lang-pill">Python</span>
+            </div>
+            <button id="run-code-btn" class="console-btn" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#1B2A20" stroke="none"><polygon points="6 4 20 12 6 20"></polygon></svg>
+              Run
+            </button>
+          </div>
+          <div class="code-editor-shell">
+            <div class="line-numbers" id="line-numbers"></div>
+            <div class="code-editor-wrapper">
+              <textarea id="mission-code" spellcheck="false">actual_depth = 20
+refractive_index = 1.33
+
+apparent_depth = actual_depth / refractive_index
+
+print("Actual depth:", actual_depth, "cm")
+print("Apparent depth:", apparent_depth, "cm")</textarea>
+              <pre id="code-highlight" class="code-highlight" aria-hidden="true"></pre>
+            </div>
+          </div>
+          <pre id="code-output" class="code-output">Output will appear here.</pre>
+        </div>
+
+        <div class="model-box" id="run-scene">
+          <p class="step-copy" style="text-align: center;"><strong>&#128250; Your code, as a picture.</strong> It changes every time you press Run.</p>
+          <svg viewBox="0 0 440 190" role="img" aria-label="A pool seen from the side: the real coin, and where the coin seems to be" id="run-svg"></svg>
+          <p class="model-readout" id="run-readout" aria-live="polite">Press Run to start the model.</p>
+        </div>
+
+        <h3 class="step-subhead">&#127918; Challenges</h3>
+
+        <div class="text-box">
+          <p class="step-copy">Now <strong>you</strong> change the code. For each challenge: <strong>predict</strong>, change the code, press <strong>Check answer</strong>, then press <strong>Run</strong> to watch the picture change.</p>
+        </div>
+
+        <div class="challenge-box">
+          <div class="challenge-head">
+            <h3 id="challenge-title">Challenge 1 of 3</h3>
+            <span id="challenge-counter">Tries: 0</span>
+          </div>
+          <p id="challenge-prompt"></p>
+          <p id="challenge-hint" class="challenge-hint is-hidden"></p>
+          <div class="challenge-actions">
+            <button id="check-challenge" class="check-btn" type="button">Check answer</button>
+            <button id="hint-btn" class="hint-btn" type="button">Hint</button>
+            <button id="next-challenge" class="hint-btn" type="button">Next challenge &rarr;</button>
+          </div>
+          <button id="reveal-challenge-btn" class="reveal-btn is-hidden" type="button">Show me the answer</button>
+          <div id="challenge-feedback" class="challenge-feedback">Edit the code above and press Check answer.</div>
+        </div>
+
+        <div class="callout callout-gold">
+          <div class="callout-icon" data-mascot="curious" data-mascot-size="42" style="width: 48px; height: 54px; overflow: visible;"></div>
+          <div class="callout-body">
+            <h3>Every model has limits</h3>
+            <p>This rule only works when you look <strong>almost straight down</strong> at a flat water surface. It can't tell you exactly how bent a straw looks from a slant. Still, a simple model like this lets scientists test lots of cases without doing every experiment for real.</p>
+          </div>
+        </div>
+
+        <button class="next-btn btn btn-accent" type="button">Next <span class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span></button>
+      </section>
+
+      <section class="step-card" data-step="12">
+        <div class="step-header">
+          <span class="step-number">Step 12</span>
+          <h2>&#128270; Final challenge</h2>
+        </div>
+
+        <div class="storyboard">
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="Light travels in straight lines and slows down in water">
+<rect x="0" y="0" width="280" height="230" fill="#e6f1f8"/><rect x="280" y="0" width="280" height="230" fill="#9fc3e0"/><polyline class="anim-flow is-fast" points="20,115 23,119.944 26,124.405 29,127.944 32,130.217 35,131 38,130.217 41,127.944 44,124.405 47,119.944 50,115 53,110.056 56,105.595 59,102.056 62,99.7831 65,99 68,99.7831 71,102.056 74,105.595 77,110.056 80,115 83,119.944 86,124.405 89,127.944 92,130.217 95,131 98,130.217 101,127.944 104,124.405 107,119.944 110,115 113,110.056 116,105.595 119,102.056 122,99.7831 125,99 128,99.7831 131,102.056 134,105.595 137,110.056 140,115 143,119.944 146,124.405 149,127.944 152,130.217 155,131 158,130.217 161,127.944 164,124.405 167,119.944 170,115 173,110.056 176,105.595 179,102.056 182,99.7831 185,99 188,99.7831 191,102.056 194,105.595 197,110.056 200,115 203,119.944 206,124.405 209,127.944 212,130.217 215,131 218,130.217 221,127.944 224,124.405 227,119.944 230,115 233,110.056 236,105.595 239,102.056 242,99.7831 245,99 248,99.7831 251,102.056 254,105.595 257,110.056 260,115 263,119.944 266,124.405 269,127.944 272,130.217 275,131 278,130.217" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><polyline class="anim-flow is-fast" points="280,115 283,121.508 286,126.89 289,130.217 292,130.912 295,128.856 298,124.405 301,118.327 304,111.673 307,105.595 310,101.144 313,99.0876 316,99.7831 319,103.11 322,108.492 325,115 328,121.508 331,126.89 334,130.217 337,130.912 340,128.856 343,124.405 346,118.327 349,111.673 352,105.595 355,101.144 358,99.0876 361,99.7831 364,103.11 367,108.492 370,115 373,121.508 376,126.89 379,130.217 382,130.912 385,128.856 388,124.405 391,118.327 394,111.673 397,105.595 400,101.144 403,99.0876 406,99.7831 409,103.11 412,108.492 415,115 418,121.508 421,126.89 424,130.217 427,130.912 430,128.856 433,124.405 436,118.327 439,111.673 442,105.595 445,101.144 448,99.0876 451,99.7831 454,103.11 457,108.492 460,115 463,121.508 466,126.89 469,130.217 472,130.912 475,128.856 478,124.405 481,118.327 484,111.673 487,105.595 490,101.144 493,99.0876 496,99.7831 499,103.11 502,108.492 505,115 508,121.508 511,126.89 514,130.217 517,130.912 520,128.856 523,124.405 526,118.327 529,111.673 532,105.595 535,101.144 538,99.0876" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><text x="140" y="40" text-anchor="middle" font-size="18" fill="#4f6f8f" font-family="'Baloo 2', sans-serif" font-weight="800">air: fast</text><text x="420" y="40" text-anchor="middle" font-size="18" fill="#2c5580" font-family="'Baloo 2', sans-serif" font-weight="800">water: slower</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">1</span><strong>Light</strong> travels in straight lines, and it <strong>slows down</strong> in water and glass.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="A beam of light bends where it enters water">
+<rect x="0" y="0" width="560" height="120" fill="#e6f1f8"/><rect x="0" y="120" width="560" height="110" fill="#9fc3e0"/><line x1="0" y1="120" x2="560" y2="120" stroke="#4f8fbf" stroke-width="2.5"/><line x1="280" y1="20" x2="280" y2="220" stroke="#7a8a99" stroke-width="2.5" stroke-dasharray="6 6"/><path class="anim-flow" d="M160,20 L280,120 L340,220" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="317.63,182.717 304.672,171.588 313.909,166.046" fill="#f2a33a"/><text x="420" y="70" text-anchor="middle" font-size="20" fill="#c1552a" font-family="'Baloo 2', sans-serif" font-weight="800">refraction!</text>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">2</span>Going into a new material at a slant, light <strong>changes direction</strong>: <strong>refraction</strong>.</p>
+          </div>
+          <div class="story-panel">
+            <div class="story-art">
+              <svg viewBox="0 0 560 230" role="img" aria-label="The eye traces the light back in a straight line, so the straw looks bent">
+<rect x="0" y="0" width="560" height="230" fill="#faf6ee"/><rect x="132" y="110" width="388" height="112" fill="#cfe8f7" opacity="0.9"/><line x1="132" y1="110" x2="520" y2="110" stroke="#4f8fbf" stroke-width="2.5"/><path d="M132,30 L132,222 L520,222 L520,30" fill="none" stroke="#6b8fa8" stroke-width="3"/><line x1="430" y1="8" x2="361" y2="110" stroke="#e2703a" stroke-width="10" stroke-linecap="round"/><line x1="430" y1="8" x2="361" y2="110" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><line x1="361" y1="110" x2="300" y2="200" stroke="#e2703a" stroke-width="10" stroke-linecap="round" opacity="0.28"/><line x1="361" y1="110" x2="300" y2="145" stroke="#e2703a" stroke-width="10" stroke-linecap="round"/><line x1="361" y1="110" x2="300" y2="145" stroke="#ffffff" stroke-width="9" stroke-dasharray="5 9" opacity="0.75"/><use href="#art-eye" x="33" y="33.8" width="54" height="32.4"/><path class="" d="M300,200 L212,110 L82,56" fill="none" stroke="#f2a33a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="132.189,76.8475 149.225,78.0917 145.092,88.0401" fill="#f2a33a"/><line x1="212" y1="110" x2="296" y2="142" stroke="#c1552a" stroke-width="3" stroke-dasharray="6 6"/>
+              </svg>
+            </div>
+            <p class="story-caption"><span class="story-num">3</span>Your brain traces the light back in a <strong>straight line</strong>, so the straw looks bent.</p>
+          </div>
+        </div>
+        <div class="text-box">
+          <p class="step-copy"><strong>A bird flying above a pond spots a fish under the water.</strong></p>
+        </div>
+        <div class="concept-visual">
+          <svg viewBox="0 0 560 230" role="img" aria-label="A bird flies above a pond and looks down at a fish under the water">
+            <rect x="0" y="0" width="560" height="230" fill="#e6f1f8"/><rect x="0" y="120" width="560" height="110" fill="#9fc3e0"/><line x1="0" y1="120" x2="560" y2="120" stroke="#4f8fbf" stroke-width="2.5"/><g class="anim-bob"><use href="#art-bird" x="90" y="20" width="120" height="72"/></g><g class="anim-drift is-short"><use href="#art-fish" x="330" y="180" width="80" height="44"/></g><path d="M40,230 q6,-30 -2,-60" fill="none" stroke="#3f7a43" stroke-width="4" stroke-linecap="round"/><path d="M52,230 q6,-30 -2,-60" fill="none" stroke="#3f7a43" stroke-width="4" stroke-linecap="round"/><path d="M500,230 q6,-30 -2,-60" fill="none" stroke="#3f7a43" stroke-width="4" stroke-linecap="round"/><path d="M512,230 q6,-30 -2,-60" fill="none" stroke="#3f7a43" stroke-width="4" stroke-linecap="round"/><path d="M526,230 q6,-30 -2,-60" fill="none" stroke="#3f7a43" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="question-block">
+          <p class="step-copy">Where should the bird aim to catch the fish?</p>
+          <div class="choice-grid" data-mode="reveal" data-explain="Things under water look shallower than they really are, so the bird has to aim a little deeper.">
+            <button class="choice-btn" type="button" data-correct="false">Exactly where the fish seems to be<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="true">A little deeper than where the fish seems to be<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+            <button class="choice-btn" type="button" data-correct="false">A little higher than where the fish seems to be<span class="result-icon icon-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span class="result-icon icon-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button>
+          </div>
+          <button class="check-btn" type="button">Submit</button>
+          <div class="feedback-box">Pick a choice and submit.</div>
+        </div>
+        <div class="text-box">
+          <p class="step-copy"><strong>Is the fish really where the bird sees it? Why does understanding refraction help the bird catch its dinner?</strong> Talk it over with a partner, or write it down. Try to use the words <strong>light</strong>, <strong>refraction</strong> and <strong>straight line</strong>.</p>
+        </div>
+        <textarea class="notebook-textarea" style="min-height: 110px;" placeholder="Write your answer here (optional)."></textarea>
+
+        <details class="callout callout-primary">
+          <summary>Reveal a sample answer</summary>
+          <p>No. Light from the fish bends when it leaves the water (refraction). The bird's brain thinks the light traveled in a straight line, so the fish looks higher than it really is. To catch it, the bird has to aim a little deeper than where the fish seems to be.</p>
+        </details>
+
+        <details class="callout callout-gold">
+          <summary>&#128214; Word review: all the new words from this mission</summary>
+          <ul class="recap-list" style="margin-top: 8px;">
+            <li><span class="icon">&#128161;</span> <span><strong>Light</strong> &mdash; energy that travels as waves, in tiny packets called photons. It can cross empty space.</span></li>
+            <li><span class="icon">&#128256;</span> <span><strong>Refraction</strong> &mdash; when light changes direction as it passes from one material into another.</span></li>
+            <li><span class="icon">&#127950;&#65039;</span> <span><strong>Refractive index</strong> &mdash; how many times slower light travels in a material than in empty space (air 1.00, water 1.33, glass 1.50).</span></li>
+            <li><span class="icon">&#129689;</span> <span><strong>Apparent depth</strong> &mdash; how deep something under water looks. It&rsquo;s usually less than its real depth.</span></li>
+            <li><span class="icon">&#128083;</span> <span><strong>Lens</strong> &mdash; a curved piece of glass or plastic that bends light on purpose, like in eyeglasses and cameras.</span></li>
+            <li><span class="icon">&#10135;</span> <span><strong>Divide ( / )</strong> &mdash; the Python sign for division.</span></li>
+          </ul>
+        </details>
+
+        <h3 class="step-subhead">&#127775; Next mystery</h3>
+
+        <div class="callout callout-gold">
+          <div class="callout-body">
+            <h3>We've figured out why a straw looks bent in water.</h3>
+            <p>That's the last mystery in this set for now &mdash; more missions are on the way.</p>
+          </div>
+        </div>
+
+        <details class="callout callout-tip">
+          <summary>Instructor references</summary>
+          <ul style="margin: 8px 0 0; padding-left: 20px; line-height: 1.7;">
+            <li><a href="https://openstax.org/books/university-physics-volume-3/pages/1-3-refraction" target="_blank" rel="noopener">OpenStax University Physics Volume 3, 1.3 Refraction</a></li>
+            <li><a href="https://openstax.org/books/university-physics-volume-3/pages/2-3-images-formed-by-refraction" target="_blank" rel="noopener">OpenStax University Physics Volume 3, 2.3 Images Formed by Refraction</a></li>
+            <li><a href="https://openstax.org/books/college-physics-2e/pages/27-1-the-wave-aspect-of-light-interference" target="_blank" rel="noopener">OpenStax College Physics 2e, 27.1 The Wave Aspect of Light: Interference</a></li>
+          </ul>
+          <p style="margin-top: 8px;">The example data and coding exercises are original teaching models, not published measurements.</p>
+        </details>
+
+        <a class="btn btn-accent" href="../../missions.html" style="align-self: flex-end;">
+          Back to all missions
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 Code the Wild</span>
+      <a href="../../credits.html">Copyright &amp; credits</a>
+    </footer>
+
+    <script src="mission.js?v=20261227e"></script>
+    <script src="../../assets/mascot.js?v=20261227e"></script>
+    <script src="../../assets/mission-engine.js?v=20261227e"></script>
+    <script src="../../assets/animations.js?v=20261227e"></script>
+  </body>
+</html>
