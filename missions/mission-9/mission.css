@@ -1,0 +1,44 @@
+/* Mission 9 only: observation list, density formula and float/sink rules. */
+
+.m9-list {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.55;
+}
+
+.m9-formula {
+  align-self: center;
+  padding: 10px 24px;
+  border-radius: 16px;
+  background: #FFF1E6;
+  border: 2px solid #F5B27A;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  color: #22301F;
+  text-align: center;
+}
+
+.m9-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.m9-rules div {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 2px solid #E8DCC6;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.m9-rules strong {
+  display: block;
+  font-size: 17px;
+}
